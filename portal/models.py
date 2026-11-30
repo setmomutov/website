@@ -1244,8 +1244,8 @@ class ContactMessage(models.Model):
 
     class Meta:
         ordering = ['-created_at']
-        verbose_name = 'Murojaat'
-        verbose_name_plural = 'Kelgan murojaatlar'
+        verbose_name = 'Eski aloqa murojaati'
+        verbose_name_plural = 'Eski aloqa murojaatlari'
 
     def __str__(self) -> str:
         return f'{self.full_name} — {self.subject}'
@@ -1314,8 +1314,8 @@ class StudentAppeal(models.Model):
 
     class Meta:
         ordering = ['-created_at']
-        verbose_name = 'Talaba murojaati'
-        verbose_name_plural = 'Onlayn murojaatlar'
+        verbose_name = 'Kelgan murojaat'
+        verbose_name_plural = 'Kelgan murojaatlar'
 
     def __str__(self) -> str:
         return f'{self.full_name} — {self.get_topic_display()} ({self.get_status_display()})'
