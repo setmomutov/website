@@ -4,4 +4,3687 @@
   "pk": 3,
   "fields": {
     "university_name": "Muhammad al-Xorazmiy nomidagi Toshkent axborot texnologiyalari universiteti",
-    "university_name_ru": 
+    "university_name_ru": "Ташкентский университет информационных технологий имени Мухаммада ал-Хорезми",
+    "university_name_en": "Tashkent University of Information Technologies named after Muhammad al-Khwarizmi",
+    "university_url": "https://tuit.uz",
+    "faculty_name": "Dasturiy injiniring fakulteti",
+    "faculty_name_ru": "Факультет программной инженерии",
+    "faculty_name_en": "Faculty of Software Engineering",
+    "faculty_short_name": "DIF",
+    "motto": "Ilm-fan, raqamli innovatsiyalar va sifatli muhandislik ta'limi!",
+    "motto_ru": "Наука, цифровые инновации и качественное инженерное образование!",
+    "motto_en": "Science, Digital Innovation, and Excellence in Engineering Education!",
+    "students_count": 2480,
+    "departments_count": 4,
+    "scientific_potential_percent": 68,
+    "teachers_count": 96,
+    "faculty_logo": "branding/faculty_logo_NuT1Fp7.png",
+    "hemis_label": "HEMIS tizimi",
+    "hemis_label_ru": "Система HEMIS",
+    "hemis_label_en": "HEMIS Portal",
+    "hemis_url": "https://hemis.tuit.uz",
+    "hero_badge": "2026–2027 o‘quv yili qabuli va akademik jarayonlar",
+    "hero_badge_ru": "2026–2027 учебный год: прием и учебный процесс",
+    "hero_badge_en": "2026–2027 Academic Year & Admissions",
+    "hero_title": "Zamonaviy dasturiy tizimlar va sun’iy intellekt mutaxassislari markazi",
+    "hero_title_ru": "Центр подготовки специалистов по программным системам и ИИ",
+    "hero_title_en": "Center for Software Systems and Artificial Intelligence Education",
+    "hero_subtitle": "Fakultetimiz xalqaro ta’lim standartlari asosida raqobatbardosh dasturiy injiniring, sun’iy intellekt va kiberxavfsizlik mutaxassislarini tayyorlaydi.",
+    "hero_subtitle_ru": "Факультет готовит конкурентоспособных специалистов по программной инженерии, искусственному интеллекту и кибербезопасности по международным стандартам.",
+    "hero_subtitle_en": "Our faculty trains globally competitive engineers in software engineering, artificial intelligence, and cybersecurity based on international academic standards.",
+    "hero_image": "branding/hero_campus_8wALijk.png",
+    "dean_welcome_title": "Ilm-fan, innovatsiya va sifatli ta’lim uyg‘unligi",
+    "dean_welcome_title_ru": "Единство науки, инноваций и качественного образования",
+    "dean_welcome_title_en": "Synergy of Science, Innovation, and Quality Education",
+    "dean_welcome_text": "Hurmatli talabalar, professor-o‘qituvchilar va abituriyentlar! Dasturiy injiniring fakulteti bugungi kunda mamlakatimiz IT-sohasi uchun yetakchi kadrlar yetishtirib beruvchi asosiy akademik maskanlardan biridir. Bizning maqsadimiz — nazariy bilimni real sanoat loyihalari bilan uyg‘unlashtirishdir.",
+    "dean_welcome_text_ru": "Уважаемые студенты, преподаватели и абитуриенты! Факультет программной инженерии является одним из ведущих академических центров подготовки ИТ-кадров страны.",
+    "dean_welcome_text_en": "Dear students, faculty members, and prospective applicants! The Faculty of Software Engineering is dedicated to uniting foundational computer science with real-world industry research.",
+    "dean_name": "prof. Rustamov Baxtiyor Anvarovich",
+    "dean_position": "Fakultet dekani, texnika fanlari doktori (DSc)",
+    "dean_position_ru": "Декан факультета, доктор технических наук (DSc)",
+    "dean_position_en": "Dean of the Faculty, Doctor of Technical Sciences (DSc)",
+    "dean_photo": "branding/dean_photo_zlLBPfs.png",
+    "about_mission": "Raqamli iqtisodiyot va dasturiy mahsulotlar bozori talablariga javob beradigan, fundamental bilim va amaliy muhandislik ko‘nikmalariga ega yetuk mutaxassislarni tayyorlash.",
+    "about_mission_ru": "",
+    "about_mission_en": "",
+    "about_vision": "2030-yilga qadar Markaziy Osiyodagi yetakchi IT-ta’lim va ilmiy-tadqiqot markaziga aylanish, xalqaro akkreditatsiyadan o‘tgan ta’lim dasturlarini kengaytirish.",
+    "about_vision_ru": "",
+    "about_vision_en": "",
+    "about_history": "Fakultet 2013-yilda axborot texnologiyalari yo‘nalishidagi kadrlar tayyorlashni kuchaytirish maqsadida tashkil etilgan. O‘tgan davr mobaynida minglab bitiruvchilar respublika va xorijiy IT-kompaniyalarda muvaffaqiyatli faoliyat yuritib kelmoqda.",
+    "about_history_ru": "",
+    "about_history_en": "",
+    "council_intro": "Fakultet kengashi o‘quv, ilmiy-tadqiqot, ma’naviy-ma’rifiy va kadrlar tayyorlash faoliyatini muvofiqlashtiruvchi oliy kollegial organdir.",
+    "council_intro_ru": "",
+    "council_intro_en": "",
+    "about_banner": "branding/about_banner_NAhewgM.png",
+    "address": "100084, Toshkent shahri, Yunusobod tumani, Amir Temur shoh ko‘chasi, 108-uy, B-bino",
+    "address_ru": "100084, г. Ташкент, Юнусабадский район, пр. Амира Темура, 108, корпус Б",
+    "address_en": "108 Amir Temur Avenue, Building B, Yunusabad District, 100084 Tashkent",
+    "working_hours": "Dushanba–Shanba: 08:30 – 17:30",
+    "working_hours_ru": "Пн–Сб: 08:30 – 17:30",
+    "working_hours_en": "Mon–Sat: 08:30 – 17:30",
+    "phone_dean": "+998 71 238 64 40",
+    "phone_admission": "+998 71 238 64 45",
+    "email": "dif@tuit.uz",
+    "telegram_url": "https://t.me/tuit_dif_rasmiy",
+    "telegram_handle": "@tuit_dif_rasmiy",
+    "instagram_url": "https://instagram.com/tuit_dif",
+    "youtube_url": "https://youtube.com/@tuit_official",
+    "map_embed_url": "",
+    "footer_description": "Muhammad al-Xorazmiy nomidagi TATU Dasturiy injiniring fakultetining rasmiy axborot portali.",
+    "footer_description_ru": "",
+    "footer_description_en": "",
+    "is_active": true,
+    "updated_at": "2026-11-30T09:35:13.425Z"
+  }
+},
+{
+  "model": "portal.facultystat",
+  "pk": 9,
+  "fields": {
+    "label": "Tahsil olayotgan talabalar",
+    "label_ru": "Обучающихся студентов",
+    "label_en": "Enrolled Students",
+    "value": "2 480",
+    "suffix": "+",
+    "icon": "students",
+    "order": 1,
+    "show_on_home": true
+  }
+},
+{
+  "model": "portal.facultystat",
+  "pk": 10,
+  "fields": {
+    "label": "Professor-o'qituvchilar",
+    "label_ru": "Профессоров и преподавателей",
+    "label_en": "Academic Staff",
+    "value": "96",
+    "suffix": "+",
+    "icon": "teachers",
+    "order": 2,
+    "show_on_home": true
+  }
+},
+{
+  "model": "portal.facultystat",
+  "pk": 11,
+  "fields": {
+    "label": "Mutaxassislik kafedralari",
+    "label_ru": "Выпускающих кафедр",
+    "label_en": "Academic Departments",
+    "value": "4",
+    "suffix": "",
+    "icon": "departments",
+    "order": 3,
+    "show_on_home": true
+  }
+},
+{
+  "model": "portal.facultystat",
+  "pk": 12,
+  "fields": {
+    "label": "Bitiruvchilar bandligi",
+    "label_ru": "Трудоустройство выпускников",
+    "label_en": "Graduate Employment",
+    "value": "94",
+    "suffix": "%",
+    "icon": "employment",
+    "order": 4,
+    "show_on_home": true
+  }
+},
+{
+  "model": "portal.historymilestone",
+  "pk": 9,
+  "fields": {
+    "year": "2013",
+    "title": "Fakultet tashkil etilishi",
+    "title_ru": "",
+    "title_en": "",
+    "description": "Dasturiy injiniring yo‘nalishida ilk bakalavriat guruhlari qabul qilindi.",
+    "description_ru": "",
+    "description_en": "",
+    "order": 1
+  }
+},
+{
+  "model": "portal.historymilestone",
+  "pk": 10,
+  "fields": {
+    "year": "2018",
+    "title": "Kredit-modul tizimiga o‘tish",
+    "title_ru": "",
+    "title_en": "",
+    "description": "Xalqaro ECTS standartlari asosidagi o‘quv rejalari joriy etildi.",
+    "description_ru": "",
+    "description_en": "",
+    "order": 2
+  }
+},
+{
+  "model": "portal.historymilestone",
+  "pk": 11,
+  "fields": {
+    "year": "2022",
+    "title": "Sun’iy intellekt laboratoriyasi",
+    "title_ru": "",
+    "title_en": "",
+    "description": "Zamonaviy GPU klasterlariga ega ilmiy-tadqiqot markazi ochildi.",
+    "description_ru": "",
+    "description_en": "",
+    "order": 3
+  }
+},
+{
+  "model": "portal.historymilestone",
+  "pk": 12,
+  "fields": {
+    "year": "2025",
+    "title": "Xalqaro akkreditatsiya",
+    "title_ru": "",
+    "title_en": "",
+    "description": "Asosiy ta’lim yo‘nalishlari xalqaro muhandislik akkreditatsiyasidan muvaffaqiyatli o‘tdi.",
+    "description_ru": "",
+    "description_en": "",
+    "order": 4
+  }
+},
+{
+  "model": "portal.deanofficemember",
+  "pk": 1,
+  "fields": {
+    "full_name": "Rustamov Baxtiyor Anvarovich",
+    "position": "Fakultet dekani",
+    "position_ru": "Декан факультета",
+    "position_en": "Dean of the Faculty",
+    "academic_degree": "Texnika fanlari doktori (DSc), professor",
+    "academic_degree_ru": "",
+    "academic_degree_en": "",
+    "photo": "dean_office/dean_office_1.png",
+    "reception_hours": "Seshanba va Juma: 14:00 – 17:00",
+    "reception_hours_ru": "",
+    "reception_hours_en": "",
+    "room_number": "B-bino, 201-xona",
+    "phone": "+998 71 238 64 40",
+    "email": "b.rustamov@tuit.uz",
+    "order": 1,
+    "is_active": true
+  }
+},
+{
+  "model": "portal.deanofficemember",
+  "pk": 2,
+  "fields": {
+    "full_name": "Toshmatova Gulnora Erkinovna",
+    "position": "O'quv ishlari bo'yicha dekan o'rinbosari",
+    "position_ru": "Заместитель декана по учебной работе",
+    "position_en": "Vice Dean for Academic Affairs",
+    "academic_degree": "PhD, dotsent",
+    "academic_degree_ru": "",
+    "academic_degree_en": "",
+    "photo": "dean_office/dean_office_2.png",
+    "reception_hours": "Dushanba–Shanba: 10:00 – 13:00",
+    "reception_hours_ru": "",
+    "reception_hours_en": "",
+    "room_number": "B-bino, 202-xona",
+    "phone": "+998 71 238 64 42",
+    "email": "g.toshmatova@tuit.uz",
+    "order": 2,
+    "is_active": true
+  }
+},
+{
+  "model": "portal.deanofficemember",
+  "pk": 3,
+  "fields": {
+    "full_name": "Nazarov Otabek Rustamovich",
+    "position": "Ilmiy ishlar va innovatsiyalar bo'yicha dekan o'rinbosari",
+    "position_ru": "Заместитель декана по научной работе",
+    "position_en": "Vice Dean for Research & Innovation",
+    "academic_degree": "PhD, dotsent",
+    "academic_degree_ru": "",
+    "academic_degree_en": "",
+    "photo": "dean_office/dean_office_3.png",
+    "reception_hours": "Dushanba va Chorshanba: 14:00 – 16:30",
+    "reception_hours_ru": "",
+    "reception_hours_en": "",
+    "room_number": "B-bino, 203-xona",
+    "phone": "+998 71 238 64 43",
+    "email": "o.nazarov@tuit.uz",
+    "order": 3,
+    "is_active": true
+  }
+},
+{
+  "model": "portal.deanofficemember",
+  "pk": 4,
+  "fields": {
+    "full_name": "Qodirov Jasur Shuxratovich",
+    "position": "Yoshlar masalalari va ma'naviy-ma'rifiy ishlar bo'yicha dekan o'rinbosari",
+    "position_ru": "Заместитель декана по делам молодежи",
+    "position_en": "Vice Dean for Youth Affairs",
+    "academic_degree": "Katta o‘qituvchi",
+    "academic_degree_ru": "",
+    "academic_degree_en": "",
+    "photo": "dean_office/dean_office_4.png",
+    "reception_hours": "Har kuni: 09:00 – 16:00",
+    "reception_hours_ru": "",
+    "reception_hours_en": "",
+    "room_number": "B-bino, 204-xona",
+    "phone": "+998 71 238 64 44",
+    "email": "j.qodirov@tuit.uz",
+    "order": 4,
+    "is_active": true
+  }
+},
+{
+  "model": "portal.facultycouncilmember",
+  "pk": 1,
+  "fields": {
+    "full_name": "Rustamov Baxtiyor Anvarovich",
+    "main_position": "Fakultet dekani, t.f.d. (DSc), professor",
+    "main_position_ru": "",
+    "main_position_en": "",
+    "council_role": "Kengash raisi",
+    "council_role_ru": "",
+    "council_role_en": "",
+    "order": 1,
+    "is_active": true
+  }
+},
+{
+  "model": "portal.facultycouncilmember",
+  "pk": 2,
+  "fields": {
+    "full_name": "Toshmatova Gulnora Erkinovna",
+    "main_position": "O'quv ishlari bo'yicha dekan o'rinbosari, PhD, dotsent",
+    "main_position_ru": "",
+    "main_position_en": "",
+    "council_role": "Kengash raisi o‘rinbosari",
+    "council_role_ru": "",
+    "council_role_en": "",
+    "order": 2,
+    "is_active": true
+  }
+},
+{
+  "model": "portal.facultycouncilmember",
+  "pk": 3,
+  "fields": {
+    "full_name": "Karimov Sardorbek Ulug‘bekovich",
+    "main_position": "Dasturiy injiniring kafedrasi mudiri, PhD, dotsent",
+    "main_position_ru": "",
+    "main_position_en": "",
+    "council_role": "Kengash kotibi",
+    "council_role_ru": "",
+    "council_role_en": "",
+    "order": 3,
+    "is_active": true
+  }
+},
+{
+  "model": "portal.facultycouncilmember",
+  "pk": 4,
+  "fields": {
+    "full_name": "Rahmatullayev Jamshid Tursunovich",
+    "main_position": "Sun'iy intellekt kafedrasi mudiri, t.f.d. (DSc), professor",
+    "main_position_ru": "",
+    "main_position_en": "",
+    "council_role": "Kengash a'zosi",
+    "council_role_ru": "",
+    "council_role_en": "",
+    "order": 4,
+    "is_active": true
+  }
+},
+{
+  "model": "portal.facultycouncilmember",
+  "pk": 5,
+  "fields": {
+    "full_name": "Xolmatov Dilshod Mahmudovich",
+    "main_position": "Kiberxavfsizlik kafedrasi mudiri, PhD, dotsent",
+    "main_position_ru": "",
+    "main_position_en": "",
+    "council_role": "Kengash a'zosi",
+    "council_role_ru": "",
+    "council_role_en": "",
+    "order": 5,
+    "is_active": true
+  }
+},
+{
+  "model": "portal.facultycouncilmember",
+  "pk": 6,
+  "fields": {
+    "full_name": "Abdullayeva Madina Shavkatovna",
+    "main_position": "Veb-texnologiyalar kafedrasi mudiri, PhD, dotsent",
+    "main_position_ru": "",
+    "main_position_en": "",
+    "council_role": "Kengash a'zosi",
+    "council_role_ru": "",
+    "council_role_en": "",
+    "order": 6,
+    "is_active": true
+  }
+},
+{
+  "model": "portal.facultycouncilmember",
+  "pk": 7,
+  "fields": {
+    "full_name": "Nazarov Otabek Rustamovich",
+    "main_position": "Ilmiy ishlar bo'yicha dekan o'rinbosari, PhD, dotsent",
+    "main_position_ru": "",
+    "main_position_en": "",
+    "council_role": "Kengash a'zosi",
+    "council_role_ru": "",
+    "council_role_en": "",
+    "order": 7,
+    "is_active": true
+  }
+},
+{
+  "model": "portal.department",
+  "pk": 9,
+  "fields": {
+    "name": "Dasturiy injiniring kafedrasi",
+    "name_ru": "Кафедра программной инженерии",
+    "name_en": "Department of Software Engineering",
+    "slug": "dasturiy-injiniring-kafedrasi",
+    "code": "DI-01",
+    "short_description": "Korporativ dasturiy tizimlar arxitekturasi, DevOps va sifat nazorati bo‘yicha yetakchi kafedra.",
+    "short_description_ru": "",
+    "short_description_en": "",
+    "description": "Dasturiy injiniring kafedrasi talabalarga zamonaviy dasturiy mahsulotlarni loyihalash, ishlab chiqish, testlash va qo‘llab-quvvatlashning barcha bosqichlarini chuqur o‘rgatadi.",
+    "description_ru": "",
+    "description_en": "",
+    "research_areas": "Bulutli hisoblash arxitekturasi\nMikroservis tizimlar\nAvtomatlashtirilgan dasturiy testlash",
+    "research_areas_ru": "",
+    "research_areas_en": "",
+    "head_name": "dots. Karimov Sardorbek Ulug‘bekovich",
+    "head_photo": "departments/heads/dasturiy-injiniring-kafedrasi_head_s1vJ3Zl.png",
+    "head_degree": "PhD, dotsent",
+    "head_degree_ru": "",
+    "head_degree_en": "",
+    "head_reception_hours": "Seshanba va Payshanba: 14:00 – 17:00",
+    "head_reception_hours_ru": "",
+    "head_reception_hours_en": "",
+    "phone": "+998 71 238 64 51",
+    "email": "di_kafedra@tuit.uz",
+    "room_number": "B-bino, 304-xona",
+    "established_year": 2013,
+    "cover_image": "departments/dasturiy-injiniring-kafedrasi_MeDKpzH.png",
+    "order": 1,
+    "is_active": true
+  }
+},
+{
+  "model": "portal.department",
+  "pk": 10,
+  "fields": {
+    "name": "Sun’iy intellekt va ma’lumotlar ilmi kafedrasi",
+    "name_ru": "Кафедра искусственного интеллекта",
+    "name_en": "Department of Artificial Intelligence & Data Science",
+    "slug": "suniy-intellekt-kafedrasi",
+    "code": "SI-02",
+    "short_description": "Mashinaviy o‘qitish, kompyuter ko‘rishi va tabiiy tilni qayta ishlash (O‘zbek tili NLP) tadqiqotlari.",
+    "short_description_ru": "",
+    "short_description_en": "",
+    "description": "Kafedra neyron tarmoqlar, katta ma’lumotlar tahlili va o‘zbek tilidagi intellektual tizimlarni yaratish bo‘yicha fundamental hamda amaliy tadqiqotlar olib boradi.",
+    "description_ru": "",
+    "description_en": "",
+    "research_areas": "Mashinaviy o‘qitish va chuqur tarmoqlar\nO‘zbek tili uchun NLP modellar\nKompyuter ko‘rishi tizimlari",
+    "research_areas_ru": "",
+    "research_areas_en": "",
+    "head_name": "prof. Rahmatullayev Jamshid Tursunovich",
+    "head_photo": "departments/heads/suniy-intellekt-kafedrasi_head_uKNceLX.png",
+    "head_degree": "Texnika fanlari doktori (DSc), professor",
+    "head_degree_ru": "",
+    "head_degree_en": "",
+    "head_reception_hours": "Seshanba va Payshanba: 14:00 – 17:00",
+    "head_reception_hours_ru": "",
+    "head_reception_hours_en": "",
+    "phone": "+998 71 238 64 52",
+    "email": "si_kafedra@tuit.uz",
+    "room_number": "B-bino, 408-xona",
+    "established_year": 2020,
+    "cover_image": "departments/suniy-intellekt-kafedrasi_EpDrQeK.png",
+    "order": 2,
+    "is_active": true
+  }
+},
+{
+  "model": "portal.department",
+  "pk": 11,
+  "fields": {
+    "name": "Kiberxavfsizlik va tarmoq tizimlari kafedrasi",
+    "name_ru": "Кафедра кибербезопасности и сетевых систем",
+    "name_en": "Department of Cybersecurity and Network Systems",
+    "slug": "kiberxavfsizlik-kafedrasi",
+    "code": "KX-03",
+    "short_description": "Axborot xavfsizligi, kriptografik protokollar va tarmoq infratuzilmasini himoyalash.",
+    "short_description_ru": "",
+    "short_description_en": "",
+    "description": "Kafedrada davlat va korporativ axborot tizimlarini kiberhujumlardan himoyalash, penetratsion testlash va xavfsiz tarmoq arxitekturasini qurish fanlari o‘qitiladi.",
+    "description_ru": "",
+    "description_en": "",
+    "research_areas": "Tarmoq xavfsizligi va SOC tizimlar\nAmaliy kriptografiya\nVeb-ilovalarni himoyalash",
+    "research_areas_ru": "",
+    "research_areas_en": "",
+    "head_name": "dots. Xolmatov Dilshod Mahmudovich",
+    "head_photo": "departments/heads/kiberxavfsizlik-kafedrasi_head_tEL1xFW.png",
+    "head_degree": "PhD, dotsent",
+    "head_degree_ru": "",
+    "head_degree_en": "",
+    "head_reception_hours": "Seshanba va Payshanba: 14:00 – 17:00",
+    "head_reception_hours_ru": "",
+    "head_reception_hours_en": "",
+    "phone": "+998 71 238 64 53",
+    "email": "kx_kafedra@tuit.uz",
+    "room_number": "B-bino, 215-xona",
+    "established_year": 2016,
+    "cover_image": "departments/kiberxavfsizlik-kafedrasi_adKmDMB.png",
+    "order": 3,
+    "is_active": true
+  }
+},
+{
+  "model": "portal.department",
+  "pk": 12,
+  "fields": {
+    "name": "Veb-texnologiyalar va mobil tizimlar kafedrasi",
+    "name_ru": "Кафедра веб-технологий и мобильных систем",
+    "name_en": "Department of Web Technologies and Mobile Systems",
+    "slug": "veb-texnologiyalar-kafedrasi",
+    "code": "VM-04",
+    "short_description": "Full-Stack veb-platformalar, mobil ilovalar va UI/UX muhandisligi bo‘yicha mutaxassislar tayyorlaydi.",
+    "short_description_ru": "",
+    "short_description_en": "",
+    "description": "Kafedra zamonaviy veb-freymvorklar, yuqori yuklamali server tizimlari va kross-platforma mobil ilovalar yaratish amaliyotiga ixtisoslashgan.",
+    "description_ru": "",
+    "description_en": "",
+    "research_areas": "Yuqori yuklamali veb-tizimlar\nMobil ilovalar muhandisligi\nRaqamli ta’lim platformalari",
+    "research_areas_ru": "",
+    "research_areas_en": "",
+    "head_name": "dots. Abdullayeva Madina Shavkatovna",
+    "head_photo": "departments/heads/veb-texnologiyalar-kafedrasi_head_ilz5oS0.png",
+    "head_degree": "PhD, dotsent",
+    "head_degree_ru": "",
+    "head_degree_en": "",
+    "head_reception_hours": "Seshanba va Payshanba: 14:00 – 17:00",
+    "head_reception_hours_ru": "",
+    "head_reception_hours_en": "",
+    "phone": "+998 71 238 64 54",
+    "email": "vm_kafedra@tuit.uz",
+    "room_number": "B-bino, 312-xona",
+    "established_year": 2019,
+    "cover_image": "departments/veb-texnologiyalar-kafedrasi_uVAYjQW.png",
+    "order": 4,
+    "is_active": true
+  }
+},
+{
+  "model": "portal.teacher",
+  "pk": 27,
+  "fields": {
+    "department": 9,
+    "full_name": "prof. Rustamov Baxtiyor Anvarovich",
+    "photo": "teachers/teacher_1_5zkgmB9.png",
+    "position": "professor",
+    "academic_degree": "Texnika fanlari doktori (DSc), professor",
+    "academic_degree_ru": "",
+    "academic_degree_en": "",
+    "google_scholar_url": "https://scholar.google.com/citations?user=dif_1",
+    "scopus_url": "https://www.scopus.com/authid/detail.uri?authorId=572000001",
+    "order": 1,
+    "is_active": true
+  }
+},
+{
+  "model": "portal.teacher",
+  "pk": 28,
+  "fields": {
+    "department": 9,
+    "full_name": "dots. Karimov Sardorbek Ulug‘bekovich",
+    "photo": "teachers/teacher_2_tVSfQYQ.png",
+    "position": "docent",
+    "academic_degree": "PhD, dotsent",
+    "academic_degree_ru": "",
+    "academic_degree_en": "",
+    "google_scholar_url": "https://scholar.google.com/citations?user=dif_2",
+    "scopus_url": "https://www.scopus.com/authid/detail.uri?authorId=572000002",
+    "order": 2,
+    "is_active": true
+  }
+},
+{
+  "model": "portal.teacher",
+  "pk": 29,
+  "fields": {
+    "department": 9,
+    "full_name": "Ismoilov Farrux Baxromovich",
+    "photo": "teachers/teacher_3_urQ0zAh.png",
+    "position": "senior_lecturer",
+    "academic_degree": "Katta o'qituvchi, PhD izlanuvchisi",
+    "academic_degree_ru": "",
+    "academic_degree_en": "",
+    "google_scholar_url": "https://scholar.google.com/citations?user=dif_3",
+    "scopus_url": "https://www.scopus.com/authid/detail.uri?authorId=572000003",
+    "order": 3,
+    "is_active": true
+  }
+},
+{
+  "model": "portal.teacher",
+  "pk": 30,
+  "fields": {
+    "department": 9,
+    "full_name": "Yusupova Dilnoza Azimovna",
+    "photo": "teachers/teacher_4_ZsMZbqI.png",
+    "position": "assistant",
+    "academic_degree": "Magistr, assistent",
+    "academic_degree_ru": "",
+    "academic_degree_en": "",
+    "google_scholar_url": "https://scholar.google.com/citations?user=dif_4",
+    "scopus_url": "https://www.scopus.com/authid/detail.uri?authorId=572000004",
+    "order": 4,
+    "is_active": true
+  }
+},
+{
+  "model": "portal.teacher",
+  "pk": 31,
+  "fields": {
+    "department": 10,
+    "full_name": "prof. Rahmatullayev Jamshid Tursunovich",
+    "photo": "teachers/teacher_5_xFiCrbz.png",
+    "position": "professor",
+    "academic_degree": "Texnika fanlari doktori (DSc), professor",
+    "academic_degree_ru": "",
+    "academic_degree_en": "",
+    "google_scholar_url": "https://scholar.google.com/citations?user=dif_5",
+    "scopus_url": "https://www.scopus.com/authid/detail.uri?authorId=572000005",
+    "order": 1,
+    "is_active": true
+  }
+},
+{
+  "model": "portal.teacher",
+  "pk": 32,
+  "fields": {
+    "department": 10,
+    "full_name": "dots. Nazarov Otabek Rustamovich",
+    "photo": "teachers/teacher_6_rXCb7QT.png",
+    "position": "docent",
+    "academic_degree": "PhD, dotsent",
+    "academic_degree_ru": "",
+    "academic_degree_en": "",
+    "google_scholar_url": "https://scholar.google.com/citations?user=dif_6",
+    "scopus_url": "https://www.scopus.com/authid/detail.uri?authorId=572000006",
+    "order": 2,
+    "is_active": true
+  }
+},
+{
+  "model": "portal.teacher",
+  "pk": 33,
+  "fields": {
+    "department": 10,
+    "full_name": "Mirzayeva Kamola Bahodirovna",
+    "photo": "teachers/teacher_7_LgG2tnq.png",
+    "position": "senior_lecturer",
+    "academic_degree": "Katta o'qituvchi",
+    "academic_degree_ru": "",
+    "academic_degree_en": "",
+    "google_scholar_url": "https://scholar.google.com/citations?user=dif_7",
+    "scopus_url": "https://www.scopus.com/authid/detail.uri?authorId=572000007",
+    "order": 3,
+    "is_active": true
+  }
+},
+{
+  "model": "portal.teacher",
+  "pk": 34,
+  "fields": {
+    "department": 11,
+    "full_name": "dots. Xolmatov Dilshod Mahmudovich",
+    "photo": "teachers/teacher_8_CpGutRQ.png",
+    "position": "docent",
+    "academic_degree": "PhD, dotsent",
+    "academic_degree_ru": "",
+    "academic_degree_en": "",
+    "google_scholar_url": "https://scholar.google.com/citations?user=dif_8",
+    "scopus_url": "https://www.scopus.com/authid/detail.uri?authorId=572000008",
+    "order": 1,
+    "is_active": true
+  }
+},
+{
+  "model": "portal.teacher",
+  "pk": 35,
+  "fields": {
+    "department": 11,
+    "full_name": "prof. Aliyev Ulug‘bek Karimovich",
+    "photo": "teachers/teacher_9_2z9DSe0.png",
+    "position": "professor",
+    "academic_degree": "Texnika fanlari doktori (DSc), professor",
+    "academic_degree_ru": "",
+    "academic_degree_en": "",
+    "google_scholar_url": "https://scholar.google.com/citations?user=dif_9",
+    "scopus_url": "https://www.scopus.com/authid/detail.uri?authorId=572000009",
+    "order": 2,
+    "is_active": true
+  }
+},
+{
+  "model": "portal.teacher",
+  "pk": 36,
+  "fields": {
+    "department": 11,
+    "full_name": "Sobirov Javohir Tohirovich",
+    "photo": "teachers/teacher_10_eZyYFRB.png",
+    "position": "senior_lecturer",
+    "academic_degree": "Katta o'qituvchi",
+    "academic_degree_ru": "",
+    "academic_degree_en": "",
+    "google_scholar_url": "https://scholar.google.com/citations?user=dif_10",
+    "scopus_url": "https://www.scopus.com/authid/detail.uri?authorId=572000010",
+    "order": 3,
+    "is_active": true
+  }
+},
+{
+  "model": "portal.teacher",
+  "pk": 37,
+  "fields": {
+    "department": 12,
+    "full_name": "dots. Abdullayeva Madina Shavkatovna",
+    "photo": "teachers/teacher_11_x1O4hqS.png",
+    "position": "docent",
+    "academic_degree": "PhD, dotsent",
+    "academic_degree_ru": "",
+    "academic_degree_en": "",
+    "google_scholar_url": "https://scholar.google.com/citations?user=dif_11",
+    "scopus_url": "https://www.scopus.com/authid/detail.uri?authorId=572000011",
+    "order": 1,
+    "is_active": true
+  }
+},
+{
+  "model": "portal.teacher",
+  "pk": 38,
+  "fields": {
+    "department": 12,
+    "full_name": "dots. Toshmatova Gulnora Erkinovna",
+    "photo": "teachers/teacher_12_E91jdzL.png",
+    "position": "docent",
+    "academic_degree": "PhD, dotsent",
+    "academic_degree_ru": "",
+    "academic_degree_en": "",
+    "google_scholar_url": "https://scholar.google.com/citations?user=dif_12",
+    "scopus_url": "https://www.scopus.com/authid/detail.uri?authorId=572000012",
+    "order": 2,
+    "is_active": true
+  }
+},
+{
+  "model": "portal.teacher",
+  "pk": 39,
+  "fields": {
+    "department": 12,
+    "full_name": "Raximov Temur Alisherovich",
+    "photo": "teachers/teacher_13_O5bkg65.png",
+    "position": "senior_lecturer",
+    "academic_degree": "Katta o'qituvchi",
+    "academic_degree_ru": "",
+    "academic_degree_en": "",
+    "google_scholar_url": "https://scholar.google.com/citations?user=dif_13",
+    "scopus_url": "https://www.scopus.com/authid/detail.uri?authorId=572000013",
+    "order": 3,
+    "is_active": true
+  }
+},
+{
+  "model": "portal.subject",
+  "pk": 29,
+  "fields": {
+    "department": 9,
+    "name": "Dasturlash asoslari va algoritmlar",
+    "name_ru": "",
+    "name_en": "",
+    "degree_level": "bachelor",
+    "semester": "1-semestr",
+    "credits": 6,
+    "order": 1,
+    "is_active": true
+  }
+},
+{
+  "model": "portal.subject",
+  "pk": 30,
+  "fields": {
+    "department": 9,
+    "name": "Obyektga yo‘naltirilgan dasturlash",
+    "name_ru": "",
+    "name_en": "",
+    "degree_level": "bachelor",
+    "semester": "2-semestr",
+    "credits": 6,
+    "order": 2,
+    "is_active": true
+  }
+},
+{
+  "model": "portal.subject",
+  "pk": 31,
+  "fields": {
+    "department": 9,
+    "name": "Dasturiy tizimlar arxitekturasi",
+    "name_ru": "",
+    "name_en": "",
+    "degree_level": "bachelor",
+    "semester": "5-semestr",
+    "credits": 5,
+    "order": 3,
+    "is_active": true
+  }
+},
+{
+  "model": "portal.subject",
+  "pk": 32,
+  "fields": {
+    "department": 9,
+    "name": "Korporativ mikroservis tizimlarini loyihalash",
+    "name_ru": "",
+    "name_en": "",
+    "degree_level": "master",
+    "semester": "1-semestr",
+    "credits": 6,
+    "order": 1,
+    "is_active": true
+  }
+},
+{
+  "model": "portal.subject",
+  "pk": 33,
+  "fields": {
+    "department": 9,
+    "name": "DevOps va bulutli infratuzilma",
+    "name_ru": "",
+    "name_en": "",
+    "degree_level": "master",
+    "semester": "2-semestr",
+    "credits": 5,
+    "order": 2,
+    "is_active": true
+  }
+},
+{
+  "model": "portal.subject",
+  "pk": 34,
+  "fields": {
+    "department": 10,
+    "name": "Mashinaviy o‘qitish asoslari",
+    "name_ru": "",
+    "name_en": "",
+    "degree_level": "bachelor",
+    "semester": "5-semestr",
+    "credits": 6,
+    "order": 1,
+    "is_active": true
+  }
+},
+{
+  "model": "portal.subject",
+  "pk": 35,
+  "fields": {
+    "department": 10,
+    "name": "Katta ma’lumotlar (Big Data) tahlili",
+    "name_ru": "",
+    "name_en": "",
+    "degree_level": "bachelor",
+    "semester": "6-semestr",
+    "credits": 5,
+    "order": 2,
+    "is_active": true
+  }
+},
+{
+  "model": "portal.subject",
+  "pk": 36,
+  "fields": {
+    "department": 10,
+    "name": "Chuqur neyron tarmoqlar va NLP",
+    "name_ru": "",
+    "name_en": "",
+    "degree_level": "master",
+    "semester": "1-semestr",
+    "credits": 6,
+    "order": 1,
+    "is_active": true
+  }
+},
+{
+  "model": "portal.subject",
+  "pk": 37,
+  "fields": {
+    "department": 11,
+    "name": "Axborot xavfsizligi asoslari",
+    "name_ru": "",
+    "name_en": "",
+    "degree_level": "bachelor",
+    "semester": "4-semestr",
+    "credits": 5,
+    "order": 1,
+    "is_active": true
+  }
+},
+{
+  "model": "portal.subject",
+  "pk": 38,
+  "fields": {
+    "department": 11,
+    "name": "Amaliy kriptografiya",
+    "name_ru": "",
+    "name_en": "",
+    "degree_level": "bachelor",
+    "semester": "6-semestr",
+    "credits": 5,
+    "order": 2,
+    "is_active": true
+  }
+},
+{
+  "model": "portal.subject",
+  "pk": 39,
+  "fields": {
+    "department": 11,
+    "name": "Tarmoq infratuzilmasini himoyalash (SOC)",
+    "name_ru": "",
+    "name_en": "",
+    "degree_level": "master",
+    "semester": "2-semestr",
+    "credits": 6,
+    "order": 1,
+    "is_active": true
+  }
+},
+{
+  "model": "portal.subject",
+  "pk": 40,
+  "fields": {
+    "department": 12,
+    "name": "Veb-dasturlash (HTML, CSS, Tailwind, JS)",
+    "name_ru": "",
+    "name_en": "",
+    "degree_level": "bachelor",
+    "semester": "3-semestr",
+    "credits": 6,
+    "order": 1,
+    "is_active": true
+  }
+},
+{
+  "model": "portal.subject",
+  "pk": 41,
+  "fields": {
+    "department": 12,
+    "name": "Backend veb-tizimlar (Python/Django)",
+    "name_ru": "",
+    "name_en": "",
+    "degree_level": "bachelor",
+    "semester": "5-semestr",
+    "credits": 6,
+    "order": 2,
+    "is_active": true
+  }
+},
+{
+  "model": "portal.subject",
+  "pk": 42,
+  "fields": {
+    "department": 12,
+    "name": "Yuqori yuklamali veb-platformalar muhandisligi",
+    "name_ru": "",
+    "name_en": "",
+    "degree_level": "master",
+    "semester": "1-semestr",
+    "credits": 6,
+    "order": 1,
+    "is_active": true
+  }
+},
+{
+  "model": "portal.facultymember",
+  "pk": 15,
+  "fields": {
+    "full_name": "Rustamov Baxtiyor Anvarovich",
+    "slug": "rustamov-baxtiyor",
+    "role_type": "leadership",
+    "position": "Fakultet dekani",
+    "position_ru": "",
+    "position_en": "",
+    "academic_degree": "Texnika fanlari doktori (DSc), professor",
+    "academic_degree_ru": "",
+    "academic_degree_en": "",
+    "department": 9,
+    "photo": "staff/rustamov-baxtiyor_ynxy0DT.png",
+    "bio": "Taqsimlangan hisoblash tizimlari va dasturiy injiniring bo‘yicha 80 dan ortiq ilmiy ishlar muallifi.",
+    "bio_ru": "",
+    "bio_en": "",
+    "research_interests": "Taqsimlangan tizimlar, dasturiy arxitektura",
+    "research_interests_ru": "",
+    "research_interests_en": "",
+    "reception_hours": "Seshanba va Juma: 14:00 – 17:00",
+    "reception_hours_ru": "",
+    "reception_hours_en": "",
+    "email": "b.rustamov@tuit.uz",
+    "phone": "+998 71 238 64 40",
+    "orcid_url": "",
+    "scholar_url": "",
+    "syllabus_or_cv": "documents/staff/rustamov-baxtiyor_cv_eYIv1Ue.pdf",
+    "is_leadership": true,
+    "order": 1,
+    "is_active": true
+  }
+},
+{
+  "model": "portal.facultymember",
+  "pk": 16,
+  "fields": {
+    "full_name": "Toshmatova Gulnora Erkinovna",
+    "slug": "toshmatova-gulnora",
+    "role_type": "leadership",
+    "position": "O'quv ishlari bo'yicha dekan o'rinbosari",
+    "position_ru": "",
+    "position_en": "",
+    "academic_degree": "PhD, dotsent",
+    "academic_degree_ru": "",
+    "academic_degree_en": "",
+    "department": 12,
+    "photo": "staff/toshmatova-gulnora_HCUGQuT.png",
+    "bio": "Kredit-modul o‘quv jarayonlari va HEMIS akademik tizimi koordinatori.",
+    "bio_ru": "",
+    "bio_en": "",
+    "research_interests": "Raqamli pedagogika, veb-tizimlar",
+    "research_interests_ru": "",
+    "research_interests_en": "",
+    "reception_hours": "Har kuni: 10:00 – 13:00",
+    "reception_hours_ru": "",
+    "reception_hours_en": "",
+    "email": "g.toshmatova@tuit.uz",
+    "phone": "+998 71 238 64 42",
+    "orcid_url": "",
+    "scholar_url": "",
+    "syllabus_or_cv": "documents/staff/toshmatova-gulnora_cv_luFe9TT.pdf",
+    "is_leadership": true,
+    "order": 2,
+    "is_active": true
+  }
+},
+{
+  "model": "portal.facultymember",
+  "pk": 17,
+  "fields": {
+    "full_name": "Nazarov Otabek Rustamovich",
+    "slug": "nazarov-otabek",
+    "role_type": "leadership",
+    "position": "Ilmiy ishlar va innovatsiyalar bo'yicha dekan o'rinbosari",
+    "position_ru": "",
+    "position_en": "",
+    "academic_degree": "PhD, dotsent",
+    "academic_degree_ru": "",
+    "academic_degree_en": "",
+    "department": 10,
+    "photo": "staff/nazarov-otabek_b0m17fV.png",
+    "bio": "Yosh olimlar kengashi va xalqaro grant loyihalari rahbari.",
+    "bio_ru": "",
+    "bio_en": "",
+    "research_interests": "Sun’iy intellekt, ma’lumotlar tahlili",
+    "research_interests_ru": "",
+    "research_interests_en": "",
+    "reception_hours": "Dushanba va Chorshanba: 14:00 – 16:30",
+    "reception_hours_ru": "",
+    "reception_hours_en": "",
+    "email": "o.nazarov@tuit.uz",
+    "phone": "+998 71 238 64 43",
+    "orcid_url": "",
+    "scholar_url": "",
+    "syllabus_or_cv": "documents/staff/nazarov-otabek_cv_sgAJf7H.pdf",
+    "is_leadership": true,
+    "order": 3,
+    "is_active": true
+  }
+},
+{
+  "model": "portal.facultymember",
+  "pk": 18,
+  "fields": {
+    "full_name": "Karimov Sardorbek Ulug‘bekovich",
+    "slug": "karimov-sardorbek",
+    "role_type": "head",
+    "position": "Dasturiy injiniring kafedrasi mudiri",
+    "position_ru": "",
+    "position_en": "",
+    "academic_degree": "PhD, dotsent",
+    "academic_degree_ru": "",
+    "academic_degree_en": "",
+    "department": 9,
+    "photo": "staff/karimov-sardorbek_0LVoaMq.png",
+    "bio": "Yuqori yuklamali backend tizimlar va bulutli arxitektura mutaxassisi.",
+    "bio_ru": "",
+    "bio_en": "",
+    "research_interests": "Cloud Native, DevOps, Python/Django",
+    "research_interests_ru": "",
+    "research_interests_en": "",
+    "reception_hours": "Payshanba: 14:00 – 17:00",
+    "reception_hours_ru": "",
+    "reception_hours_en": "",
+    "email": "s.karimov@tuit.uz",
+    "phone": "+998 71 238 64 51",
+    "orcid_url": "",
+    "scholar_url": "",
+    "syllabus_or_cv": "documents/staff/karimov-sardorbek_cv_swscVhn.pdf",
+    "is_leadership": false,
+    "order": 4,
+    "is_active": true
+  }
+},
+{
+  "model": "portal.facultymember",
+  "pk": 19,
+  "fields": {
+    "full_name": "Rahmatullayev Jamshid Tursunovich",
+    "slug": "rahmatullayev-jamshid",
+    "role_type": "professor",
+    "position": "Sun’iy intellekt kafedrasi mudiri",
+    "position_ru": "",
+    "position_en": "",
+    "academic_degree": "Texnika fanlari doktori (DSc), professor",
+    "academic_degree_ru": "",
+    "academic_degree_en": "",
+    "department": 10,
+    "photo": "staff/rahmatullayev-jamshid_lo2Ym0R.png",
+    "bio": "Tabiiy tilni qayta ishlash va chuqur o‘qitish modellari bo‘yicha ilmiy maktab rahbari.",
+    "bio_ru": "",
+    "bio_en": "",
+    "research_interests": "NLP, Deep Learning, Data Engineering",
+    "research_interests_ru": "",
+    "research_interests_en": "",
+    "reception_hours": "Seshanba: 15:00 – 17:00",
+    "reception_hours_ru": "",
+    "reception_hours_en": "",
+    "email": "j.rahmatullayev@tuit.uz",
+    "phone": "+998 71 238 64 52",
+    "orcid_url": "",
+    "scholar_url": "",
+    "syllabus_or_cv": "documents/staff/rahmatullayev-jamshid_cv_rD1LV9S.pdf",
+    "is_leadership": false,
+    "order": 5,
+    "is_active": true
+  }
+},
+{
+  "model": "portal.facultymember",
+  "pk": 20,
+  "fields": {
+    "full_name": "Xolmatov Dilshod Mahmudovich",
+    "slug": "xolmatov-dilshod",
+    "role_type": "head",
+    "position": "Kiberxavfsizlik kafedrasi mudiri",
+    "position_ru": "",
+    "position_en": "",
+    "academic_degree": "PhD, dotsent",
+    "academic_degree_ru": "",
+    "academic_degree_en": "",
+    "department": 11,
+    "photo": "staff/xolmatov-dilshod_ZCcTOOs.png",
+    "bio": "Korporativ tarmoq xavfsizligi va kriptografik himoya tizimlari tadqiqotchisi.",
+    "bio_ru": "",
+    "bio_en": "",
+    "research_interests": "Kiberxavfsizlik, kriptografiya",
+    "research_interests_ru": "",
+    "research_interests_en": "",
+    "reception_hours": "Juma: 14:00 – 16:00",
+    "reception_hours_ru": "",
+    "reception_hours_en": "",
+    "email": "d.xolmatov@tuit.uz",
+    "phone": "+998 71 238 64 53",
+    "orcid_url": "",
+    "scholar_url": "",
+    "syllabus_or_cv": "documents/staff/xolmatov-dilshod_cv_Ee8qXsN.pdf",
+    "is_leadership": false,
+    "order": 6,
+    "is_active": true
+  }
+},
+{
+  "model": "portal.facultymember",
+  "pk": 21,
+  "fields": {
+    "full_name": "Abdullayeva Madina Shavkatovna",
+    "slug": "abdullayeva-madina",
+    "role_type": "head",
+    "position": "Veb-texnologiyalar kafedrasi mudiri",
+    "position_ru": "",
+    "position_en": "",
+    "academic_degree": "PhD, dotsent",
+    "academic_degree_ru": "",
+    "academic_degree_en": "",
+    "department": 12,
+    "photo": "staff/abdullayeva-madina_ajbZKFR.png",
+    "bio": "Zamonaviy veb-tizimlar va mobil ilovalar arxitekturasi bo‘yicha mutaxassis.",
+    "bio_ru": "",
+    "bio_en": "",
+    "research_interests": "Full-Stack Web, UI/UX, Mobil tizimlar",
+    "research_interests_ru": "",
+    "research_interests_en": "",
+    "reception_hours": "Chorshanba: 14:00 – 17:00",
+    "reception_hours_ru": "",
+    "reception_hours_en": "",
+    "email": "m.abdullayeva@tuit.uz",
+    "phone": "+998 71 238 64 54",
+    "orcid_url": "",
+    "scholar_url": "",
+    "syllabus_or_cv": "documents/staff/abdullayeva-madina_cv_mEJbV5n.pdf",
+    "is_leadership": false,
+    "order": 7,
+    "is_active": true
+  }
+},
+{
+  "model": "portal.academicprogram",
+  "pk": 11,
+  "fields": {
+    "code": "60610600",
+    "name": "Dasturiy injiniring",
+    "name_ru": "Программная инженерия",
+    "name_en": "Software Engineering",
+    "slug": "60610600-dasturiy-injiniring",
+    "degree_level": "bachelor",
+    "study_mode": "full_time",
+    "duration_years": 4,
+    "language_of_instruction": "O'zbek / Rus / Ingliz",
+    "language_of_instruction_ru": "",
+    "language_of_instruction_en": "",
+    "quota_grant": 45,
+    "quota_contract": 180,
+    "department": 9,
+    "description": "Dasturiy mahsulotlarni loyihalash, algoritmik muhandislik, veb va mobil tizimlarni ishlab chiqish hamda loyihalarni boshqarish bo‘yicha bakalavriat ta’lim yo‘nalishi.",
+    "description_ru": "",
+    "description_en": "",
+    "qualification_requirements": "Bitiruvchi dasturiy mahsulotlar hayotiy tsiklining barcha bosqichlarini boshqara olishi, zamonaviy dasturlash tillarida (Python, Java, JavaScript) mustaqil loyihalar yarata olishi, dasturiy arxitektura tamoyillarini qo'llay olishi va jamoaviy ishlab chiqish (Git, CI/CD) ko'nikmalariga ega bo'lishi shart.",
+    "qualification_requirements_ru": "",
+    "qualification_requirements_en": "",
+    "career_prospects": "Backend/Frontend dasturchi, Software Architect, QA muhandis, DevOps mutaxassisi.",
+    "career_prospects_ru": "",
+    "career_prospects_en": "",
+    "career_positions": "Backend dasturchi (Python/Java/Go)\nFrontend dasturchi (React/Vue/Angular)\nFull-Stack veb-dasturchi\nSoftware Architect\nQA muhandis (testlovchi)\nDevOps muhandis\nIT loyiha menejeri\nTizim tahlilchisi",
+    "career_positions_ru": "",
+    "career_positions_en": "",
+    "partner_organizations": "EPAM Systems\nUzCard\nPayme\nIT Park Toshkent\nSamsung R&D Uzbekistan\nClickUp\nArtel Electronics\nMinority Technologies",
+    "partner_organizations_ru": "",
+    "partner_organizations_en": "",
+    "curriculum_pdf": "documents/curricula/60610600-dasturiy-injiniring_oquv_reja_ufdziZx.pdf",
+    "order": 1,
+    "is_active": true
+  }
+},
+{
+  "model": "portal.academicprogram",
+  "pk": 12,
+  "fields": {
+    "code": "60610200",
+    "name": "Sun’iy intellekt",
+    "name_ru": "Искусственный интеллект",
+    "name_en": "Artificial Intelligence",
+    "slug": "60610200-suniy-intellekt",
+    "degree_level": "bachelor",
+    "study_mode": "full_time",
+    "duration_years": 4,
+    "language_of_instruction": "O'zbek / Ingliz",
+    "language_of_instruction_ru": "",
+    "language_of_instruction_en": "",
+    "quota_grant": 30,
+    "quota_contract": 90,
+    "department": 10,
+    "description": "Mashinaviy o‘qitish, chuqur neyron tarmoqlar, katta ma’lumotlar tahlili va intellektual tizimlar yaratish bo‘yicha zamonaviy bakalavriat dasturi.",
+    "description_ru": "",
+    "description_en": "",
+    "qualification_requirements": "Bitiruvchi mashinaviy o'qitish algoritmlarini ishlab chiqish va tatbiq etish, katta hajmdagi ma'lumotlarni tahlil qilish, neyron tarmoqlar arxitekturasini loyihalash va Python/R muhitida mustaqil ilmiy-amaliy tadqiqotlar olib borish qobiliyatiga ega bo'lishi kerak.",
+    "qualification_requirements_ru": "",
+    "qualification_requirements_en": "",
+    "career_prospects": "ML muhandis, Data Scientist, NLP tadqiqotchisi, AI tizimlar arxitektori.",
+    "career_prospects_ru": "",
+    "career_prospects_en": "",
+    "career_positions": "ML muhandis\nData Scientist\nNLP tadqiqotchisi\nAI tizimlar arxitektori\nComputer Vision muhandisi\nData Engineer\nIlmiy-tadqiqot xodimi",
+    "career_positions_ru": "",
+    "career_positions_en": "",
+    "partner_organizations": "Google Developer Groups Tashkent\nHuawei Uzbekistan\nIT Park Toshkent\nInnovatsion rivojlanish vazirligi\nFanlar akademiyasi\nUzbekiston Milliy universiteti",
+    "partner_organizations_ru": "",
+    "partner_organizations_en": "",
+    "curriculum_pdf": "documents/curricula/60610200-suniy-intellekt_oquv_reja_0opqdwm.pdf",
+    "order": 2,
+    "is_active": true
+  }
+},
+{
+  "model": "portal.academicprogram",
+  "pk": 13,
+  "fields": {
+    "code": "60610300",
+    "name": "Axborot xavfsizligi (Kiberxavfsizlik)",
+    "name_ru": "Информационная безопасность",
+    "name_en": "Cybersecurity Engineering",
+    "slug": "60610300-axborot-xavfsizligi",
+    "degree_level": "bachelor",
+    "study_mode": "full_time",
+    "duration_years": 4,
+    "language_of_instruction": "O'zbek / Rus",
+    "language_of_instruction_ru": "",
+    "language_of_instruction_en": "",
+    "quota_grant": 25,
+    "quota_contract": 75,
+    "department": 11,
+    "description": "Tarmoqlar, serverlar va dasturiy ilovalar xavfsizligini ta’minlash, kriptografik himoya hamda axborot xavfsizligi auditini o‘tkazish bo‘yicha tayyorgarlik yo‘nalishi.",
+    "description_ru": "",
+    "description_en": "",
+    "qualification_requirements": "Bitiruvchi tarmoq infratuzilmasi xavfsizligini ta'minlash, penetratsion testlash (pentesting) o'tkazish, kriptografik protokollarni tatbiq etish va axborot xavfsizligi siyosatini ishlab chiqish salohiyatiga ega bo'lishi talab etiladi.",
+    "qualification_requirements_ru": "",
+    "qualification_requirements_en": "",
+    "career_prospects": "SOC tahlilchisi, Pentester, Kiberxavfsizlik muhandisi.",
+    "career_prospects_ru": "",
+    "career_prospects_en": "",
+    "career_positions": "SOC tahlilchisi\nPenetration tester (Pentester)\nKiberxavfsizlik muhandisi\nAxborot xavfsizligi auditori\nKriptograf\nForensik tahlilchi\nXavfsizlik arxitektori",
+    "career_positions_ru": "",
+    "career_positions_en": "",
+    "partner_organizations": "UzCERT\nKiberxavfsizlik markazi\nIT Park Toshkent\nTashkent shahri IIB\nAloqa vazirligi\nSamsung R&D Uzbekistan",
+    "partner_organizations_ru": "",
+    "partner_organizations_en": "",
+    "curriculum_pdf": "documents/curricula/60610300-axborot-xavfsizligi_oquv_reja_oO1Dx3I.pdf",
+    "order": 3,
+    "is_active": true
+  }
+},
+{
+  "model": "portal.academicprogram",
+  "pk": 14,
+  "fields": {
+    "code": "70610601",
+    "name": "Dasturiy injiniring (Magistratura)",
+    "name_ru": "Программная инженерия (Магистратура)",
+    "name_en": "MSc in Software Engineering",
+    "slug": "70610601-dasturiy-injiniring-magistratura",
+    "degree_level": "master",
+    "study_mode": "full_time",
+    "duration_years": 2,
+    "language_of_instruction": "O'zbek / Ingliz",
+    "language_of_instruction_ru": "",
+    "language_of_instruction_en": "",
+    "quota_grant": 15,
+    "quota_contract": 25,
+    "department": 9,
+    "description": "Yuqori yuklamali korporativ tizimlar, ilmiy tadqiqot metodologiyasi va IT-loyihalarni strategik boshqarishga qaratilgan magistratura mutaxassisligi.",
+    "description_ru": "",
+    "description_en": "",
+    "qualification_requirements": "Magistr darajasi egasi korporativ dasturiy tizimlarni strategik loyihalash, ilmiy tadqiqot metodologiyasini qo‘llay olish va IT-loyihalarni rahbarlik qilish malakasiga ega bo‘lishi shart.",
+    "qualification_requirements_ru": "",
+    "qualification_requirements_en": "",
+    "career_prospects": "Lead Software Engineer, CTO, Ilmiy tadqiqotchi va OTM o‘qituvchisi.",
+    "career_prospects_ru": "",
+    "career_prospects_en": "",
+    "career_positions": "Lead Software Engineer\nCTO / Texnik direktor\nIlmiy tadqiqotchi\nOTM o‘qituvchisi\nIT-konsultant\nEnterprise Architect",
+    "career_positions_ru": "",
+    "career_positions_en": "",
+    "partner_organizations": "EPAM Systems\nIT Park Toshkent\nTATU ilmiy-tadqiqot markazi\nMinority Technologies",
+    "partner_organizations_ru": "",
+    "partner_organizations_en": "",
+    "curriculum_pdf": "documents/curricula/70610601-dasturiy-injiniring-magistratura_oquv_reja_pl8RuVW.pdf",
+    "order": 4,
+    "is_active": true
+  }
+},
+{
+  "model": "portal.academicprogram",
+  "pk": 15,
+  "fields": {
+    "code": "05.01.04",
+    "name": "Hisoblash mashinalari, majmualari va kompyuter tarmoqlari (PhD)",
+    "name_ru": "Вычислительные машины и сети (PhD)",
+    "name_en": "PhD in Computer Systems and Networks",
+    "slug": "05-01-04-phd",
+    "degree_level": "phd",
+    "study_mode": "full_time",
+    "duration_years": 3,
+    "language_of_instruction": "O'zbek / Ingliz",
+    "language_of_instruction_ru": "",
+    "language_of_instruction_en": "",
+    "quota_grant": 8,
+    "quota_contract": 4,
+    "department": 10,
+    "description": "Dissertatsiya tadqiqotlari va xalqaro Scopus/Web of Science nashrlariga yo‘naltirilgan falsafa doktori (PhD) tayyorlov dasturi.",
+    "description_ru": "",
+    "description_en": "",
+    "qualification_requirements": "",
+    "qualification_requirements_ru": "",
+    "qualification_requirements_en": "",
+    "career_prospects": "Ilmiy-tadqiqot institutlari va universitetlar professor-o‘qituvchisi.",
+    "career_prospects_ru": "",
+    "career_prospects_en": "",
+    "career_positions": "",
+    "career_positions_ru": "",
+    "career_positions_en": "",
+    "partner_organizations": "",
+    "partner_organizations_ru": "",
+    "partner_organizations_en": "",
+    "curriculum_pdf": "documents/curricula/05-01-04-phd_oquv_reja_dIbjti9.pdf",
+    "order": 5,
+    "is_active": true
+  }
+},
+{
+  "model": "portal.curriculumsubject",
+  "pk": 92,
+  "fields": {
+    "program": 11,
+    "semester": 1,
+    "name": "Oliy matematika I",
+    "name_ru": "",
+    "name_en": "",
+    "credits": 6,
+    "order": 1
+  }
+},
+{
+  "model": "portal.curriculumsubject",
+  "pk": 93,
+  "fields": {
+    "program": 11,
+    "semester": 1,
+    "name": "Fizika I",
+    "name_ru": "",
+    "name_en": "",
+    "credits": 5,
+    "order": 2
+  }
+},
+{
+  "model": "portal.curriculumsubject",
+  "pk": 94,
+  "fields": {
+    "program": 11,
+    "semester": 1,
+    "name": "Informatika va dasturlash asoslari",
+    "name_ru": "",
+    "name_en": "",
+    "credits": 6,
+    "order": 3
+  }
+},
+{
+  "model": "portal.curriculumsubject",
+  "pk": 95,
+  "fields": {
+    "program": 11,
+    "semester": 1,
+    "name": "O‘zbek tili va adabiyoti",
+    "name_ru": "",
+    "name_en": "",
+    "credits": 4,
+    "order": 4
+  }
+},
+{
+  "model": "portal.curriculumsubject",
+  "pk": 96,
+  "fields": {
+    "program": 11,
+    "semester": 1,
+    "name": "Chiziqli algebra",
+    "name_ru": "",
+    "name_en": "",
+    "credits": 5,
+    "order": 5
+  }
+},
+{
+  "model": "portal.curriculumsubject",
+  "pk": 97,
+  "fields": {
+    "program": 11,
+    "semester": 2,
+    "name": "Oliy matematika II",
+    "name_ru": "",
+    "name_en": "",
+    "credits": 6,
+    "order": 6
+  }
+},
+{
+  "model": "portal.curriculumsubject",
+  "pk": 98,
+  "fields": {
+    "program": 11,
+    "semester": 2,
+    "name": "Fizika II",
+    "name_ru": "",
+    "name_en": "",
+    "credits": 5,
+    "order": 7
+  }
+},
+{
+  "model": "portal.curriculumsubject",
+  "pk": 99,
+  "fields": {
+    "program": 11,
+    "semester": 2,
+    "name": "Obyektga yo‘naltirilgan dasturlash",
+    "name_ru": "",
+    "name_en": "",
+    "credits": 6,
+    "order": 8
+  }
+},
+{
+  "model": "portal.curriculumsubject",
+  "pk": 100,
+  "fields": {
+    "program": 11,
+    "semester": 2,
+    "name": "Diskret matematika",
+    "name_ru": "",
+    "name_en": "",
+    "credits": 5,
+    "order": 9
+  }
+},
+{
+  "model": "portal.curriculumsubject",
+  "pk": 101,
+  "fields": {
+    "program": 11,
+    "semester": 2,
+    "name": "Ingliz tili",
+    "name_ru": "",
+    "name_en": "",
+    "credits": 4,
+    "order": 10
+  }
+},
+{
+  "model": "portal.curriculumsubject",
+  "pk": 102,
+  "fields": {
+    "program": 11,
+    "semester": 3,
+    "name": "Ma‘lumotlar tuzilmasi va algoritmlar",
+    "name_ru": "",
+    "name_en": "",
+    "credits": 6,
+    "order": 11
+  }
+},
+{
+  "model": "portal.curriculumsubject",
+  "pk": 103,
+  "fields": {
+    "program": 11,
+    "semester": 3,
+    "name": "Ma‘lumotlar bazasi (SQL)",
+    "name_ru": "",
+    "name_en": "",
+    "credits": 5,
+    "order": 12
+  }
+},
+{
+  "model": "portal.curriculumsubject",
+  "pk": 104,
+  "fields": {
+    "program": 11,
+    "semester": 3,
+    "name": "Veb-dasturlash (HTML, CSS, JS)",
+    "name_ru": "",
+    "name_en": "",
+    "credits": 6,
+    "order": 13
+  }
+},
+{
+  "model": "portal.curriculumsubject",
+  "pk": 105,
+  "fields": {
+    "program": 11,
+    "semester": 3,
+    "name": "Kompyuter tarmoqlari",
+    "name_ru": "",
+    "name_en": "",
+    "credits": 5,
+    "order": 14
+  }
+},
+{
+  "model": "portal.curriculumsubject",
+  "pk": 106,
+  "fields": {
+    "program": 11,
+    "semester": 4,
+    "name": "Operatsion tizimlar",
+    "name_ru": "",
+    "name_en": "",
+    "credits": 5,
+    "order": 15
+  }
+},
+{
+  "model": "portal.curriculumsubject",
+  "pk": 107,
+  "fields": {
+    "program": 11,
+    "semester": 4,
+    "name": "Dasturiy ta‘minot muhandisligi",
+    "name_ru": "",
+    "name_en": "",
+    "credits": 6,
+    "order": 16
+  }
+},
+{
+  "model": "portal.curriculumsubject",
+  "pk": 108,
+  "fields": {
+    "program": 11,
+    "semester": 4,
+    "name": "Python bilan backend dasturlash",
+    "name_ru": "",
+    "name_en": "",
+    "credits": 6,
+    "order": 17
+  }
+},
+{
+  "model": "portal.curriculumsubject",
+  "pk": 109,
+  "fields": {
+    "program": 11,
+    "semester": 4,
+    "name": "Statistika va ehtimollar nazariyasi",
+    "name_ru": "",
+    "name_en": "",
+    "credits": 5,
+    "order": 18
+  }
+},
+{
+  "model": "portal.curriculumsubject",
+  "pk": 110,
+  "fields": {
+    "program": 11,
+    "semester": 5,
+    "name": "Dasturiy tizimlar arxitekturasi",
+    "name_ru": "",
+    "name_en": "",
+    "credits": 5,
+    "order": 19
+  }
+},
+{
+  "model": "portal.curriculumsubject",
+  "pk": 111,
+  "fields": {
+    "program": 11,
+    "semester": 5,
+    "name": "Veb-freymvorklar (Django/Flask)",
+    "name_ru": "",
+    "name_en": "",
+    "credits": 6,
+    "order": 20
+  }
+},
+{
+  "model": "portal.curriculumsubject",
+  "pk": 112,
+  "fields": {
+    "program": 11,
+    "semester": 5,
+    "name": "Mobil ilovalar ishlab chiqish",
+    "name_ru": "",
+    "name_en": "",
+    "credits": 5,
+    "order": 21
+  }
+},
+{
+  "model": "portal.curriculumsubject",
+  "pk": 113,
+  "fields": {
+    "program": 11,
+    "semester": 5,
+    "name": "Raqamli iqtisodiyot",
+    "name_ru": "",
+    "name_en": "",
+    "credits": 4,
+    "order": 22
+  }
+},
+{
+  "model": "portal.curriculumsubject",
+  "pk": 114,
+  "fields": {
+    "program": 11,
+    "semester": 6,
+    "name": "Bulutli hisoblash va DevOps",
+    "name_ru": "",
+    "name_en": "",
+    "credits": 6,
+    "order": 23
+  }
+},
+{
+  "model": "portal.curriculumsubject",
+  "pk": 115,
+  "fields": {
+    "program": 11,
+    "semester": 6,
+    "name": "Dasturiy testlash va sifat nazorati",
+    "name_ru": "",
+    "name_en": "",
+    "credits": 5,
+    "order": 24
+  }
+},
+{
+  "model": "portal.curriculumsubject",
+  "pk": 116,
+  "fields": {
+    "program": 11,
+    "semester": 6,
+    "name": "Sun‘iy intellekt asoslari",
+    "name_ru": "",
+    "name_en": "",
+    "credits": 5,
+    "order": 25
+  }
+},
+{
+  "model": "portal.curriculumsubject",
+  "pk": 117,
+  "fields": {
+    "program": 11,
+    "semester": 6,
+    "name": "Biznes-tahlil va loyiha boshqaruvi",
+    "name_ru": "",
+    "name_en": "",
+    "credits": 4,
+    "order": 26
+  }
+},
+{
+  "model": "portal.curriculumsubject",
+  "pk": 118,
+  "fields": {
+    "program": 11,
+    "semester": 7,
+    "name": "Amaliyot (Sanoat amaliyoti)",
+    "name_ru": "",
+    "name_en": "",
+    "credits": 10,
+    "order": 27
+  }
+},
+{
+  "model": "portal.curriculumsubject",
+  "pk": 119,
+  "fields": {
+    "program": 11,
+    "semester": 7,
+    "name": "Ilmiy-tadqiqot ishlari",
+    "name_ru": "",
+    "name_en": "",
+    "credits": 6,
+    "order": 28
+  }
+},
+{
+  "model": "portal.curriculumsubject",
+  "pk": 120,
+  "fields": {
+    "program": 11,
+    "semester": 7,
+    "name": "Ixtisoslik fanlar bo‘yicha seminar",
+    "name_ru": "",
+    "name_en": "",
+    "credits": 4,
+    "order": 29
+  }
+},
+{
+  "model": "portal.curriculumsubject",
+  "pk": 121,
+  "fields": {
+    "program": 11,
+    "semester": 8,
+    "name": "Bitiruv malakaviy ishi (BMI)",
+    "name_ru": "",
+    "name_en": "",
+    "credits": 12,
+    "order": 30
+  }
+},
+{
+  "model": "portal.curriculumsubject",
+  "pk": 122,
+  "fields": {
+    "program": 11,
+    "semester": 8,
+    "name": "Davlat attestatsiyasi",
+    "name_ru": "",
+    "name_en": "",
+    "credits": 6,
+    "order": 31
+  }
+},
+{
+  "model": "portal.curriculumsubject",
+  "pk": 123,
+  "fields": {
+    "program": 12,
+    "semester": 1,
+    "name": "Oliy matematika I",
+    "name_ru": "",
+    "name_en": "",
+    "credits": 6,
+    "order": 1
+  }
+},
+{
+  "model": "portal.curriculumsubject",
+  "pk": 124,
+  "fields": {
+    "program": 12,
+    "semester": 1,
+    "name": "Informatika va Python dasturlash",
+    "name_ru": "",
+    "name_en": "",
+    "credits": 6,
+    "order": 2
+  }
+},
+{
+  "model": "portal.curriculumsubject",
+  "pk": 125,
+  "fields": {
+    "program": 12,
+    "semester": 1,
+    "name": "Chiziqli algebra",
+    "name_ru": "",
+    "name_en": "",
+    "credits": 5,
+    "order": 3
+  }
+},
+{
+  "model": "portal.curriculumsubject",
+  "pk": 126,
+  "fields": {
+    "program": 12,
+    "semester": 1,
+    "name": "Fizika I",
+    "name_ru": "",
+    "name_en": "",
+    "credits": 5,
+    "order": 4
+  }
+},
+{
+  "model": "portal.curriculumsubject",
+  "pk": 127,
+  "fields": {
+    "program": 12,
+    "semester": 2,
+    "name": "Oliy matematika II",
+    "name_ru": "",
+    "name_en": "",
+    "credits": 6,
+    "order": 5
+  }
+},
+{
+  "model": "portal.curriculumsubject",
+  "pk": 128,
+  "fields": {
+    "program": 12,
+    "semester": 2,
+    "name": "Ehtimollar nazariyasi va statistika",
+    "name_ru": "",
+    "name_en": "",
+    "credits": 5,
+    "order": 6
+  }
+},
+{
+  "model": "portal.curriculumsubject",
+  "pk": 129,
+  "fields": {
+    "program": 12,
+    "semester": 2,
+    "name": "Ma‘lumotlar tuzilmasi va algoritmlar",
+    "name_ru": "",
+    "name_en": "",
+    "credits": 6,
+    "order": 7
+  }
+},
+{
+  "model": "portal.curriculumsubject",
+  "pk": 130,
+  "fields": {
+    "program": 12,
+    "semester": 2,
+    "name": "Ingliz tili",
+    "name_ru": "",
+    "name_en": "",
+    "credits": 4,
+    "order": 8
+  }
+},
+{
+  "model": "portal.curriculumsubject",
+  "pk": 131,
+  "fields": {
+    "program": 12,
+    "semester": 3,
+    "name": "Ma‘lumotlar bazasi",
+    "name_ru": "",
+    "name_en": "",
+    "credits": 5,
+    "order": 9
+  }
+},
+{
+  "model": "portal.curriculumsubject",
+  "pk": 132,
+  "fields": {
+    "program": 12,
+    "semester": 3,
+    "name": "Kompyuter ko‘rishi asoslari",
+    "name_ru": "",
+    "name_en": "",
+    "credits": 5,
+    "order": 10
+  }
+},
+{
+  "model": "portal.curriculumsubject",
+  "pk": 133,
+  "fields": {
+    "program": 12,
+    "semester": 3,
+    "name": "Mashinaviy o‘qitish I",
+    "name_ru": "",
+    "name_en": "",
+    "credits": 6,
+    "order": 11
+  }
+},
+{
+  "model": "portal.curriculumsubject",
+  "pk": 134,
+  "fields": {
+    "program": 12,
+    "semester": 3,
+    "name": "Optimallashtirish usullari",
+    "name_ru": "",
+    "name_en": "",
+    "credits": 5,
+    "order": 12
+  }
+},
+{
+  "model": "portal.curriculumsubject",
+  "pk": 135,
+  "fields": {
+    "program": 12,
+    "semester": 4,
+    "name": "Mashinaviy o‘qitish II (chuqur o‘qitish)",
+    "name_ru": "",
+    "name_en": "",
+    "credits": 6,
+    "order": 13
+  }
+},
+{
+  "model": "portal.curriculumsubject",
+  "pk": 136,
+  "fields": {
+    "program": 12,
+    "semester": 4,
+    "name": "Tabiiy tilni qayta ishlash (NLP)",
+    "name_ru": "",
+    "name_en": "",
+    "credits": 6,
+    "order": 14
+  }
+},
+{
+  "model": "portal.curriculumsubject",
+  "pk": 137,
+  "fields": {
+    "program": 12,
+    "semester": 4,
+    "name": "Katta ma‘lumotlar (Big Data)",
+    "name_ru": "",
+    "name_en": "",
+    "credits": 5,
+    "order": 15
+  }
+},
+{
+  "model": "portal.curriculumsubject",
+  "pk": 138,
+  "fields": {
+    "program": 12,
+    "semester": 5,
+    "name": "Neyron tarmoqlar arxitekturasi",
+    "name_ru": "",
+    "name_en": "",
+    "credits": 6,
+    "order": 16
+  }
+},
+{
+  "model": "portal.curriculumsubject",
+  "pk": 139,
+  "fields": {
+    "program": 12,
+    "semester": 5,
+    "name": "Mustahkamlash bilan o‘qitish",
+    "name_ru": "",
+    "name_en": "",
+    "credits": 5,
+    "order": 17
+  }
+},
+{
+  "model": "portal.curriculumsubject",
+  "pk": 140,
+  "fields": {
+    "program": 12,
+    "semester": 5,
+    "name": "AI uchun dasturiy platformalar",
+    "name_ru": "",
+    "name_en": "",
+    "credits": 5,
+    "order": 18
+  }
+},
+{
+  "model": "portal.curriculumsubject",
+  "pk": 141,
+  "fields": {
+    "program": 12,
+    "semester": 6,
+    "name": "Generativ AI va LLM modellar",
+    "name_ru": "",
+    "name_en": "",
+    "credits": 6,
+    "order": 19
+  }
+},
+{
+  "model": "portal.curriculumsubject",
+  "pk": 142,
+  "fields": {
+    "program": 12,
+    "semester": 6,
+    "name": "AI etiqa va xavfsizligi",
+    "name_ru": "",
+    "name_en": "",
+    "credits": 4,
+    "order": 20
+  }
+},
+{
+  "model": "portal.curriculumsubject",
+  "pk": 143,
+  "fields": {
+    "program": 12,
+    "semester": 6,
+    "name": "Ilmiy-tadqiqot metodologiyasi",
+    "name_ru": "",
+    "name_en": "",
+    "credits": 5,
+    "order": 21
+  }
+},
+{
+  "model": "portal.curriculumsubject",
+  "pk": 144,
+  "fields": {
+    "program": 12,
+    "semester": 7,
+    "name": "Amaliyot (Ilmiy-sanoat amaliyoti)",
+    "name_ru": "",
+    "name_en": "",
+    "credits": 10,
+    "order": 22
+  }
+},
+{
+  "model": "portal.curriculumsubject",
+  "pk": 145,
+  "fields": {
+    "program": 12,
+    "semester": 7,
+    "name": "Ilmiy seminar",
+    "name_ru": "",
+    "name_en": "",
+    "credits": 6,
+    "order": 23
+  }
+},
+{
+  "model": "portal.curriculumsubject",
+  "pk": 146,
+  "fields": {
+    "program": 12,
+    "semester": 8,
+    "name": "Bitiruv malakaviy ishi (BMI)",
+    "name_ru": "",
+    "name_en": "",
+    "credits": 12,
+    "order": 24
+  }
+},
+{
+  "model": "portal.curriculumsubject",
+  "pk": 147,
+  "fields": {
+    "program": 12,
+    "semester": 8,
+    "name": "Davlat attestatsiyasi",
+    "name_ru": "",
+    "name_en": "",
+    "credits": 6,
+    "order": 25
+  }
+},
+{
+  "model": "portal.curriculumsubject",
+  "pk": 148,
+  "fields": {
+    "program": 13,
+    "semester": 1,
+    "name": "Oliy matematika I",
+    "name_ru": "",
+    "name_en": "",
+    "credits": 6,
+    "order": 1
+  }
+},
+{
+  "model": "portal.curriculumsubject",
+  "pk": 149,
+  "fields": {
+    "program": 13,
+    "semester": 1,
+    "name": "Informatika va dasturlash",
+    "name_ru": "",
+    "name_en": "",
+    "credits": 6,
+    "order": 2
+  }
+},
+{
+  "model": "portal.curriculumsubject",
+  "pk": 150,
+  "fields": {
+    "program": 13,
+    "semester": 1,
+    "name": "Fizika",
+    "name_ru": "",
+    "name_en": "",
+    "credits": 5,
+    "order": 3
+  }
+},
+{
+  "model": "portal.curriculumsubject",
+  "pk": 151,
+  "fields": {
+    "program": 13,
+    "semester": 1,
+    "name": "Chiziqli algebra",
+    "name_ru": "",
+    "name_en": "",
+    "credits": 5,
+    "order": 4
+  }
+},
+{
+  "model": "portal.curriculumsubject",
+  "pk": 152,
+  "fields": {
+    "program": 13,
+    "semester": 2,
+    "name": "Oliy matematika II",
+    "name_ru": "",
+    "name_en": "",
+    "credits": 6,
+    "order": 5
+  }
+},
+{
+  "model": "portal.curriculumsubject",
+  "pk": 153,
+  "fields": {
+    "program": 13,
+    "semester": 2,
+    "name": "Kompyuter tarmoqlari",
+    "name_ru": "",
+    "name_en": "",
+    "credits": 6,
+    "order": 6
+  }
+},
+{
+  "model": "portal.curriculumsubject",
+  "pk": 154,
+  "fields": {
+    "program": 13,
+    "semester": 2,
+    "name": "Diskret matematika va kriptografiya",
+    "name_ru": "",
+    "name_en": "",
+    "credits": 5,
+    "order": 7
+  }
+},
+{
+  "model": "portal.curriculumsubject",
+  "pk": 155,
+  "fields": {
+    "program": 13,
+    "semester": 2,
+    "name": "Ingliz tili",
+    "name_ru": "",
+    "name_en": "",
+    "credits": 4,
+    "order": 8
+  }
+},
+{
+  "model": "portal.curriculumsubject",
+  "pk": 156,
+  "fields": {
+    "program": 13,
+    "semester": 3,
+    "name": "Operatsion tizimlar xavfsizligi",
+    "name_ru": "",
+    "name_en": "",
+    "credits": 5,
+    "order": 9
+  }
+},
+{
+  "model": "portal.curriculumsubject",
+  "pk": 157,
+  "fields": {
+    "program": 13,
+    "semester": 3,
+    "name": "Amaliy kriptografiya",
+    "name_ru": "",
+    "name_en": "",
+    "credits": 6,
+    "order": 10
+  }
+},
+{
+  "model": "portal.curriculumsubject",
+  "pk": 158,
+  "fields": {
+    "program": 13,
+    "semester": 3,
+    "name": "Ma‘lumotlar bazasi xavfsizligi",
+    "name_ru": "",
+    "name_en": "",
+    "credits": 5,
+    "order": 11
+  }
+},
+{
+  "model": "portal.curriculumsubject",
+  "pk": 159,
+  "fields": {
+    "program": 13,
+    "semester": 3,
+    "name": "Veb-dasturlash",
+    "name_ru": "",
+    "name_en": "",
+    "credits": 5,
+    "order": 12
+  }
+},
+{
+  "model": "portal.curriculumsubject",
+  "pk": 160,
+  "fields": {
+    "program": 13,
+    "semester": 4,
+    "name": "Tarmoq xavfsizligi",
+    "name_ru": "",
+    "name_en": "",
+    "credits": 6,
+    "order": 13
+  }
+},
+{
+  "model": "portal.curriculumsubject",
+  "pk": 161,
+  "fields": {
+    "program": 13,
+    "semester": 4,
+    "name": "Axborot xavfsizligi asoslari",
+    "name_ru": "",
+    "name_en": "",
+    "credits": 5,
+    "order": 14
+  }
+},
+{
+  "model": "portal.curriculumsubject",
+  "pk": 162,
+  "fields": {
+    "program": 13,
+    "semester": 4,
+    "name": "Penetratsion testlash",
+    "name_ru": "",
+    "name_en": "",
+    "credits": 6,
+    "order": 15
+  }
+},
+{
+  "model": "portal.curriculumsubject",
+  "pk": 163,
+  "fields": {
+    "program": 13,
+    "semester": 4,
+    "name": "Raqamli kriminalistika",
+    "name_ru": "",
+    "name_en": "",
+    "credits": 5,
+    "order": 16
+  }
+},
+{
+  "model": "portal.curriculumsubject",
+  "pk": 164,
+  "fields": {
+    "program": 13,
+    "semester": 5,
+    "name": "SOC tizimlari va monitoring",
+    "name_ru": "",
+    "name_en": "",
+    "credits": 6,
+    "order": 17
+  }
+},
+{
+  "model": "portal.curriculumsubject",
+  "pk": 165,
+  "fields": {
+    "program": 13,
+    "semester": 5,
+    "name": "Veb-ilovalar xavfsizligi",
+    "name_ru": "",
+    "name_en": "",
+    "credits": 5,
+    "order": 18
+  }
+},
+{
+  "model": "portal.curriculumsubject",
+  "pk": 166,
+  "fields": {
+    "program": 13,
+    "semester": 5,
+    "name": "Xavfsizlik siyosati va audit",
+    "name_ru": "",
+    "name_en": "",
+    "credits": 5,
+    "order": 19
+  }
+},
+{
+  "model": "portal.curriculumsubject",
+  "pk": 167,
+  "fields": {
+    "program": 13,
+    "semester": 6,
+    "name": "Bulutli xavfsizlik",
+    "name_ru": "",
+    "name_en": "",
+    "credits": 5,
+    "order": 20
+  }
+},
+{
+  "model": "portal.curriculumsubject",
+  "pk": 168,
+  "fields": {
+    "program": 13,
+    "semester": 6,
+    "name": "Mobil qurilmalar xavfsizligi",
+    "name_ru": "",
+    "name_en": "",
+    "credits": 5,
+    "order": 21
+  }
+},
+{
+  "model": "portal.curriculumsubject",
+  "pk": 169,
+  "fields": {
+    "program": 13,
+    "semester": 6,
+    "name": "Axborot xavfsizligi menejmenti (ISO 27001)",
+    "name_ru": "",
+    "name_en": "",
+    "credits": 6,
+    "order": 22
+  }
+},
+{
+  "model": "portal.curriculumsubject",
+  "pk": 170,
+  "fields": {
+    "program": 13,
+    "semester": 7,
+    "name": "Amaliyot",
+    "name_ru": "",
+    "name_en": "",
+    "credits": 10,
+    "order": 23
+  }
+},
+{
+  "model": "portal.curriculumsubject",
+  "pk": 171,
+  "fields": {
+    "program": 13,
+    "semester": 7,
+    "name": "Ilmiy-tadqiqot ishlari",
+    "name_ru": "",
+    "name_en": "",
+    "credits": 6,
+    "order": 24
+  }
+},
+{
+  "model": "portal.curriculumsubject",
+  "pk": 172,
+  "fields": {
+    "program": 13,
+    "semester": 8,
+    "name": "Bitiruv malakaviy ishi (BMI)",
+    "name_ru": "",
+    "name_en": "",
+    "credits": 12,
+    "order": 25
+  }
+},
+{
+  "model": "portal.curriculumsubject",
+  "pk": 173,
+  "fields": {
+    "program": 13,
+    "semester": 8,
+    "name": "Davlat attestatsiyasi",
+    "name_ru": "",
+    "name_en": "",
+    "credits": 6,
+    "order": 26
+  }
+},
+{
+  "model": "portal.curriculumsubject",
+  "pk": 174,
+  "fields": {
+    "program": 14,
+    "semester": 1,
+    "name": "Ilmiy tadqiqot metodologiyasi",
+    "name_ru": "",
+    "name_en": "",
+    "credits": 6,
+    "order": 1
+  }
+},
+{
+  "model": "portal.curriculumsubject",
+  "pk": 175,
+  "fields": {
+    "program": 14,
+    "semester": 1,
+    "name": "Korporativ mikroservis tizimlarini loyihalash",
+    "name_ru": "",
+    "name_en": "",
+    "credits": 6,
+    "order": 2
+  }
+},
+{
+  "model": "portal.curriculumsubject",
+  "pk": 176,
+  "fields": {
+    "program": 14,
+    "semester": 1,
+    "name": "Ilg‘or algoritmlar va hisoblash murakkabligi",
+    "name_ru": "",
+    "name_en": "",
+    "credits": 5,
+    "order": 3
+  }
+},
+{
+  "model": "portal.curriculumsubject",
+  "pk": 177,
+  "fields": {
+    "program": 14,
+    "semester": 2,
+    "name": "DevOps va bulutli infratuzilma",
+    "name_ru": "",
+    "name_en": "",
+    "credits": 5,
+    "order": 4
+  }
+},
+{
+  "model": "portal.curriculumsubject",
+  "pk": 178,
+  "fields": {
+    "program": 14,
+    "semester": 2,
+    "name": "Yuqori yuklamali tizimlar",
+    "name_ru": "",
+    "name_en": "",
+    "credits": 6,
+    "order": 5
+  }
+},
+{
+  "model": "portal.curriculumsubject",
+  "pk": 179,
+  "fields": {
+    "program": 14,
+    "semester": 2,
+    "name": "Sun‘iy intellekt va dasturiy injiniring",
+    "name_ru": "",
+    "name_en": "",
+    "credits": 5,
+    "order": 6
+  }
+},
+{
+  "model": "portal.curriculumsubject",
+  "pk": 180,
+  "fields": {
+    "program": 14,
+    "semester": 3,
+    "name": "Magistrlik dissertatsiyasi I",
+    "name_ru": "",
+    "name_en": "",
+    "credits": 10,
+    "order": 7
+  }
+},
+{
+  "model": "portal.curriculumsubject",
+  "pk": 181,
+  "fields": {
+    "program": 14,
+    "semester": 3,
+    "name": "Ilmiy-amaliy seminar",
+    "name_ru": "",
+    "name_en": "",
+    "credits": 6,
+    "order": 8
+  }
+},
+{
+  "model": "portal.curriculumsubject",
+  "pk": 182,
+  "fields": {
+    "program": 14,
+    "semester": 4,
+    "name": "Magistrlik dissertatsiyasi II va himoya",
+    "name_ru": "",
+    "name_en": "",
+    "credits": 12,
+    "order": 9
+  }
+},
+{
+  "model": "portal.academicdocument",
+  "pk": 13,
+  "fields": {
+    "title": "1-kurs kunduzgi ta’lim dars jadvali",
+    "title_ru": "",
+    "title_en": "",
+    "doc_type": "schedule",
+    "semester": "2026–2027 o‘quv yili, kuzgi semestr",
+    "semester_ru": "",
+    "semester_en": "",
+    "course_year": "1-kurs",
+    "department": 9,
+    "program": 11,
+    "file": "documents/academic/hujjat_1_JOO92u2.pdf",
+    "description": "DIF-101 dan DIF-112 guruhlarigacha bo‘lgan haftalik dars jadvali.",
+    "description_ru": "",
+    "description_en": "",
+    "published_at": "2026-11-29",
+    "is_active": true
+  }
+},
+{
+  "model": "portal.academicdocument",
+  "pk": 14,
+  "fields": {
+    "title": "2–3-kurslar kunduzgi ta’lim dars jadvali",
+    "title_ru": "",
+    "title_en": "",
+    "doc_type": "schedule",
+    "semester": "2026–2027 o‘quv yili, kuzgi semestr",
+    "semester_ru": "",
+    "semester_en": "",
+    "course_year": "2–3-kurslar",
+    "department": 12,
+    "program": 11,
+    "file": "documents/academic/hujjat_2_KAmzaRz.pdf",
+    "description": "Mutaxassislik fanlari bo‘yicha ma’ruza va laboratoriya mashg‘ulotlari jadvali.",
+    "description_ru": "",
+    "description_en": "",
+    "published_at": "2026-11-29",
+    "is_active": true
+  }
+},
+{
+  "model": "portal.academicdocument",
+  "pk": 15,
+  "fields": {
+    "title": "«Veb-ilovalarni ishlab chiqish (Python/Django)» fan sillabusi",
+    "title_ru": "",
+    "title_en": "",
+    "doc_type": "syllabus",
+    "semester": "2026–2027 o‘quv yili, kuzgi semestr",
+    "semester_ru": "",
+    "semester_en": "",
+    "course_year": "3-kurs",
+    "department": 12,
+    "program": 11,
+    "file": "documents/academic/hujjat_3_SJuoz0a.pdf",
+    "description": "6 kreditlik majburiy fan dasturi, baholash mezonlari va adabiyotlar ro‘yxati.",
+    "description_ru": "",
+    "description_en": "",
+    "published_at": "2026-11-29",
+    "is_active": true
+  }
+},
+{
+  "model": "portal.academicdocument",
+  "pk": 16,
+  "fields": {
+    "title": "«Mashinaviy o‘qitish asoslari» fan sillabusi",
+    "title_ru": "",
+    "title_en": "",
+    "doc_type": "syllabus",
+    "semester": "2026–2027 o‘quv yili, kuzgi semestr",
+    "semester_ru": "",
+    "semester_en": "",
+    "course_year": "3-kurs",
+    "department": 10,
+    "program": 12,
+    "file": "documents/academic/hujjat_4_fdeCHXI.pdf",
+    "description": "Sun’iy intellekt yo‘nalishi talabalari uchun laboratoriya va kurs ishi talablari.",
+    "description_ru": "",
+    "description_en": "",
+    "published_at": "2026-11-29",
+    "is_active": true
+  }
+},
+{
+  "model": "portal.academicdocument",
+  "pk": 17,
+  "fields": {
+    "title": "Dasturiy injiniring fakulteti Nizomi (2026-yil tahriri)",
+    "title_ru": "",
+    "title_en": "",
+    "doc_type": "regulation",
+    "semester": "Doimiy amal qiluvchi hujjat",
+    "semester_ru": "",
+    "semester_en": "",
+    "course_year": "Barcha kurslar",
+    "department": 9,
+    "program": null,
+    "file": "documents/academic/hujjat_5_vGd5r0v.pdf",
+    "description": "Fakultet kengashi va dekanat faoliyatini tartibga soluvchi asosiy nizom.",
+    "description_ru": "",
+    "description_en": "",
+    "published_at": "2026-11-29",
+    "is_active": true
+  }
+},
+{
+  "model": "portal.academicdocument",
+  "pk": 18,
+  "fields": {
+    "title": "Bitiruv malakaviy ishini rasmiylashtirish bo‘yicha uslubiy qo‘llanma",
+    "title_ru": "",
+    "title_en": "",
+    "doc_type": "methodical",
+    "semester": "2026–2027 o‘quv yili",
+    "semester_ru": "",
+    "semester_en": "",
+    "course_year": "4-kurs",
+    "department": 9,
+    "program": 11,
+    "file": "documents/academic/hujjat_6_nIWcJxk.pdf",
+    "description": "BMI himoyasi, taqriz va texnik topshiriq tuzish bo‘yicha ko‘rsatmalar.",
+    "description_ru": "",
+    "description_en": "",
+    "published_at": "2026-11-29",
+    "is_active": true
+  }
+},
+{
+  "model": "portal.studentlifeitem",
+  "pk": 9,
+  "fields": {
+    "title": "Algoritmik dasturlash va ICPC olimpiada to‘garagi",
+    "title_ru": "",
+    "title_en": "",
+    "slug": "icpc-olimpiada-togarak",
+    "category": "club",
+    "summary": "Xalqaro ICPC va respublika dasturlash olimpiadalariga tayyorlovchi haftalik mashg‘ulotlar.",
+    "summary_ru": "",
+    "summary_en": "",
+    "content": "Har hafta tajribali murabbiylar ishtirokida graf algoritmlari, dinamik dasturlash va murakkab masalalar yechiladi.",
+    "content_ru": "",
+    "content_en": "",
+    "image": "students/icpc-olimpiada-togarak_6j3iljI.png",
+    "attachment_pdf": "",
+    "schedule_or_date": "Seshanba va Payshanba, 16:00",
+    "schedule_or_date_ru": "",
+    "schedule_or_date_en": "",
+    "coordinator": "dots. Karimov S.U.",
+    "location": "B-bino, 305-kompyuter sinfi",
+    "order": 1,
+    "is_active": true
+  }
+},
+{
+  "model": "portal.studentlifeitem",
+  "pk": 10,
+  "fields": {
+    "title": "Muhammad al-Xorazmiy va Prezident nomli stipendiyalar tanlovi",
+    "title_ru": "",
+    "title_en": "",
+    "slug": "nomdor-stipendiyalar-tanlovi",
+    "category": "scholarship",
+    "summary": "A’lo baholar, ilmiy maqolalar va startap loyihalar bilan ajralib turgan talabalar uchun grantlar.",
+    "summary_ru": "",
+    "summary_en": "",
+    "content": "Nomzodlar hujjatlari fakultet ilmiy kengashi tomonidan ko‘rib chiqilib, universitet bosqichiga tavsiya etiladi.",
+    "content_ru": "",
+    "content_en": "",
+    "image": "students/nomdor-stipendiyalar-tanlovi_yBgpN1L.png",
+    "attachment_pdf": "",
+    "schedule_or_date": "Har yili sentabr–oktabr oylari",
+    "schedule_or_date_ru": "",
+    "schedule_or_date_en": "",
+    "coordinator": "Nazarov O.R.",
+    "location": "Fakultet dekanati",
+    "order": 2,
+    "is_active": true
+  }
+},
+{
+  "model": "portal.studentlifeitem",
+  "pk": 11,
+  "fields": {
+    "title": "«Digital Future Hackathon 2026» g‘oliblari",
+    "title_ru": "",
+    "title_en": "",
+    "slug": "digital-future-hackathon-goliblari",
+    "category": "achievement",
+    "summary": "Fakultetimizning 3-kurs talabalari jamoasi respublika hakatonida 1-o‘rinni egalladi.",
+    "summary_ru": "",
+    "summary_en": "",
+    "content": "Jamoa tomonidan yaratilgan o‘zbek tilidagi nutqni matnga o‘giruvchi intellektual servis hakamlar tomonidan yuqori baholandi.",
+    "content_ru": "",
+    "content_en": "",
+    "image": "students/digital-future-hackathon-goliblari_JgspHzn.png",
+    "attachment_pdf": "",
+    "schedule_or_date": "2026-yil oktabr",
+    "schedule_or_date_ru": "",
+    "schedule_or_date_en": "",
+    "coordinator": "Dasturiy injiniring fakulteti",
+    "location": "Toshkent IT-Park",
+    "order": 3,
+    "is_active": true
+  }
+},
+{
+  "model": "portal.studentlifeitem",
+  "pk": 12,
+  "fields": {
+    "title": "24/7 Talabalar kovorking va innovatsion loyihalar markazi",
+    "title_ru": "",
+    "title_en": "",
+    "slug": "talabalar-kovorking-markazi",
+    "category": "campus",
+    "summary": "Startap jamoalari va mustaqil izlanishlar uchun tezkor internetli zamonaviy kovorking hududi.",
+    "summary_ru": "",
+    "summary_en": "",
+    "content": "Talabalar ID-karta orqali jamoaviy uchrashuvlar va loyiha taqdimotlari uchun markazdan bepul foydalanishlari mumkin.",
+    "content_ru": "",
+    "content_en": "",
+    "image": "students/talabalar-kovorking-markazi_daAINH4.png",
+    "attachment_pdf": "",
+    "schedule_or_date": "Dushanba–Shanba, 08:00 – 22:00",
+    "schedule_or_date_ru": "",
+    "schedule_or_date_en": "",
+    "coordinator": "Toshmatova G.E.",
+    "location": "B-bino, 1-qavat",
+    "order": 4,
+    "is_active": true
+  }
+},
+{
+  "model": "portal.classschedule",
+  "pk": 1,
+  "fields": {
+    "course_year": 1,
+    "study_mode": "full_time",
+    "group_name": "DI-11",
+    "schedule_pdf": "documents/schedules/jadval_di-11.pdf",
+    "updated_at": "2026-11-30T09:35:14.057Z",
+    "is_active": true
+  }
+},
+{
+  "model": "portal.classschedule",
+  "pk": 2,
+  "fields": {
+    "course_year": 1,
+    "study_mode": "full_time",
+    "group_name": "SI-11",
+    "schedule_pdf": "documents/schedules/jadval_si-11.pdf",
+    "updated_at": "2026-11-30T09:35:14.064Z",
+    "is_active": true
+  }
+},
+{
+  "model": "portal.classschedule",
+  "pk": 3,
+  "fields": {
+    "course_year": 2,
+    "study_mode": "full_time",
+    "group_name": "DI-21",
+    "schedule_pdf": "documents/schedules/jadval_di-21.pdf",
+    "updated_at": "2026-11-30T09:35:14.071Z",
+    "is_active": true
+  }
+},
+{
+  "model": "portal.classschedule",
+  "pk": 4,
+  "fields": {
+    "course_year": 2,
+    "study_mode": "part_time",
+    "group_name": "DI-22S",
+    "schedule_pdf": "documents/schedules/jadval_di-22s.pdf",
+    "updated_at": "2026-11-30T09:35:14.077Z",
+    "is_active": true
+  }
+},
+{
+  "model": "portal.classschedule",
+  "pk": 5,
+  "fields": {
+    "course_year": 3,
+    "study_mode": "full_time",
+    "group_name": "AX-31",
+    "schedule_pdf": "documents/schedules/jadval_ax-31.pdf",
+    "updated_at": "2026-11-30T09:35:14.084Z",
+    "is_active": true
+  }
+},
+{
+  "model": "portal.classschedule",
+  "pk": 6,
+  "fields": {
+    "course_year": 4,
+    "study_mode": "evening",
+    "group_name": "VT-41K",
+    "schedule_pdf": "documents/schedules/jadval_vt-41k.pdf",
+    "updated_at": "2026-11-30T09:35:14.091Z",
+    "is_active": true
+  }
+},
+{
+  "model": "portal.examschedule",
+  "pk": 1,
+  "fields": {
+    "group_name": "DI-21",
+    "subject_name": "Ma'lumotlar bazasi va SQL",
+    "subject_name_ru": "",
+    "subject_name_en": "",
+    "exam_type": "final",
+    "exam_date": "2026-06-10",
+    "exam_time": "09:00:00",
+    "room_number": "B-304",
+    "examiner": "Dots. B. Rustamov",
+    "is_active": true
+  }
+},
+{
+  "model": "portal.examschedule",
+  "pk": 2,
+  "fields": {
+    "group_name": "DI-11",
+    "subject_name": "Dasturlash asoslari (Python)",
+    "subject_name_ru": "",
+    "subject_name_en": "",
+    "exam_type": "midterm",
+    "exam_date": "2026-05-18",
+    "exam_time": "10:30:00",
+    "room_number": "A-210",
+    "examiner": "Katta o‘qituvchi S. Karimov",
+    "is_active": true
+  }
+},
+{
+  "model": "portal.examschedule",
+  "pk": 3,
+  "fields": {
+    "group_name": "SI-11",
+    "subject_name": "Chiziqli algebra va analitik geometriya",
+    "subject_name_ru": "",
+    "subject_name_en": "",
+    "exam_type": "final",
+    "exam_date": "2026-06-12",
+    "exam_time": "14:00:00",
+    "room_number": "B-108",
+    "examiner": "Prof. A. Toshmatov",
+    "is_active": true
+  }
+},
+{
+  "model": "portal.examschedule",
+  "pk": 4,
+  "fields": {
+    "group_name": "AX-31",
+    "subject_name": "Kriptografiya va axborot xavfsizligi",
+    "subject_name_ru": "",
+    "subject_name_en": "",
+    "exam_type": "final",
+    "exam_date": "2026-06-15",
+    "exam_time": "09:00:00",
+    "room_number": "C-402",
+    "examiner": "Dots. M. Abdullayeva",
+    "is_active": true
+  }
+},
+{
+  "model": "portal.tutor",
+  "pk": 1,
+  "fields": {
+    "full_name": "Normatov Azizbek Baxtiyorovich",
+    "photo": "students/tutors/tutor_1.png",
+    "assigned_groups": "DI-11, DI-12, DI-21",
+    "phone": "+998 90 345 11 22",
+    "telegram_username": "@azizbek_tyutor",
+    "order": 1,
+    "is_active": true
+  }
+},
+{
+  "model": "portal.tutor",
+  "pk": 2,
+  "fields": {
+    "full_name": "Qosimova Dilnoza Rustamovna",
+    "photo": "students/tutors/tutor_2.png",
+    "assigned_groups": "SI-11, SI-21, AX-31",
+    "phone": "+998 91 512 44 88",
+    "telegram_username": "@dilnoza_tyutor",
+    "order": 2,
+    "is_active": true
+  }
+},
+{
+  "model": "portal.tutor",
+  "pk": 3,
+  "fields": {
+    "full_name": "Tursunov Javohir Alisherovich",
+    "photo": "students/tutors/tutor_3.png",
+    "assigned_groups": "VT-41K, DI-22S, AX-21",
+    "phone": "+998 93 778 09 10",
+    "telegram_username": "@javohir_tyutor",
+    "order": 3,
+    "is_active": true
+  }
+},
+{
+  "model": "portal.talentedstudent",
+  "pk": 1,
+  "fields": {
+    "full_name": "Sultonov Muhammadali Dilshod o‘g‘li",
+    "photo": "students/talented/talented_1.png",
+    "course_year": 4,
+    "achievement_type": "president",
+    "achievement_description": "O‘zbekiston Respublikasi Prezidenti davlat stipendiyasi sovrindori, sun’iy intellekt va kompyuter ko‘rishi yo‘nalishida 6 ta ilmiy maqola muallifi.",
+    "achievement_description_ru": "",
+    "achievement_description_en": "",
+    "order": 1,
+    "is_active": true
+  }
+},
+{
+  "model": "portal.talentedstudent",
+  "pk": 2,
+  "fields": {
+    "full_name": "Ergasheva Madinabonu Shavkat qizi",
+    "photo": "students/talented/talented_2.png",
+    "course_year": 3,
+    "achievement_type": "named",
+    "achievement_description": "Beruniy nomidagi davlat stipendiyasi sohibasi, kiberxavfsizlik bo‘yicha respublika ilmiy-amaliy tanlovi g‘olibasi.",
+    "achievement_description_ru": "",
+    "achievement_description_en": "",
+    "order": 2,
+    "is_active": true
+  }
+},
+{
+  "model": "portal.talentedstudent",
+  "pk": 3,
+  "fields": {
+    "full_name": "Xolmirzayev Jasurbek Ulug‘bek o‘g‘li",
+    "photo": "students/talented/talented_3.png",
+    "course_year": 2,
+    "achievement_type": "olympiad",
+    "achievement_description": "ICPC Markaziy Osiyo mintaqaviy bosqichi kumush medali sovrindori va Respublika informatika olimpiadasi 1-o‘rin g‘olibi.",
+    "achievement_description_ru": "",
+    "achievement_description_en": "",
+    "order": 3,
+    "is_active": true
+  }
+},
+{
+  "model": "portal.studentsociety",
+  "pk": 1,
+  "fields": {
+    "title": "Talabalar ilmiy jamiyati (TIJ)",
+    "title_ru": "",
+    "title_en": "",
+    "description": "Fakultet Talabalar ilmiy jamiyati (TIJ) iqtidorli talabalarni ilmiy-tadqiqot ishlariga jalb etish, startap loyihalar, xakatonlar, ilmiy seminarlar va respublika olimpiadalariga tayyorgarlikni muvofiqlashtiruvchi talabalar birlashmasidir.",
+    "description_ru": "",
+    "description_en": "",
+    "leader_name": "Abdurahmonov Bekzod Farhodovich",
+    "leader_photo": "students/society/tij_leader.png",
+    "phone": "+998 90 888 22 33",
+    "telegram_url": "https://t.me/fakultet_tij",
+    "is_active": true,
+    "updated_at": "2026-11-30T09:35:14.114Z"
+  }
+},
+{
+  "model": "portal.conference",
+  "pk": 1,
+  "fields": {
+    "title": "Raqamli texnologiyalar va sun’iy intellekt muammolari — 2026 xalqaro ilmiy-amaliy anjumani",
+    "title_ru": "",
+    "title_en": "",
+    "event_date": "2026-12-18",
+    "submission_deadline": "2026-12-10",
+    "status": "open",
+    "info_letter_pdf": "documents/science/conferences/axborot_xati_1.pdf",
+    "is_active": true
+  }
+},
+{
+  "model": "portal.conference",
+  "pk": 2,
+  "fields": {
+    "title": "Zamonaviy kiberxavfsizlik va tarmoq infratuzilmalari respublika konferensiyasi",
+    "title_ru": "",
+    "title_en": "",
+    "event_date": "2026-04-24",
+    "submission_deadline": "2026-04-15",
+    "status": "closed",
+    "info_letter_pdf": "documents/science/conferences/axborot_xati_2.pdf",
+    "is_active": true
+  }
+},
+{
+  "model": "portal.scientificclub",
+  "pk": 1,
+  "fields": {
+    "name": "AI & Data Science Lab",
+    "name_ru": "",
+    "name_en": "",
+    "department": 10,
+    "supervisor": "Prof. A. Toshmatov",
+    "schedule_time": "Seshanba va Payshanba, 15:00",
+    "schedule_time_ru": "",
+    "schedule_time_en": "",
+    "room_number": "B-305",
+    "is_active": true
+  }
+},
+{
+  "model": "portal.scientificclub",
+  "pk": 2,
+  "fields": {
+    "name": "CyberShield (CTF jamoasi)",
+    "name_ru": "",
+    "name_en": "",
+    "department": 11,
+    "supervisor": "Dots. M. Abdullayeva",
+    "schedule_time": "Chorshanba, 16:00",
+    "schedule_time_ru": "",
+    "schedule_time_en": "",
+    "room_number": "C-204",
+    "is_active": true
+  }
+},
+{
+  "model": "portal.scientificclub",
+  "pk": 3,
+  "fields": {
+    "name": "Full-Stack & Cloud Engineering",
+    "name_ru": "",
+    "name_en": "",
+    "department": 9,
+    "supervisor": "Katta o‘qituvchi S. Karimov",
+    "schedule_time": "Juma, 14:30",
+    "schedule_time_ru": "",
+    "schedule_time_en": "",
+    "room_number": "A-312",
+    "is_active": true
+  }
+},
+{
+  "model": "portal.researchproject",
+  "pk": 1,
+  "fields": {
+    "title": "O‘zbek tili uchun neyron tarmoqqa asoslangan nutqni tanish va matnga aylantirish tizimi",
+    "title_ru": "",
+    "title_en": "",
+    "project_type": "state_grant",
+    "leader": "Prof. A. Toshmatov",
+    "years": "2024–2026",
+    "abstract": "Davlat ilmiy-texnika dasturi doirasida o‘zbek tilining fonetik va morfologik xususiyatlarini inobatga oluvchi ASR modelini ishlab chiqish va ochiq API shaklida joriy etish.",
+    "abstract_ru": "",
+    "abstract_en": "",
+    "is_active": true
+  }
+},
+{
+  "model": "portal.researchproject",
+  "pk": 2,
+  "fields": {
+    "title": "Korporativ axborot tizimlarida nol-ishonch (Zero Trust) arxitekturasini joriy etish",
+    "title_ru": "",
+    "title_en": "",
+    "project_type": "economic_contract",
+    "leader": "Dots. M. Abdullayeva",
+    "years": "2025–2026",
+    "abstract": "Sanoat korxonalari bilan tuzilgan xo‘jalik shartnomasi asosida ichki tarmoq trafigini real vaqt rejimida tahlil qilish va anomal ulanishlarni bloklash moduli.",
+    "abstract_ru": "",
+    "abstract_en": "",
+    "is_active": true
+  }
+},
+{
+  "model": "portal.publication",
+  "pk": 1,
+  "fields": {
+    "title": "Algoritmlar va ma’lumotlar tuzilmasi (Darslik)",
+    "title_ru": "",
+    "title_en": "",
+    "pub_type": "textbook",
+    "authors": "B. Rustamov, S. Karimov",
+    "department": 9,
+    "publish_year": 2025,
+    "isbn": "978-9943-12-456-1",
+    "cover_image": "science/publications/pub_cover_1.png",
+    "file_pdf": "documents/science/publications/nashr_1.pdf",
+    "is_active": true
+  }
+},
+{
+  "model": "portal.publication",
+  "pk": 2,
+  "fields": {
+    "title": "Mashinaviy o‘qitish va chuqur neyron tarmoqlar asoslari",
+    "title_ru": "",
+    "title_en": "",
+    "pub_type": "study_guide",
+    "authors": "A. Toshmatov, G. Toshmatova",
+    "department": 10,
+    "publish_year": 2026,
+    "isbn": "978-9943-12-789-0",
+    "cover_image": "science/publications/pub_cover_2.png",
+    "file_pdf": "documents/science/publications/nashr_2.pdf",
+    "is_active": true
+  }
+},
+{
+  "model": "portal.publication",
+  "pk": 3,
+  "fields": {
+    "title": "Kriptografik protokollar va tarmoq xavfsizligi",
+    "title_ru": "",
+    "title_en": "",
+    "pub_type": "monograph",
+    "authors": "M. Abdullayeva",
+    "department": 11,
+    "publish_year": 2024,
+    "isbn": "978-9943-12-321-2",
+    "cover_image": "science/publications/pub_cover_3.png",
+    "file_pdf": "documents/science/publications/nashr_3.pdf",
+    "is_active": true
+  }
+},
+{
+  "model": "portal.scientificactivity",
+  "pk": 9,
+  "fields": {
+    "title": "O‘zbek tili uchun neyrotarmoqli semantik qidiruv va tahlil platformasi",
+    "title_ru": "",
+    "title_en": "",
+    "slug": "ozbek-tili-semantik-qidiruv",
+    "activity_type": "project",
+    "department": 10,
+    "lead_researcher": "prof. Rahmatullayev J.T.",
+    "year": "2025–2027",
+    "grant_code": "AL-45261108",
+    "journal_or_venue": "Innovatsion rivojlanish agentligi amaliy granti",
+    "journal_or_venue_ru": "",
+    "journal_or_venue_en": "",
+    "summary": "Davlat hujjatlari va ilmiy maqolalar korpusida o‘zbek tilidagi semantik qidiruvni avtomatlashtirish loyihasi.",
+    "summary_ru": "",
+    "summary_en": "",
+    "content": "",
+    "content_ru": "",
+    "content_en": "",
+    "image": "",
+    "document_pdf": "documents/science/ilmiy_1_k5ScMk1.pdf",
+    "external_url": "",
+    "published_date": "2026-11-29",
+    "is_featured": true,
+    "is_active": true
+  }
+},
+{
+  "model": "portal.scientificactivity",
+  "pk": 10,
+  "fields": {
+    "title": "«Zamonaviy dasturiy injiniring va sun’iy intellekt muammolari» xalqaro konferensiyasi",
+    "title_ru": "",
+    "title_en": "",
+    "slug": "xalqaro-konferensiya-2026",
+    "activity_type": "conference",
+    "department": 9,
+    "lead_researcher": "prof. Rustamov B.A.",
+    "year": "2026",
+    "grant_code": "ISBN 978-9943-12-450-1",
+    "journal_or_venue": "Toshkent, TATU Asosiy majlislar zali",
+    "journal_or_venue_ru": "",
+    "journal_or_venue_en": "",
+    "summary": "Xorijiy va mahalliy olimlar ishtirokidagi yillik ilmiy-amaliy anjuman materiallari to‘plami.",
+    "summary_ru": "",
+    "summary_en": "",
+    "content": "",
+    "content_ru": "",
+    "content_en": "",
+    "image": "",
+    "document_pdf": "documents/science/ilmiy_2_Eq2zfRO.pdf",
+    "external_url": "",
+    "published_date": "2026-11-29",
+    "is_featured": true,
+    "is_active": true
+  }
+},
+{
+  "model": "portal.scientificactivity",
+  "pk": 11,
+  "fields": {
+    "title": "Hybrid Intrusion Detection Model for Cloud-Native Microservices",
+    "title_ru": "",
+    "title_en": "",
+    "slug": "hybrid-intrusion-detection-cloud",
+    "activity_type": "publication",
+    "department": 11,
+    "lead_researcher": "dots. Xolmatov D.M., Karimov S.U.",
+    "year": "2026",
+    "grant_code": "DOI: 10.1109/ACCESS.2026.00412",
+    "journal_or_venue": "IEEE Access (Scopus Q1)",
+    "journal_or_venue_ru": "",
+    "journal_or_venue_en": "",
+    "summary": "Bulutli mikroservis muhitlarida real vaqt rejimida tarmoq anomaliyalarini aniqlashning gibrid usuli.",
+    "summary_ru": "",
+    "summary_en": "",
+    "content": "",
+    "content_ru": "",
+    "content_en": "",
+    "image": "",
+    "document_pdf": "documents/science/ilmiy_3_eMsQrB6.pdf",
+    "external_url": "",
+    "published_date": "2026-11-29",
+    "is_featured": true,
+    "is_active": true
+  }
+},
+{
+  "model": "portal.scientificactivity",
+  "pk": 12,
+  "fields": {
+    "title": "Yuqori unumli hisoblash va Sun’iy intellekt ilmiy laboratoriyasi",
+    "title_ru": "",
+    "title_en": "",
+    "slug": "ai-hpc-laboratoriyasi",
+    "activity_type": "lab",
+    "department": 10,
+    "lead_researcher": "dots. Nazarov O.R.",
+    "year": "2026",
+    "grant_code": "LAB-DIF-02",
+    "journal_or_venue": "B-bino, 410-laboratoriya",
+    "journal_or_venue_ru": "",
+    "journal_or_venue_en": "",
+    "summary": "Magistrantlar va doktorantlar uchun zamonaviy GPU serverlar bilan jihozlangan tadqiqot laboratoriyasi.",
+    "summary_ru": "",
+    "summary_en": "",
+    "content": "",
+    "content_ru": "",
+    "content_en": "",
+    "image": "",
+    "document_pdf": "documents/science/ilmiy_4_LqL0g8u.pdf",
+    "external_url": "",
+    "published_date": "2026-11-29",
+    "is_featured": false,
+    "is_active": true
+  }
+},
+{
+  "model": "portal.newscategory",
+  "pk": 13,
+  "fields": {
+    "name": "Tadbirlar",
+    "name_ru": "Мероприятия",
+    "name_en": "Events",
+    "slug": "tadbirlar",
+    "order": 1
+  }
+},
+{
+  "model": "portal.newscategory",
+  "pk": 14,
+  "fields": {
+    "name": "Ochiq darslar",
+    "name_ru": "Открытые уроки",
+    "name_en": "Open Lessons",
+    "slug": "ochiq-darslar",
+    "order": 2
+  }
+},
+{
+  "model": "portal.newscategory",
+  "pk": 15,
+  "fields": {
+    "name": "Tanlovlar",
+    "name_ru": "Конкурсы",
+    "name_en": "Competitions",
+    "slug": "tanlovlar",
+    "order": 3
+  }
+},
+{
+  "model": "portal.newscategory",
+  "pk": 16,
+  "fields": {
+    "name": "O‘quv e’lonlari",
+    "name_ru": "Учебные объявления",
+    "name_en": "Academic Announcements",
+    "slug": "oquv-elonlari",
+    "order": 4
+  }
+},
+{
+  "model": "portal.newsarticle",
+  "pk": 17,
+  "fields": {
+    "title": "Dasturiy injiniring fakultetida yangi o‘quv yili uchun zamonaviy laboratoriyalar ishga tushirildi",
+    "title_ru": "",
+    "title_en": "",
+    "slug": "yangi-laboratoriyalar-ishga-tushirildi",
+    "category": 13,
+    "summary": "Talabalarning amaliy ko‘nikmalarini oshirish maqsadida 60 ta zamonaviy ishchi stansiyaga ega ikkita yangi laboratoriya ochildi.",
+    "summary_ru": "",
+    "summary_en": "",
+    "content": "<p>Yangi o‘quv laboratoriyalari zamonaviy server infratuzilmasi, konteynerlashtirish muhiti va dasturiy tizimlarni testlash uskunalari bilan jihozlandi.</p><ul><li><strong>60 ta</strong> zamonaviy ishchi stansiya</li><li><strong>Cloud &amp; DevOps</strong> amaliy stendlari</li><li>Hamkor IT-kompaniyalar mentorlik dasturlari</li></ul>",
+    "content_ru": "",
+    "content_en": "",
+    "image": "news/news_1_B9xgMjb.png",
+    "attachment_pdf": "",
+    "published_at": "2026-11-29T09:35:13.936Z",
+    "views_count": 0,
+    "is_featured": true,
+    "is_announcement": false,
+    "is_urgent": false,
+    "is_published": true
+  }
+},
+{
+  "model": "portal.newsarticle",
+  "pk": 18,
+  "fields": {
+    "title": "Fakultet olimlarining xalqaro Scopus bazasidagi maqolalari soni 40 foizga oshdi",
+    "title_ru": "",
+    "title_en": "",
+    "slug": "scopus-maqolalari-soni-oshdi",
+    "category": null,
+    "summary": "2026-yil yakunlariga ko‘ra, professor-o‘qituvchilar va doktorantlar tomonidan nufuzli jurnallarda 45 dan ortiq maqola chop etildi.",
+    "summary_ru": "",
+    "summary_en": "",
+    "content": "Ayniqsa sun’iy intellekt, kiberxavfsizlik va taqsimlangan veb-tizimlar yo‘nalishlarida Q1 va Q2 kvartil jurnallaridagi nashrlar ulushi sezilarli darajada ortdi.",
+    "content_ru": "",
+    "content_en": "",
+    "image": "news/news_2_mjB4dP5.png",
+    "attachment_pdf": "",
+    "published_at": "2026-11-26T09:16:10.341Z",
+    "views_count": 0,
+    "is_featured": true,
+    "is_announcement": false,
+    "is_urgent": false,
+    "is_published": true
+  }
+},
+{
+  "model": "portal.newsarticle",
+  "pk": 19,
+  "fields": {
+    "title": "Xalqaro dasturlash olimpiadasi mintaqaviy bosqichida fakultet jamoasi sovrindor bo‘ldi",
+    "title_ru": "",
+    "title_en": "",
+    "slug": "xalqaro-olimpiada-sovrindori",
+    "category": 15,
+    "summary": "DIF-204 va DIF-301 guruhi talabalaridan iborat terma jamoa mintaqaviy musobaqada kumush medalni qo‘lga kiritdi.",
+    "summary_ru": "",
+    "summary_en": "",
+    "content": "<p>Musobaqa davomida jamoamiz 12 ta murakkab algoritmik masaladan 9 tasini belgilangan vaqt ichida muvaffaqiyatli yechib, keyingi bosqich yo‘llanmasiga ega bo‘ldi.</p>",
+    "content_ru": "",
+    "content_en": "",
+    "image": "news/news_3_uBkdK8s.png",
+    "attachment_pdf": "",
+    "published_at": "2026-11-23T09:35:13.936Z",
+    "views_count": 0,
+    "is_featured": false,
+    "is_announcement": false,
+    "is_urgent": false,
+    "is_published": true
+  }
+},
+{
+  "model": "portal.newsarticle",
+  "pk": 20,
+  "fields": {
+    "title": "2026–2027 o‘quv yili kuzgi semestri yakuniy nazorat imtihonlari jadvali tasdiqlandi",
+    "title_ru": "",
+    "title_en": "",
+    "slug": "yakuniy-nazorat-jadvali-elon",
+    "category": 16,
+    "summary": "Barcha bakalavriat va magistratura talabalari diqqatiga: yakuniy nazoratlar HEMIS tizimi orqali jadval asosida o‘tkaziladi.",
+    "summary_ru": "",
+    "summary_en": "",
+    "content": "<p>Talabalar o‘z guruhlari kesimidagi aniq imtihon sanalari va auditoriyalar ro‘yxatini HEMIS shaxsiy kabineti hamda portalning «Talabalar hayoti» bo‘limidan ko‘rishlari mumkin.</p>",
+    "content_ru": "",
+    "content_en": "",
+    "image": "news/news_4_2mquOUM.png",
+    "attachment_pdf": "documents/news/elon_4_0cTZWx9.pdf",
+    "published_at": "2026-11-28T09:35:13.936Z",
+    "views_count": 0,
+    "is_featured": false,
+    "is_announcement": true,
+    "is_urgent": true,
+    "is_published": true
+  }
+},
+{
+  "model": "portal.newsarticle",
+  "pk": 21,
+  "fields": {
+    "title": "Magistratura va PhD bosqichi uchun ilmiy seminarlar grafigi e’lon qilindi",
+    "title_ru": "",
+    "title_en": "",
+    "slug": "ilmiy-seminarlar-grafigi",
+    "category": 16,
+    "summary": "Har juma kuni soat 15:00 da fakultet kengashlar zalida kafedralararo ilmiy seminar o‘tkaziladi.",
+    "summary_ru": "",
+    "summary_en": "",
+    "content": "<p>Seminarda dissertatsiya mavzulari muhokamasi, zamonaviy tadqiqot usullari va xalqaro grantlarga ariza topshirish bo‘yicha amaliy tavsiyalar beriladi.</p>",
+    "content_ru": "",
+    "content_en": "",
+    "image": "news/news_5_pDD95Bo.png",
+    "attachment_pdf": "documents/news/elon_5_BHEwBzI.pdf",
+    "published_at": "2026-11-25T09:35:13.936Z",
+    "views_count": 0,
+    "is_featured": false,
+    "is_announcement": true,
+    "is_urgent": true,
+    "is_published": true
+  }
+},
+{
+  "model": "portal.newsarticle",
+  "pk": 22,
+  "fields": {
+    "title": "O‘qishni ko‘chirish va tiklash masalalari bo‘yicha dekanat qabul kunlari",
+    "title_ru": "",
+    "title_en": "",
+    "slug": "oqishni-kochirish-qabul-kunlari",
+    "category": 16,
+    "summary": "Talabalar va ota-onalar uchun dekanat mas’ullarining haftalik qabul jadvali bilan tanishing.",
+    "summary_ru": "",
+    "summary_en": "",
+    "content": "<p>Hujjatlar belgilangan tartibda Dushanba–Juma kunlari soat 14:00 dan 17:00 gacha B-bino 201-xonada qabul qilinadi.</p>",
+    "content_ru": "",
+    "content_en": "",
+    "image": "news/news_6_pQxKB1s.png",
+    "attachment_pdf": "documents/news/elon_6_72PF0jo.pdf",
+    "published_at": "2026-11-21T09:35:13.936Z",
+    "views_count": 0,
+    "is_featured": false,
+    "is_announcement": true,
+    "is_urgent": true,
+    "is_published": true
+  }
+},
+{
+  "model": "portal.newsarticle",
+  "pk": 23,
+  "fields": {
+    "title": "2–4-kurs talabalari uchun kredit-modul tizimi bo‘yicha qayta o‘zlashtirish muddati",
+    "title_ru": "",
+    "title_en": "",
+    "slug": "qayta-ozlashtirish-muddati",
+    "category": 16,
+    "summary": "Akademik qarzdorligi mavjud talabalar HEMIS tizimi orqali ariza topshirishlari so‘raladi.",
+    "summary_ru": "",
+    "summary_en": "",
+    "content": "<p>Arizalar joriy oyning 25-sanasiga qadar dekanat tomonidan ko‘rib chiqiladi.</p>",
+    "content_ru": "",
+    "content_en": "",
+    "image": "news/news_7_oYurwxB.png",
+    "attachment_pdf": "documents/news/elon_7_ohi6RTG.pdf",
+    "published_at": "2026-11-27T09:35:13.936Z",
+    "views_count": 0,
+    "is_featured": false,
+    "is_announcement": true,
+    "is_urgent": true,
+    "is_published": true
+  }
+},
+{
+  "model": "portal.newsarticle",
+  "pk": 24,
+  "fields": {
+    "title": "Bitiruv malakaviy ishi (BMI) mavzularini tasdiqlash jadvali",
+    "title_ru": "",
+    "title_en": "",
+    "slug": "bmi-mavzularini-tasdiqlash",
+    "category": 16,
+    "summary": "4-kurs talabalari kafedra mudirlari bilan kelishilgan holda BMI mavzularini rasmiylashtirishlari lozim.",
+    "summary_ru": "",
+    "summary_en": "",
+    "content": "<p>Tasdiqlangan mavzular va ilmiy rahbarlar ro‘yxati fakultet kengashida ko‘rib chiqiladi.</p>",
+    "content_ru": "",
+    "content_en": "",
+    "image": "news/news_8_mThfjJ0.png",
+    "attachment_pdf": "documents/news/elon_8_zIhS8hX.pdf",
+    "published_at": "2026-11-24T09:35:13.936Z",
+    "views_count": 0,
+    "is_featured": false,
+    "is_announcement": true,
+    "is_urgent": true,
+    "is_published": true
+  }
+},
+{
+  "model": "portal.newsarticle",
+  "pk": 25,
+  "fields": {
+    "title": "Sun’iy intellekt va kompyuter ko‘rishi mavzusida professor-o‘qituvchilar ochiq darsi bo‘lib o‘tdi",
+    "title_ru": "",
+    "title_en": "",
+    "slug": "suniy-intellekt-ochiq-dars",
+    "category": 14,
+    "summary": "Sun’iy intellekt kafedrasi professori tomonidan transformator arxitekturalari bo‘yicha amaliy ochiq dars o‘tkazildi.",
+    "summary_ru": "",
+    "summary_en": "",
+    "content": "<p>Ochiq dars davomida talabalar PyTorch muhitida tasvirlarni tasniflash va neyron tarmoqlarni optimallashtirish bo‘yicha real misollar ustida ishlashdi.</p>",
+    "content_ru": "",
+    "content_en": "",
+    "image": "news/news_2_SVKEPlQ.png",
+    "attachment_pdf": "",
+    "published_at": "2026-11-26T09:35:13.936Z",
+    "views_count": 0,
+    "is_featured": true,
+    "is_announcement": false,
+    "is_urgent": false,
+    "is_published": true
+  }
+},
+{
+  "model": "portal.newsarticle",
+  "pk": 26,
+  "fields": {
+    "title": "Digital Future Hackaton 2026 tanloviga ro‘yxatdan o‘tish boshlandi",
+    "title_ru": "",
+    "title_en": "",
+    "slug": "digital-future-hackathon-2026",
+    "category": 15,
+    "summary": "Fakultet talabalari o‘rtasida 48 soatlik dasturlash va startap loyihalar tanlovi e’lon qilindi.",
+    "summary_ru": "",
+    "summary_en": "",
+    "content": "<p>G‘olib jamoalar fakultetning innovatsiya jamg‘armasi hamda hamkor IT-kompaniyalar tomonidan pul mukofotlari va stajirovka yo‘llanmalari bilan taqdirlanadi.</p>",
+    "content_ru": "",
+    "content_en": "",
+    "image": "news/news_4_VLY8NIJ.png",
+    "attachment_pdf": "",
+    "published_at": "2026-11-22T09:35:13.936Z",
+    "views_count": 0,
+    "is_featured": false,
+    "is_announcement": false,
+    "is_urgent": false,
+    "is_published": true
+  }
+},
+{
+  "model": "portal.newsarticle",
+  "pk": 27,
+  "fields": {
+    "title": "Kiberxavfsizlik asoslari bo‘yicha sanoat mutaxassislari ishtirokida ochiq mahorat darsi",
+    "title_ru": "",
+    "title_en": "",
+    "slug": "kiberxavfsizlik-ochiq-mahorat-darsi",
+    "category": 14,
+    "summary": "Tarmoq trafigini tahlil qilish va veb-ilovalardagi zaifliklarni aniqlash bo‘yicha amaliy mashg‘ulot tashkil etildi.",
+    "summary_ru": "",
+    "summary_en": "",
+    "content": "<p>Mahorat darsida OWASP Top-10 zaifliklari, himoya mexanizmlari va real incidentlarni tahlil qilish usullari ko‘rsatib berildi.</p>",
+    "content_ru": "",
+    "content_en": "",
+    "image": "news/news_5_RD2qrBM.png",
+    "attachment_pdf": "",
+    "published_at": "2026-11-20T09:35:13.936Z",
+    "views_count": 0,
+    "is_featured": false,
+    "is_announcement": false,
+    "is_urgent": false,
+    "is_published": true
+  }
+},
+{
+  "model": "portal.newsarticle",
+  "pk": 28,
+  "fields": {
+    "title": "IT-Karyera va bitiruvchilar yarmarkasi muvaffaqiyatli tashkil etildi",
+    "title_ru": "",
+    "title_en": "",
+    "slug": "it-karyera-yarmarkasi-2026",
+    "category": 13,
+    "summary": "25 dan ortiq yetakchi texnologik kompaniyalar fakultet talabalari uchun bo‘sh ish o‘rinlari va amaliyot taklif etdi.",
+    "summary_ru": "",
+    "summary_en": "",
+    "content": "<p>Yarmarka doirasida rezyume tayyorlash, texnik suhbatdan o‘tish va stajirovka dasturlariga hujjat topshirish bo‘yicha sessiyalar o‘tkazildi.</p>",
+    "content_ru": "",
+    "content_en": "",
+    "image": "news/news_6_QolTMUK.png",
+    "attachment_pdf": "",
+    "published_at": "2026-11-18T09:35:13.936Z",
+    "views_count": 0,
+    "is_featured": false,
+    "is_announcement": false,
+    "is_urgent": false,
+    "is_published": true
+  }
+},
+{
+  "model": "portal.contactinfo",
+  "pk": 1,
+  "fields": {
+    "building_address": "Toshkent shahri, Yunusobod tumani, Amir Temur shoh ko‘chasi, 108-uy (B-bino)",
+    "building_address_ru": "",
+    "building_address_en": "",
+    "landmark": "Bodomzor masjidi va TATU bosh o‘quv binosi ro‘parasi",
+    "landmark_ru": "",
+    "landmark_en": "",
+    "transport_info": "Metro: Bodomzor bekati (3 daqiqa piyoda); Avtobuslar: 24, 38, 72, 93",
+    "transport_info_ru": "",
+    "transport_info_en": "",
+    "dean_phones": "+998 71 238 64 15, +998 71 238 64 20",
+    "email": "dif@tuit.uz",
+    "working_hours": "Dushanba–Shanba, 08:30 – 18:00 (Tushlik: 13:00 – 14:00)",
+    "working_hours_ru": "",
+    "working_hours_en": "",
+    "telegram_channel_url": "https://t.me/tuit_dif_official",
+    "telegram_bot_url": "https://t.me/tuit_dif_murojaat_bot",
+    "map_iframe": "https://maps.google.com/maps?q=41.3409,69.2867&z=15&output=embed",
+    "is_active": true,
+    "updated_at": "2026-11-30T09:35:14.163Z"
+  }
+}
+]
