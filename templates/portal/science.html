@@ -1,0 +1,195 @@
+{% extends "base.html" %}
+{% load portal_tags %}
+
+{% block title %}{{ ui.nav_science }} — {{ site_settings|tr:"faculty_name" }}{% endblock %}
+
+{% block content %}
+<section class="bg-[#0F2942] text-white py-12">
+  <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+    <span class="text-xs font-bold uppercase tracking-wider text-[#D97706]">{{ site_settings|tr:"faculty_name" }}</span>
+    <h1 class="text-3xl sm:text-4xl font-extrabold mt-2">{{ ui.nav_science }}</h1>
+    <p class="mt-2 text-sm sm:text-base text-slate-300 max-w-2xl">
+      Ilmiy-amaliy konferensiyalar, talabalar ilmiy to‘garaklari, grant va xo‘jalik shartnomalari hamda darslik va o‘quv qo‘llanmalar arxivi.
+    </p>
+  </div>
+</section>
+
+<div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-12 space-y-16">
+  <!-- 1. Konferensiyalar -->
+  <section class="space-y-6">
+    <div>
+      <span class="text-xs font-bold uppercase tracking-wider text-[#D97706]">Ilmiy anjumanlar</span>
+      <h2 class="text-2xl sm:text-3xl font-extrabold text-[#0F2942] mt-1">{{ ui.conferences }}</h2>
+    </div>
+
+    <div class="grid grid-cols-1 md:grid-cols-2 gap-6">
+      {% for conf in conferences %}
+        <article class="bg-white rounded-2xl border border-slate-200 p-6 shadow-2xs hover:shadow-md transition flex flex-col justify-between gap-4">
+          <div class="space-y-3">
+            <div class="flex items-center justify-between gap-2">
+              {% if conf.status == 'open' %}
+                <span class="inline-flex items-center gap-1.5 px-3 py-1 rounded-full bg-emerald-50 text-emerald-700 text-xs font-bold border border-emerald-200">
+                  <span class="w-2 h-2 rounded-full bg-emerald-500"></span>
+                  {{ conf.get_status_display }}
+                </span>
+              {% else %}
+                <span class="inline-flex items-center gap-1.5 px-3 py-1 rounded-full bg-slate-100 text-slate-600 text-xs font-bold border border-slate-200">
+                  <span class="w-2 h-2 rounded-full bg-slate-400"></span>
+                  {{ conf.get_status_display }}
+                </span>
+              {% endif %}
+              <span class="text-xs font-semibold text-slate-500">{{ conf.event_date|date:"d.m.Y" }}</span>
+            </div>
+
+            <h3 class="text-lg font-bold text-[#0F2942] leading-snug">{{ conf|tr:"title" }}</h3>
+
+            <div class="grid grid-cols-1 sm:grid-cols-2 gap-2 pt-2 text-xs text-slate-600">
+              <p><strong class="text-[#0F2942]">O‘tkazilish sanasi:</strong> {{ conf.event_date|date:"d.m.Y" }}</p>
+              <p><strong class="text-[#0F2942]">Oxirgi muddat:</strong> {{ conf.submission_deadline|date:"d.m.Y" }}</p>
+            </div>
+          </div>
+
+          {% if conf.info_letter_pdf %}
+            <div class="pt-3 border-t border-slate-100">
+              <a href="{{ conf.info_letter_pdf.url }}" target="_blank" download
+                 class="inline-flex items-center gap-2 rounded-xl bg-[#0F2942] hover:bg-[#163859] text-white text-xs font-semibold px-4 py-2.5 transition">
+                <span>Axborot xatini yuklab olish</span>
+                {% if conf.file_size_label %}
+                  <span class="text-amber-300">(PDF · {{ conf.file_size_label }})</span>
+                {% endif %}
+              </a>
+            </div>
+          {% endif %}
+        </article>
+      {% empty %}
+        <div class="col-span-full bg-white rounded-2xl border border-slate-200 p-8 text-center text-sm text-slate-500">
+          {{ ui.no_results }}
+        </div>
+      {% endfor %}
+    </div>
+  </section>
+
+  <!-- 2. Ilmiy to'garaklar: vaqti va xonalari jadvali -->
+  <section class="space-y-6">
+    <div>
+      <span class="text-xs font-bold uppercase tracking-wider text-[#D97706]">Yosh tadqiqotchilar</span>
+      <h2 class="text-2xl sm:text-3xl font-extrabold text-[#0F2942] mt-1">Ilmiy to‘garaklar</h2>
+    </div>
+
+    <div class="bg-white rounded-2xl border border-slate-200 overflow-hidden shadow-xs">
+      <div class="overflow-x-auto">
+        <table class="min-w-full divide-y divide-slate-200 text-sm">
+          <thead class="bg-[#0F2942] text-white">
+            <tr>
+              <th scope="col" class="px-5 py-3.5 text-left text-xs font-bold uppercase tracking-wider">To‘garak nomi</th>
+              <th scope="col" class="px-5 py-3.5 text-left text-xs font-bold uppercase tracking-wider">Kafedra</th>
+              <th scope="col" class="px-5 py-3.5 text-left text-xs font-bold uppercase tracking-wider">Ilmiy rahbari</th>
+              <th scope="col" class="px-5 py-3.5 text-left text-xs font-bold uppercase tracking-wider">O‘tkazilish kuni va vaqti</th>
+              <th scope="col" class="px-5 py-3.5 text-left text-xs font-bold uppercase tracking-wider">Auditoriya</th>
+            </tr>
+          </thead>
+          <tbody class="divide-y divide-slate-100">
+            {% for club in clubs %}
+              <tr class="hover:bg-[#F8FAFC] transition">
+                <td class="px-5 py-3.5 font-bold text-[#0F2942]">{{ club|tr:"name" }}</td>
+                <td class="px-5 py-3.5 text-slate-600">
+                  {% if club.department %}
+                    <a href="{{ club.department.get_absolute_url }}" class="hover:text-[#D97706] font-medium">
+                      {{ club.department|tr:"name" }}
+                    </a>
+                  {% else %}
+                    —
+                  {% endif %}
+                </td>
+                <td class="px-5 py-3.5 text-slate-700 font-medium">{{ club.supervisor }}</td>
+                <td class="px-5 py-3.5 text-slate-700">{{ club|tr:"schedule_time" }}</td>
+                <td class="px-5 py-3.5 whitespace-nowrap">
+                  <span class="px-2.5 py-1 rounded-md bg-amber-50 text-[#D97706] text-xs font-bold">
+                    {{ club.room_number }}
+                  </span>
+                </td>
+              </tr>
+            {% empty %}
+              <tr>
+                <td colspan="5" class="px-5 py-8 text-center text-sm text-slate-500">{{ ui.no_results }}</td>
+              </tr>
+            {% endfor %}
+          </tbody>
+        </table>
+      </div>
+    </div>
+  </section>
+
+  <!-- 3. Tadqiqot loyihalari: Grant va xo'jalik shartnomalari -->
+  <section class="space-y-6">
+    <div>
+      <span class="text-xs font-bold uppercase tracking-wider text-[#D97706]">Ilmiy-tadqiqot ishlari</span>
+      <h2 class="text-2xl sm:text-3xl font-extrabold text-[#0F2942] mt-1">{{ ui.grants_and_projects }}</h2>
+    </div>
+
+    <div class="grid grid-cols-1 lg:grid-cols-2 gap-6">
+      {% for proj in projects %}
+        <article class="bg-white rounded-2xl border border-slate-200 p-6 shadow-2xs hover:shadow-md transition flex flex-col justify-between gap-4">
+          <div class="space-y-3">
+            <div class="flex flex-wrap items-center justify-between gap-2">
+              <span class="px-2.5 py-0.5 rounded-full bg-amber-50 text-[#D97706] text-xs font-bold">
+                {{ proj.get_project_type_display }}
+              </span>
+              <span class="px-2.5 py-0.5 rounded-md bg-[#0F2942] text-white text-xs font-bold">
+                {{ proj.years }}
+              </span>
+            </div>
+
+            <h3 class="text-lg font-bold text-[#0F2942] leading-snug">{{ proj|tr:"title" }}</h3>
+            <p class="text-sm text-slate-600 leading-relaxed">{{ proj|tr:"abstract" }}</p>
+          </div>
+
+          <div class="pt-3 border-t border-slate-100 text-xs text-slate-600">
+            <strong class="text-[#0F2942]">Loyiha rahbari:</strong> {{ proj.leader }}
+          </div>
+        </article>
+      {% empty %}
+        <div class="col-span-full bg-white rounded-2xl border border-slate-200 p-8 text-center text-sm text-slate-500">
+          {{ ui.no_results }}
+        </div>
+      {% endfor %}
+    </div>
+  </section>
+
+  <!-- 4. Darslik va o'quv qo'llanmalar arxivi -->
+  <section class="space-y-6">
+    <div class="flex flex-col lg:flex-row lg:items-end justify-between gap-4">
+      <div>
+        <span class="text-xs font-bold uppercase tracking-wider text-[#D97706]">Elektron kutubxona</span>
+        <h2 class="text-2xl sm:text-3xl font-extrabold text-[#0F2942] mt-1">Darslik va o‘quv qo‘llanmalar arxivi</h2>
+      </div>
+
+      <form hx-get="/science"
+            hx-target="#publications-results"
+            hx-trigger="change, keyup delay:300ms from:#pub-search-input"
+            class="flex flex-col sm:flex-row gap-2.5 w-full lg:w-auto">
+        <input type="hidden" name="section" value="publications">
+        <input id="pub-search-input"
+               type="search"
+               name="pub_q"
+               value="{{ pub_query }}"
+               placeholder="Muallif yoki kitob nomi..."
+               class="w-full sm:w-64 rounded-xl border border-slate-300 bg-white px-4 py-2 text-sm text-slate-900 placeholder-slate-400 focus:border-[#0F2942] focus:outline-none">
+        <select name="pub_dept"
+                class="rounded-xl border border-slate-300 bg-white px-3.5 py-2 text-sm text-slate-800 focus:border-[#0F2942] focus:outline-none">
+          <option value="">Barcha kafedralar</option>
+          {% for dept in departments %}
+            <option value="{{ dept.slug }}" {% if selected_pub_dept == dept.slug %}selected{% endif %}>
+              {{ dept|tr:"name" }}
+            </option>
+          {% endfor %}
+        </select>
+      </form>
+    </div>
+
+    <div id="publications-results">
+      {% include "portal/partials/publications_list.html" %}
+    </div>
+  </section>
+</div>
+{% endblock %}

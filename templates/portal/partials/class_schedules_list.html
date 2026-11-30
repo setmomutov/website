@@ -1,0 +1,47 @@
+{% load portal_tags %}
+<div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-5">
+  {% for item in class_schedules %}
+    <article class="bg-white rounded-2xl border border-slate-200 p-5 shadow-2xs hover:shadow-md hover:border-[#0F2942]/30 transition flex flex-col justify-between gap-4">
+      <div class="space-y-3">
+        <div class="flex items-center justify-between gap-2">
+          <span class="px-2.5 py-1 rounded-md bg-[#0F2942] text-white text-xs font-bold">
+            {{ item.group_name }}
+          </span>
+          <span class="px-2.5 py-0.5 rounded-full bg-amber-50 text-[#D97706] text-xs font-bold">
+            {{ item.get_course_year_display }}
+          </span>
+        </div>
+
+        <div class="space-y-1">
+          <p class="text-sm font-bold text-[#0F2942]">{{ item.group_name }} guruhi dars jadvali</p>
+          <p class="text-xs text-slate-500">
+            Ta’lim shakli: <strong class="text-slate-700">{{ item.get_study_mode_display }}</strong>
+          </p>
+          <p class="text-xs text-slate-500">
+            Yangilangan: <strong class="text-slate-700">{{ item.updated_at|date:"d.m.Y" }}</strong>
+          </p>
+        </div>
+      </div>
+
+      {% if item.schedule_pdf %}
+        <div class="pt-3 border-t border-slate-100 flex items-center gap-2">
+          <a href="{{ item.schedule_pdf.url }}" target="_blank" rel="noopener noreferrer"
+             class="flex-1 inline-flex items-center justify-center gap-1.5 rounded-xl bg-[#F8FAFC] hover:bg-slate-100 border border-slate-200 text-[#0F2942] text-xs font-semibold px-3 py-2.5 transition">
+            <span>Ko‘rish</span>
+          </a>
+          <a href="{{ item.schedule_pdf.url }}" download
+             class="flex-1 inline-flex items-center justify-center gap-1.5 rounded-xl bg-[#0F2942] hover:bg-[#163859] text-white text-xs font-semibold px-3 py-2.5 transition">
+            <span>Yuklab olish (PDF)</span>
+            {% if item.file_size_label %}
+              <span class="text-amber-300">({{ item.file_size_label }})</span>
+            {% endif %}
+          </a>
+        </div>
+      {% endif %}
+    </article>
+  {% empty %}
+    <div class="col-span-full bg-white rounded-2xl border border-slate-200 p-8 text-center text-sm text-slate-500">
+      {{ ui.no_results }}
+    </div>
+  {% endfor %}
+</div>

@@ -1,0 +1,51 @@
+{% load portal_tags %}
+<div class="bg-white rounded-2xl border border-slate-200 overflow-hidden shadow-xs">
+  <div class="overflow-x-auto">
+    <table class="min-w-full divide-y divide-slate-200 text-sm">
+      <thead class="bg-[#0F2942] text-white">
+        <tr>
+          <th scope="col" class="px-5 py-3.5 text-left text-xs font-bold uppercase tracking-wider">Guruh</th>
+          <th scope="col" class="px-5 py-3.5 text-left text-xs font-bold uppercase tracking-wider">Fan nomi</th>
+          <th scope="col" class="px-5 py-3.5 text-left text-xs font-bold uppercase tracking-wider">Nazorat turi</th>
+          <th scope="col" class="px-5 py-3.5 text-left text-xs font-bold uppercase tracking-wider">Sana va vaqt</th>
+          <th scope="col" class="px-5 py-3.5 text-left text-xs font-bold uppercase tracking-wider">Xona</th>
+          <th scope="col" class="px-5 py-3.5 text-left text-xs font-bold uppercase tracking-wider">Imtihon oluvchi</th>
+        </tr>
+      </thead>
+      <tbody class="divide-y divide-slate-100">
+        {% for exam in exam_schedules %}
+          <tr class="hover:bg-[#F8FAFC] transition">
+            <td class="px-5 py-3.5 whitespace-nowrap">
+              <span class="px-2.5 py-1 rounded-md bg-[#0F2942] text-white text-xs font-bold">
+                {{ exam.group_name }}
+              </span>
+            </td>
+            <td class="px-5 py-3.5 font-semibold text-[#0F2942]">{{ exam|tr:"subject_name" }}</td>
+            <td class="px-5 py-3.5 whitespace-nowrap">
+              {% if exam.exam_type == 'final' %}
+                <span class="inline-flex items-center px-2.5 py-0.5 rounded-full text-xs font-bold bg-amber-50 text-[#D97706]">
+                  {{ exam.get_exam_type_display }}
+                </span>
+              {% else %}
+                <span class="inline-flex items-center px-2.5 py-0.5 rounded-full text-xs font-bold bg-blue-50 text-[#0F2942]">
+                  {{ exam.get_exam_type_display }}
+                </span>
+              {% endif %}
+            </td>
+            <td class="px-5 py-3.5 whitespace-nowrap text-slate-700">
+              <span class="font-semibold text-[#0F2942]">{{ exam.exam_date|date:"d.m.Y" }}</span>
+              <span class="text-slate-400 mx-1">·</span>
+              <span>{{ exam.exam_time|time:"H:i" }}</span>
+            </td>
+            <td class="px-5 py-3.5 whitespace-nowrap font-semibold text-slate-700">{{ exam.room_number }}</td>
+            <td class="px-5 py-3.5 text-slate-600">{{ exam.examiner }}</td>
+          </tr>
+        {% empty %}
+          <tr>
+            <td colspan="6" class="px-5 py-8 text-center text-sm text-slate-500">{{ ui.no_results }}</td>
+          </tr>
+        {% endfor %}
+      </tbody>
+    </table>
+  </div>
+</div>

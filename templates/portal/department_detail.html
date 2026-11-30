@@ -1,0 +1,237 @@
+{% extends "base.html" %}
+{% load portal_tags %}
+
+{% block title %}{{ department|tr:"name" }} — {{ site_settings|tr:"faculty_name" }}{% endblock %}
+
+{% block content %}
+<section class="bg-[#0F2942] text-white py-12">
+  <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 space-y-3">
+    <a href="/departments" class="inline-flex items-center gap-1 text-xs font-semibold text-amber-300 hover:underline">
+      &larr; {{ ui.all_departments }}
+    </a>
+    <div class="flex flex-wrap items-center gap-3">
+      <span class="px-2.5 py-0.5 rounded bg-[#D97706] text-xs font-bold">{{ department.code }}</span>
+      <span class="text-xs text-slate-300">{{ department.established_year }}-yilda tashkil etilgan</span>
+    </div>
+    <h1 class="text-3xl sm:text-4xl font-extrabold">{{ department|tr:"name" }}</h1>
+    <p class="text-sm sm:text-base text-slate-300 max-w-3xl">{{ department|tr:"short_description" }}</p>
+  </div>
+</section>
+
+<div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-12 grid grid-cols-1 lg:grid-cols-12 gap-8 items-start">
+  <!-- Chap asosiy ustun -->
+  <div class="lg:col-span-8 space-y-10">
+    {% if department.cover_image %}
+      <img src="{{ department.cover_image.url }}" alt="{{ department|tr:'name' }}"
+           class="w-full h-64 sm:h-72 object-cover rounded-2xl border border-slate-200 shadow-xs">
+    {% endif %}
+
+    <!-- Kafedra haqida -->
+    <section class="bg-white rounded-2xl border border-slate-200 p-6 sm:p-8 space-y-4">
+      <h2 class="text-xl font-bold text-[#0F2942]">Kafedra faoliyati</h2>
+      <p class="text-slate-600 leading-relaxed whitespace-pre-line">{{ department|tr:"description" }}</p>
+
+      {% with areas=department.get_research_list %}
+        {% if areas %}
+          <div class="pt-4 border-t border-slate-100">
+            <h3 class="text-sm font-bold uppercase tracking-wider text-[#D97706] mb-3">Ilmiy-tadqiqot yo‘nalishlari</h3>
+            <ul class="grid grid-cols-1 sm:grid-cols-2 gap-2">
+              {% for area in areas %}
+                <li class="flex items-start gap-2 text-sm text-slate-700">
+                  <span class="w-1.5 h-1.5 rounded-full bg-[#D97706] mt-2 shrink-0"></span>
+                  <span>{{ area }}</span>
+                </li>
+              {% endfor %}
+            </ul>
+          </div>
+        {% endif %}
+      {% endwith %}
+    </section>
+
+    <!-- Professor-o'qituvchilar tarkibi: Lavozimi bo'yicha jonli filtr (HTMX + Alpine.js) -->
+    <section class="space-y-5" x-data="{ posFilter: '{{ selected_position }}' }">
+      <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-4">
+        <div>
+          <span class="text-xs font-bold uppercase tracking-wider text-[#D97706]">Kafedra jamoasi</span>
+          <h2 class="text-2xl font-extrabold text-[#0F2942] mt-0.5">{{ ui.faculty_staff }}</h2>
+        </div>
+
+        <div class="flex flex-wrap gap-1.5">
+          <button type="button"
+                  @click="posFilter = ''"
+                  hx-get="/departments/{{ department.slug }}"
+                  hx-target="#dept-teachers-list"
+                  :class="posFilter === '' ? 'bg-[#0F2942] text-white' : 'bg-white text-slate-700 border border-slate-200 hover:border-[#0F2942]'"
+                  class="px-3 py-1.5 rounded-lg text-xs font-semibold transition cursor-pointer">
+            Barchasi
+          </button>
+          <button type="button"
+                  @click="posFilter = 'professor'"
+                  hx-get="/departments/{{ department.slug }}?position=professor"
+                  hx-target="#dept-teachers-list"
+                  :class="posFilter === 'professor' ? 'bg-[#0F2942] text-white' : 'bg-white text-slate-700 border border-slate-200 hover:border-[#0F2942]'"
+                  class="px-3 py-1.5 rounded-lg text-xs font-semibold transition cursor-pointer">
+            Professorlar
+          </button>
+          <button type="button"
+                  @click="posFilter = 'docent'"
+                  hx-get="/departments/{{ department.slug }}?position=docent"
+                  hx-target="#dept-teachers-list"
+                  :class="posFilter === 'docent' ? 'bg-[#0F2942] text-white' : 'bg-white text-slate-700 border border-slate-200 hover:border-[#0F2942]'"
+                  class="px-3 py-1.5 rounded-lg text-xs font-semibold transition cursor-pointer">
+            Dotsentlar
+          </button>
+          <button type="button"
+                  @click="posFilter = 'senior_lecturer'"
+                  hx-get="/departments/{{ department.slug }}?position=senior_lecturer"
+                  hx-target="#dept-teachers-list"
+                  :class="posFilter === 'senior_lecturer' ? 'bg-[#0F2942] text-white' : 'bg-white text-slate-700 border border-slate-200 hover:border-[#0F2942]'"
+                  class="px-3 py-1.5 rounded-lg text-xs font-semibold transition cursor-pointer">
+            Katta o‘qituvchilar
+          </button>
+        </div>
+      </div>
+
+      <div id="dept-teachers-list">
+        {% include "portal/partials/department_teachers.html" %}
+      </div>
+    </section>
+
+    <!-- Biriktirilgan fanlar: "Bakalavriat" va "Magistratura" tablari -->
+    <section class="bg-white rounded-2xl border border-slate-200 p-6 sm:p-8 space-y-5"
+             x-data="{ subjectTab: 'bachelor' }">
+      <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-4 border-b border-slate-100 pb-4">
+        <div>
+          <span class="text-xs font-bold uppercase tracking-wider text-[#D97706]">O‘quv reja</span>
+          <h2 class="text-xl font-extrabold text-[#0F2942] mt-0.5">Biriktirilgan fanlar</h2>
+        </div>
+
+        <div class="inline-flex rounded-xl bg-[#F8FAFC] p-1 border border-slate-200">
+          <button type="button"
+                  @click="subjectTab = 'bachelor'"
+                  :class="subjectTab === 'bachelor' ? 'bg-[#0F2942] text-white shadow-xs' : 'text-slate-600 hover:text-[#0F2942]'"
+                  class="px-4 py-1.5 rounded-lg text-xs font-bold transition cursor-pointer">
+            {{ ui.degree_bachelor }} ({{ bachelor_subjects.count }})
+          </button>
+          <button type="button"
+                  @click="subjectTab = 'master'"
+                  :class="subjectTab === 'master' ? 'bg-[#0F2942] text-white shadow-xs' : 'text-slate-600 hover:text-[#0F2942]'"
+                  class="px-4 py-1.5 rounded-lg text-xs font-bold transition cursor-pointer">
+            {{ ui.degree_master }} ({{ master_subjects.count }})
+          </button>
+        </div>
+      </div>
+
+      <!-- Bakalavriat fanlari -->
+      <div x-show="subjectTab === 'bachelor'" x-transition class="divide-y divide-slate-100">
+        {% for subj in bachelor_subjects %}
+          <div class="py-3 flex flex-wrap items-center justify-between gap-2">
+            <div class="flex items-center gap-3">
+              <span class="w-7 h-7 rounded-lg bg-[#F8FAFC] border border-slate-200 text-xs font-bold text-[#0F2942] flex items-center justify-center">
+                {{ forloop.counter }}
+              </span>
+              <span class="font-semibold text-sm text-[#0F2942]">{{ subj|tr:"name" }}</span>
+            </div>
+            <div class="flex items-center gap-2 text-xs">
+              <span class="px-2.5 py-0.5 rounded bg-amber-50 text-[#D97706] font-bold">{{ subj.semester }}</span>
+              <span class="px-2.5 py-0.5 rounded bg-slate-100 text-slate-600 font-semibold">{{ subj.credits }} ECTS</span>
+            </div>
+          </div>
+        {% empty %}
+          <p class="py-4 text-sm text-slate-500">{{ ui.no_results }}</p>
+        {% endfor %}
+      </div>
+
+      <!-- Magistratura fanlari -->
+      <div x-show="subjectTab === 'master'" x-cloak x-transition class="divide-y divide-slate-100">
+        {% for subj in master_subjects %}
+          <div class="py-3 flex flex-wrap items-center justify-between gap-2">
+            <div class="flex items-center gap-3">
+              <span class="w-7 h-7 rounded-lg bg-[#F8FAFC] border border-slate-200 text-xs font-bold text-[#0F2942] flex items-center justify-center">
+                {{ forloop.counter }}
+              </span>
+              <span class="font-semibold text-sm text-[#0F2942]">{{ subj|tr:"name" }}</span>
+            </div>
+            <div class="flex items-center gap-2 text-xs">
+              <span class="px-2.5 py-0.5 rounded bg-amber-50 text-[#D97706] font-bold">{{ subj.semester }}</span>
+              <span class="px-2.5 py-0.5 rounded bg-slate-100 text-slate-600 font-semibold">{{ subj.credits }} ECTS</span>
+            </div>
+          </div>
+        {% empty %}
+          <p class="py-4 text-sm text-slate-500">{{ ui.no_results }}</p>
+        {% endfor %}
+      </div>
+    </section>
+  </div>
+
+  <!-- Yon panel: Kafedra mudiri profili va aloqa ma'lumotlari -->
+  <aside class="lg:col-span-4 space-y-6">
+    <div class="bg-white rounded-2xl border border-slate-200 p-6 space-y-4 shadow-xs">
+      <span class="text-xs font-bold uppercase tracking-wider text-[#D97706]">{{ ui.head_of_dept }}</span>
+      <div class="flex items-center gap-4">
+        {% if department.head_photo %}
+          <img src="{{ department.head_photo.url }}" alt="{{ department.head_name }}"
+               class="w-20 h-24 rounded-xl object-cover border border-slate-200 shrink-0">
+        {% endif %}
+        <div class="min-w-0">
+          <h2 class="text-base font-bold text-[#0F2942] leading-snug">{{ department.head_name }}</h2>
+          <p class="text-xs text-slate-600 mt-1">{{ department|tr:"head_degree" }}</p>
+        </div>
+      </div>
+
+      <div class="pt-3 border-t border-slate-100 space-y-2 text-xs sm:text-sm text-slate-600">
+        {% if department|tr:"head_reception_hours" %}
+          <p><strong class="text-[#0F2942]">Qabul vaqti:</strong> {{ department|tr:"head_reception_hours" }}</p>
+        {% endif %}
+        {% if department.room_number %}
+          <p><strong class="text-[#0F2942]">Xona:</strong> {{ department.room_number }}</p>
+        {% endif %}
+        {% if department.phone %}
+          <p><strong class="text-[#0F2942]">Telefon:</strong> {{ department.phone }}</p>
+        {% endif %}
+        {% if department.email %}
+          <p>
+            <strong class="text-[#0F2942]">Email:</strong>
+            <a href="mailto:{{ department.email }}" class="text-[#D97706] hover:underline">{{ department.email }}</a>
+          </p>
+        {% endif %}
+      </div>
+    </div>
+
+    {% if dept_programs %}
+    <div class="bg-white rounded-2xl border border-slate-200 p-6 space-y-3">
+      <h2 class="text-base font-bold text-[#0F2942]">{{ ui.nav_programs }}</h2>
+      <ul class="space-y-2">
+        {% for prog in dept_programs %}
+          <li>
+            <a href="{% url 'portal:program_detail' prog.slug %}"
+               class="block rounded-lg border border-slate-200 p-3 hover:border-[#D97706] transition">
+              <span class="text-xs font-bold text-[#D97706]">{{ prog.code }}</span>
+              <p class="text-sm font-semibold text-[#0F2942]">{{ prog|tr:"name" }}</p>
+            </a>
+          </li>
+        {% endfor %}
+      </ul>
+    </div>
+    {% endif %}
+
+    {% if documents %}
+    <div class="bg-white rounded-2xl border border-slate-200 p-6 space-y-3">
+      <h2 class="text-base font-bold text-[#0F2942]">{{ ui.schedules_syllabi }}</h2>
+      <div class="space-y-2">
+        {% for doc in documents %}
+          <a href="{{ doc.file.url }}" target="_blank"
+             class="flex items-center justify-between gap-2 rounded-lg bg-[#F8FAFC] border border-slate-200 p-3 hover:border-[#0F2942] transition">
+            <div class="min-w-0">
+              <p class="text-xs font-bold text-[#D97706]">{{ doc.get_doc_type_display }}</p>
+              <p class="text-sm font-semibold text-[#0F2942] truncate">{{ doc|tr:"title" }}</p>
+            </div>
+            <span class="text-xs font-bold text-[#0F2942] shrink-0">PDF &darr;</span>
+          </a>
+        {% endfor %}
+      </div>
+    </div>
+    {% endif %}
+  </aside>
+</div>
+{% endblock %}

@@ -1,0 +1,30 @@
+# Loyiha fayllarini Git tomonidan kuzatmaslik
+__pycache__/
+*.py[cod]
+*$py.class
+*.so
+db.sqlite3
+*.sqlite3
+
+# Virtual muhit
+venv/
+.env
+
+# Node paketlar va build artefaktlari
+node_modules/
+static/css/output.css
+
+# Media fayllar (rasm va PDF yuklashlar)
+media/
+
+# IDE va tizim
+.idea/
+.vscode/
+*.swp
+*.swo
+*~
+.DS_Store
+Thumbs.db
+
+# Django to'plangan statik fayllar
+staticfiles/

@@ -1,0 +1,297 @@
+{% extends "base.html" %}
+{% load portal_tags %}
+
+{% block title %}{{ ui.nav_students }} — {{ site_settings|tr:"faculty_name" }}{% endblock %}
+
+{% block content %}
+<section class="bg-[#0F2942] text-white py-12">
+  <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+    <span class="text-xs font-bold uppercase tracking-wider text-[#D97706]">{{ site_settings|tr:"faculty_name" }}</span>
+    <h1 class="text-3xl sm:text-4xl font-extrabold mt-2">{{ ui.nav_students }}</h1>
+    <p class="mt-2 text-sm sm:text-base text-slate-300 max-w-2xl">
+      Dars jadvallari, imtihon grafiklari, tyutorlar bilan aloqa, nomdor stipendiatlar va Talabalar ilmiy jamiyati (TIJ).
+    </p>
+  </div>
+</section>
+
+<div id="schedule"
+     class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-10 space-y-8"
+     x-data="{
+       activeTab: '{{ active_tab|default:"schedules" }}',
+       courseFilter: '{{ selected_course }}',
+       groupFilter: '{{ selected_group }}',
+       examTypeFilter: '{{ selected_exam_type }}'
+     }">
+
+  <!-- 5 ta asosiy tab navigatsiyasi -->
+  <div class="bg-white rounded-2xl border border-slate-200 p-2 shadow-2xs overflow-x-auto">
+    <div class="flex flex-nowrap sm:flex-wrap gap-1.5 min-w-max sm:min-w-0">
+      <button type="button"
+              @click="activeTab = 'schedules'"
+              :class="activeTab === 'schedules' ? 'bg-[#0F2942] text-white shadow-xs' : 'text-slate-600 hover:bg-[#F8FAFC] hover:text-[#0F2942]'"
+              class="px-4 py-2.5 rounded-xl text-xs sm:text-sm font-bold transition cursor-pointer whitespace-nowrap">
+        1. Dars jadvallari
+      </button>
+      <button type="button"
+              @click="activeTab = 'exams'"
+              :class="activeTab === 'exams' ? 'bg-[#0F2942] text-white shadow-xs' : 'text-slate-600 hover:bg-[#F8FAFC] hover:text-[#0F2942]'"
+              class="px-4 py-2.5 rounded-xl text-xs sm:text-sm font-bold transition cursor-pointer whitespace-nowrap">
+        2. Imtihon grafiklari
+      </button>
+      <button type="button"
+              @click="activeTab = 'tutors'"
+              :class="activeTab === 'tutors' ? 'bg-[#0F2942] text-white shadow-xs' : 'text-slate-600 hover:bg-[#F8FAFC] hover:text-[#0F2942]'"
+              class="px-4 py-2.5 rounded-xl text-xs sm:text-sm font-bold transition cursor-pointer whitespace-nowrap">
+        3. Tyutorlar ro‘yxati
+      </button>
+      <button type="button"
+              @click="activeTab = 'talented'"
+              :class="activeTab === 'talented' ? 'bg-[#0F2942] text-white shadow-xs' : 'text-slate-600 hover:bg-[#F8FAFC] hover:text-[#0F2942]'"
+              class="px-4 py-2.5 rounded-xl text-xs sm:text-sm font-bold transition cursor-pointer whitespace-nowrap">
+        4. Nomdor stipendiatlar
+      </button>
+      <button type="button"
+              @click="activeTab = 'society'"
+              :class="activeTab === 'society' ? 'bg-[#0F2942] text-white shadow-xs' : 'text-slate-600 hover:bg-[#F8FAFC] hover:text-[#0F2942]'"
+              class="px-4 py-2.5 rounded-xl text-xs sm:text-sm font-bold transition cursor-pointer whitespace-nowrap">
+        5. Talabalar ilmiy jamiyati
+      </button>
+    </div>
+  </div>
+
+  <!-- 1-TAB: Dars jadvallari (Kurs va guruh bo'yicha jonli filtr + PDF yuklab olish) -->
+  <section x-show="activeTab === 'schedules'" x-transition class="space-y-6">
+    <form hx-get="/students"
+          hx-target="#class-schedules-results"
+          hx-trigger="change, keyup delay:300ms from:#schedule-group-input"
+          class="bg-white rounded-2xl border border-slate-200 p-5 shadow-2xs flex flex-col md:flex-row md:items-center justify-between gap-4">
+      <input type="hidden" name="section" value="schedules">
+      <input type="hidden" name="course" :value="courseFilter">
+
+      <div class="flex flex-wrap items-center gap-1.5">
+        <button type="button"
+                @click="courseFilter = ''; $nextTick(() => $el.closest('form').dispatchEvent(new Event('change')))"
+                :class="courseFilter === '' ? 'bg-[#D97706] text-white' : 'bg-[#F8FAFC] text-slate-700 border border-slate-200 hover:border-[#D97706]'"
+                class="px-3.5 py-2 rounded-xl text-xs font-bold transition cursor-pointer">
+          {{ ui.filter_all }}
+        </button>
+        {% for val, label in course_choices %}
+          <button type="button"
+                  @click="courseFilter = '{{ val }}'; $nextTick(() => $el.closest('form').dispatchEvent(new Event('change')))"
+                  :class="courseFilter === '{{ val }}' ? 'bg-[#D97706] text-white' : 'bg-[#F8FAFC] text-slate-700 border border-slate-200 hover:border-[#D97706]'"
+                  class="px-3.5 py-2 rounded-xl text-xs font-bold transition cursor-pointer">
+            {{ label }}
+          </button>
+        {% endfor %}
+      </div>
+
+      <div class="flex flex-col sm:flex-row items-stretch sm:items-center gap-2.5 w-full md:w-auto">
+        <input id="schedule-group-input"
+               type="search"
+               name="group"
+               x-model="groupFilter"
+               list="group-datalist"
+               placeholder="Guruh nomi (masalan: DI-21)..."
+               class="w-full sm:w-64 rounded-xl border border-slate-300 bg-white px-4 py-2 text-sm text-slate-900 placeholder-slate-400 focus:border-[#0F2942] focus:outline-none">
+        <datalist id="group-datalist">
+          {% for g in group_choices %}
+            <option value="{{ g }}"></option>
+          {% endfor %}
+        </datalist>
+      </div>
+    </form>
+
+    <div id="class-schedules-results">
+      {% include "portal/partials/class_schedules_list.html" %}
+    </div>
+  </section>
+
+  <!-- 2-TAB: Imtihon grafiklari (Guruh nomi bo'yicha qidiruv va imtihonlar jadvali) -->
+  <section x-show="activeTab === 'exams'" x-cloak x-transition class="space-y-6">
+    <form hx-get="/students"
+          hx-target="#exam-schedules-results"
+          hx-trigger="change, keyup delay:300ms from:#exam-group-input"
+          class="bg-white rounded-2xl border border-slate-200 p-5 shadow-2xs flex flex-col md:flex-row md:items-center justify-between gap-4">
+      <input type="hidden" name="section" value="exams">
+      <input type="hidden" name="exam_type" :value="examTypeFilter">
+
+      <div class="flex flex-wrap items-center gap-1.5">
+        <button type="button"
+                @click="examTypeFilter = ''; $nextTick(() => $el.closest('form').dispatchEvent(new Event('change')))"
+                :class="examTypeFilter === '' ? 'bg-[#D97706] text-white' : 'bg-[#F8FAFC] text-slate-700 border border-slate-200 hover:border-[#D97706]'"
+                class="px-3.5 py-2 rounded-xl text-xs font-bold transition cursor-pointer">
+          {{ ui.filter_all }}
+        </button>
+        {% for val, label in exam_type_choices %}
+          <button type="button"
+                  @click="examTypeFilter = '{{ val }}'; $nextTick(() => $el.closest('form').dispatchEvent(new Event('change')))"
+                  :class="examTypeFilter === '{{ val }}' ? 'bg-[#D97706] text-white' : 'bg-[#F8FAFC] text-slate-700 border border-slate-200 hover:border-[#D97706]'"
+                  class="px-3.5 py-2 rounded-xl text-xs font-bold transition cursor-pointer">
+            {{ label }}
+          </button>
+        {% endfor %}
+      </div>
+
+      <div class="w-full md:w-72">
+        <input id="exam-group-input"
+               type="search"
+               name="exam_q"
+               value="{{ exam_query }}"
+               placeholder="Guruh yoki fan bo‘yicha qidirish..."
+               class="w-full rounded-xl border border-slate-300 bg-white px-4 py-2 text-sm text-slate-900 placeholder-slate-400 focus:border-[#0F2942] focus:outline-none">
+      </div>
+    </form>
+
+    <div id="exam-schedules-results">
+      {% include "portal/partials/exam_schedules_list.html" %}
+    </div>
+  </section>
+
+  <!-- 3-TAB: Tyutorlar ro'yxati -->
+  <section x-show="activeTab === 'tutors'" x-cloak x-transition class="space-y-6">
+    <div>
+      <span class="text-xs font-bold uppercase tracking-wider text-[#D97706]">Talabalar bilan ishlash</span>
+      <h2 class="text-2xl font-extrabold text-[#0F2942] mt-1">Tyutorlar ro‘yxati</h2>
+    </div>
+
+    <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-6">
+      {% for tutor in tutors %}
+        <article class="bg-white rounded-2xl border border-slate-200 p-6 shadow-2xs hover:shadow-md transition flex flex-col justify-between gap-5">
+          <div class="flex items-start gap-4">
+            {% if tutor.photo %}
+              <img src="{{ tutor.photo.url }}" alt="{{ tutor.full_name }}"
+                   class="w-20 h-24 rounded-xl object-cover border border-slate-200 shrink-0">
+            {% else %}
+              <div class="w-20 h-24 rounded-xl bg-[#0F2942] text-white flex items-center justify-center font-bold text-xl shrink-0">
+                {{ tutor.full_name|slice:":2"|upper }}
+              </div>
+            {% endif %}
+            <div class="min-w-0 space-y-1.5">
+              <span class="inline-block px-2.5 py-0.5 rounded-full bg-amber-50 text-[#D97706] text-[11px] font-bold">
+                Tyutor
+              </span>
+              <h3 class="font-bold text-base text-[#0F2942] leading-snug">{{ tutor.full_name }}</h3>
+              <p class="text-xs text-slate-600">
+                <span class="font-semibold text-[#0F2942]">Guruhlar:</span> {{ tutor.assigned_groups }}
+              </p>
+              <p class="text-xs text-slate-600">
+                <span class="font-semibold text-[#0F2942]">Tel:</span>
+                <a href="tel:{{ tutor.phone|cut:' ' }}" class="hover:text-[#D97706] font-medium">{{ tutor.phone }}</a>
+              </p>
+            </div>
+          </div>
+
+          {% if tutor.telegram_url %}
+            <div class="pt-3 border-t border-slate-100">
+              <a href="{{ tutor.telegram_url }}" target="_blank" rel="noopener noreferrer"
+                 class="w-full inline-flex items-center justify-center gap-2 rounded-xl bg-[#0F2942] hover:bg-[#163859] text-white text-xs font-semibold px-4 py-2.5 transition">
+                <span>Telegram orqali bog‘lanish (@{{ tutor.clean_telegram_username }})</span>
+                <span>&nearr;</span>
+              </a>
+            </div>
+          {% endif %}
+        </article>
+      {% empty %}
+        <div class="col-span-full bg-white rounded-2xl border border-slate-200 p-8 text-center text-sm text-slate-500">
+          {{ ui.no_results }}
+        </div>
+      {% endfor %}
+    </div>
+  </section>
+
+  <!-- 4-TAB: Nomdor stipendiatlar (Iqtidorli talabalar galereyasi) -->
+  <section x-show="activeTab === 'talented'" x-cloak x-transition class="space-y-6">
+    <div>
+      <span class="text-xs font-bold uppercase tracking-wider text-[#D97706]">Fakultet faxri</span>
+      <h2 class="text-2xl font-extrabold text-[#0F2942] mt-1">Nomdor stipendiatlar va iqtidorli talabalar</h2>
+    </div>
+
+    <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-6">
+      {% for student in talented_students %}
+        <article class="bg-white rounded-2xl border border-slate-200 overflow-hidden shadow-2xs hover:shadow-md transition flex flex-col">
+          <div class="p-6 flex-1 space-y-4">
+            <div class="flex items-start gap-4">
+              {% if student.photo %}
+                <img src="{{ student.photo.url }}" alt="{{ student.full_name }}"
+                     class="w-20 h-24 rounded-xl object-cover border border-slate-200 shrink-0">
+              {% else %}
+                <div class="w-20 h-24 rounded-xl bg-[#0F2942] text-white flex items-center justify-center font-bold text-xl shrink-0">
+                  {{ student.full_name|slice:":2"|upper }}
+                </div>
+              {% endif %}
+              <div class="min-w-0 space-y-1.5">
+                <span class="inline-block px-2.5 py-0.5 rounded-full bg-amber-50 text-[#D97706] text-[11px] font-bold">
+                  {{ student.get_achievement_type_display }}
+                </span>
+                <h3 class="font-bold text-base text-[#0F2942] leading-snug">{{ student.full_name }}</h3>
+                <p class="text-xs font-semibold text-slate-500">{{ student.get_course_year_display }}</p>
+              </div>
+            </div>
+
+            <p class="text-sm text-slate-600 leading-relaxed pt-3 border-t border-slate-100">
+              {{ student|tr:"achievement_description" }}
+            </p>
+          </div>
+        </article>
+      {% empty %}
+        <div class="col-span-full bg-white rounded-2xl border border-slate-200 p-8 text-center text-sm text-slate-500">
+          {{ ui.no_results }}
+        </div>
+      {% endfor %}
+    </div>
+  </section>
+
+  <!-- 5-TAB: Talabalar ilmiy jamiyati (TIJ) -->
+  <section x-show="activeTab === 'society'" x-cloak x-transition class="space-y-6">
+    {% if society %}
+      <div class="bg-white rounded-2xl border border-slate-200 p-6 sm:p-10 shadow-xs grid grid-cols-1 lg:grid-cols-12 gap-8 items-center">
+        <div class="lg:col-span-8 space-y-4">
+          <span class="inline-block text-xs font-bold uppercase tracking-wider text-[#D97706]">Ilmiy hamjamiyat</span>
+          <h2 class="text-2xl sm:text-3xl font-extrabold text-[#0F2942]">{{ society|tr:"title" }}</h2>
+          <p class="text-sm sm:text-base text-slate-600 leading-relaxed whitespace-pre-line">
+            {{ society|tr:"description" }}
+          </p>
+        </div>
+
+        <aside class="lg:col-span-4 bg-[#F8FAFC] rounded-2xl border border-slate-200 p-6 space-y-4">
+          <span class="text-xs font-bold uppercase tracking-wider text-[#D97706]">TIJ Sardori</span>
+          <div class="flex items-center gap-4">
+            {% if society.leader_photo %}
+              <img src="{{ society.leader_photo.url }}" alt="{{ society.leader_name }}"
+                   class="w-16 h-20 rounded-xl object-cover border border-slate-200 shrink-0">
+            {% else %}
+              <div class="w-16 h-20 rounded-xl bg-[#0F2942] text-white flex items-center justify-center font-bold text-lg shrink-0">
+                {{ society.leader_name|slice:":2"|upper }}
+              </div>
+            {% endif %}
+            <div class="min-w-0">
+              <h3 class="font-bold text-base text-[#0F2942]">{{ society.leader_name }}</h3>
+              <p class="text-xs text-slate-500 mt-0.5">Talabalar ilmiy jamiyati raisi</p>
+            </div>
+          </div>
+
+          <div class="pt-3 border-t border-slate-200 space-y-2.5 text-sm">
+            <p class="text-xs text-slate-600">
+              <span class="font-bold text-[#0F2942]">Telefon:</span>
+              <a href="tel:{{ society.phone|cut:' ' }}" class="font-semibold text-[#0F2942] hover:text-[#D97706]">
+                {{ society.phone }}
+              </a>
+            </p>
+            {% if society.telegram_url %}
+              <a href="{{ society.telegram_url }}" target="_blank" rel="noopener noreferrer"
+                 class="w-full inline-flex items-center justify-center gap-2 rounded-xl bg-[#0F2942] hover:bg-[#163859] text-white text-xs font-semibold px-4 py-2.5 transition">
+                <span>TIJ Telegram kanali / bog‘lanish</span>
+                <span>&nearr;</span>
+              </a>
+            {% endif %}
+          </div>
+        </aside>
+      </div>
+    {% else %}
+      <div class="bg-white rounded-2xl border border-slate-200 p-8 text-center text-sm text-slate-500">
+        {{ ui.no_results }}
+      </div>
+    {% endif %}
+  </section>
+</div>
+{% endblock %}

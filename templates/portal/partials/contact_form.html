@@ -1,0 +1,47 @@
+{% if submitted %}
+  <div class="mb-6 rounded-xl border border-emerald-200 bg-emerald-50 p-4 text-sm text-emerald-800 font-medium flex items-start gap-3">
+    <span class="w-2.5 h-2.5 rounded-full bg-emerald-500 mt-1.5 shrink-0"></span>
+    <span>{{ ui.contact_success }}</span>
+  </div>
+{% endif %}
+
+<form hx-post="/contact" hx-target="#contact-form-container" hx-swap="innerHTML" class="space-y-4">
+  {% csrf_token %}
+
+  <div class="grid grid-cols-1 sm:grid-cols-2 gap-4">
+    <div>
+      <label class="block text-xs font-bold text-[#0F2942] mb-1.5">{{ form.full_name.label }} *</label>
+      {{ form.full_name }}
+      {% if form.full_name.errors %}<p class="text-xs text-red-600 mt-1">{{ form.full_name.errors.0 }}</p>{% endif %}
+    </div>
+    <div>
+      <label class="block text-xs font-bold text-[#0F2942] mb-1.5">{{ form.status_or_group.label }} *</label>
+      {{ form.status_or_group }}
+      {% if form.status_or_group.errors %}<p class="text-xs text-red-600 mt-1">{{ form.status_or_group.errors.0 }}</p>{% endif %}
+    </div>
+  </div>
+
+  <div class="grid grid-cols-1 sm:grid-cols-2 gap-4">
+    <div>
+      <label class="block text-xs font-bold text-[#0F2942] mb-1.5">{{ form.contact.label }} *</label>
+      {{ form.contact }}
+      {% if form.contact.errors %}<p class="text-xs text-red-600 mt-1">{{ form.contact.errors.0 }}</p>{% endif %}
+    </div>
+    <div>
+      <label class="block text-xs font-bold text-[#0F2942] mb-1.5">{{ form.topic.label }} *</label>
+      {{ form.topic }}
+      {% if form.topic.errors %}<p class="text-xs text-red-600 mt-1">{{ form.topic.errors.0 }}</p>{% endif %}
+    </div>
+  </div>
+
+  <div>
+    <label class="block text-xs font-bold text-[#0F2942] mb-1.5">{{ form.message.label }} *</label>
+    {{ form.message }}
+    {% if form.message.errors %}<p class="text-xs text-red-600 mt-1">{{ form.message.errors.0 }}</p>{% endif %}
+  </div>
+
+  <button type="submit"
+          class="inline-flex items-center justify-center gap-2 rounded-xl bg-[#0F2942] hover:bg-[#163859] text-white font-semibold px-6 py-3 text-sm shadow-sm transition cursor-pointer">
+    <span>{{ ui.send_message }}</span>
+  </button>
+</form>

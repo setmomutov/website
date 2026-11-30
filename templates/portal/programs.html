@@ -1,0 +1,128 @@
+{% extends "base.html" %}
+{% load portal_tags %}
+
+{% block title %}{{ ui.nav_programs }} — {{ site_settings|tr:"faculty_name" }}{% endblock %}
+
+{% block content %}
+<section class="bg-[#0F2942] text-white py-12">
+  <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+    <span class="text-xs font-bold uppercase tracking-wider text-[#D97706]">{{ site_settings|tr:"faculty_name" }}</span>
+    <h1 class="text-3xl sm:text-4xl font-extrabold mt-2">{{ ui.nav_programs }}</h1>
+    <p class="mt-2 text-sm sm:text-base text-slate-300 max-w-2xl">{{ ui.schedules_syllabi }}</p>
+  </div>
+</section>
+
+<div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-12 space-y-16">
+  <!-- Ta'lim yo'nalishlari filtrlari -->
+  <section class="space-y-6" x-data="{ degreeTab: '{{ selected_degree|default:"bachelor" }}', modeFilter: '{{ selected_mode }}' }">
+
+    <!-- Bakalavriat / Magistratura tablari -->
+    <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-4">
+      <div class="inline-flex rounded-xl bg-[#F8FAFC] p-1 border border-slate-200">
+        <button type="button"
+                @click="degreeTab = 'bachelor'; modeFilter = ''"
+                hx-get="/programs?degree=bachelor"
+                hx-target="#programs-results"
+                :class="degreeTab === 'bachelor' ? 'bg-[#0F2942] text-white shadow-xs' : 'text-slate-600 hover:text-[#0F2942]'"
+                class="px-5 py-2 rounded-lg text-sm font-bold transition cursor-pointer">
+          {{ ui.degree_bachelor }}
+        </button>
+        <button type="button"
+                @click="degreeTab = 'master'; modeFilter = ''"
+                hx-get="/programs?degree=master"
+                hx-target="#programs-results"
+                :class="degreeTab === 'master' ? 'bg-[#0F2942] text-white shadow-xs' : 'text-slate-600 hover:text-[#0F2942]'"
+                class="px-5 py-2 rounded-lg text-sm font-bold transition cursor-pointer">
+          {{ ui.degree_master }}
+        </button>
+      </div>
+
+      <!-- Ta'lim shakli filtrlari -->
+      <div class="flex flex-wrap gap-1.5">
+        <button type="button"
+                @click="modeFilter = ''"
+                hx-get="/programs"
+                hx-target="#programs-results"
+                hx-include="[name='degree']"
+                :class="modeFilter === '' ? 'bg-[#D97706] text-white' : 'bg-white text-slate-700 border border-slate-200 hover:border-[#D97706]'"
+                class="px-3.5 py-1.5 rounded-lg text-xs font-semibold transition cursor-pointer">
+          {{ ui.filter_all }}
+        </button>
+        <button type="button"
+                @click="modeFilter = 'full_time'"
+                :hx-get="'/programs?degree=' + degreeTab + '&mode=full_time'"
+                hx-target="#programs-results"
+                :class="modeFilter === 'full_time' ? 'bg-[#D97706] text-white' : 'bg-white text-slate-700 border border-slate-200 hover:border-[#D97706]'"
+                class="px-3.5 py-1.5 rounded-lg text-xs font-semibold transition cursor-pointer">
+          Kunduzgi
+        </button>
+        <button type="button"
+                @click="modeFilter = 'part_time'"
+                :hx-get="'/programs?degree=' + degreeTab + '&mode=part_time'"
+                hx-target="#programs-results"
+                :class="modeFilter === 'part_time' ? 'bg-[#D97706] text-white' : 'bg-white text-slate-700 border border-slate-200 hover:border-[#D97706]'"
+                class="px-3.5 py-1.5 rounded-lg text-xs font-semibold transition cursor-pointer">
+          Sirtqi
+        </button>
+        <button type="button"
+                @click="modeFilter = 'evening'"
+                :hx-get="'/programs?degree=' + degreeTab + '&mode=evening'"
+                hx-target="#programs-results"
+                :class="modeFilter === 'evening' ? 'bg-[#D97706] text-white' : 'bg-white text-slate-700 border border-slate-200 hover:border-[#D97706]'"
+                class="px-3.5 py-1.5 rounded-lg text-xs font-semibold transition cursor-pointer">
+          Kechki
+        </button>
+      </div>
+    </div>
+
+    <!-- Qidiruv -->
+    <form hx-get="/programs" hx-target="#programs-results" hx-trigger="keyup delay:300ms from:#prog-search"
+          class="bg-white rounded-2xl border border-slate-200 p-4 flex flex-wrap items-center gap-3">
+      <input type="hidden" name="degree" :value="degreeTab">
+      <input type="hidden" name="mode" :value="modeFilter">
+      <div class="flex-1 min-w-[200px]">
+        <input id="prog-search" type="search" name="q" value="{{ search_query }}"
+               placeholder="{{ ui.search_placeholder }}"
+               class="w-full rounded-xl border border-slate-300 px-3.5 py-2 text-sm focus:border-[#0F2942] focus:outline-none">
+      </div>
+    </form>
+
+    <div id="programs-results">
+      {% include "portal/partials/programs_list.html" %}
+    </div>
+  </section>
+
+  <!-- Dars jadvallari va Sillabuslar (PDF markazi) -->
+  <section id="documents" class="space-y-6 pt-8 border-t border-slate-200">
+    <div class="flex flex-col md:flex-row md:items-end justify-between gap-4">
+      <div>
+        <span class="text-xs font-bold uppercase tracking-wider text-[#D97706]">PDF Hujjatlar</span>
+        <h2 class="text-2xl font-extrabold text-[#0F2942] mt-1">{{ ui.schedules_syllabi }}</h2>
+      </div>
+      <form hx-get="/programs" hx-target="#documents-results" hx-trigger="change, keyup delay:300ms from:#doc-search"
+            class="flex flex-wrap items-center gap-2.5">
+        <input type="hidden" name="target" value="documents">
+        <input id="doc-search" type="search" name="q" placeholder="{{ ui.search_placeholder }}"
+               class="rounded-xl border border-slate-300 bg-white px-3.5 py-2 text-sm focus:border-[#0F2942] focus:outline-none">
+        <select name="doc_type" class="rounded-xl border border-slate-300 bg-white px-3 py-2 text-sm text-slate-700">
+          <option value="">Barcha turlar</option>
+          <option value="schedule">Dars jadvali</option>
+          <option value="syllabus">Fan sillabusi</option>
+          <option value="methodical">Uslubiy qo'llanma</option>
+          <option value="regulation">Me'yoriy hujjat</option>
+        </select>
+        <select name="dept" class="rounded-xl border border-slate-300 bg-white px-3 py-2 text-sm text-slate-700">
+          <option value="">Barcha kafedralar</option>
+          {% for dept in all_departments %}
+            <option value="{{ dept.slug }}">{{ dept|tr:"name" }}</option>
+          {% endfor %}
+        </select>
+      </form>
+    </div>
+
+    <div id="documents-results">
+      {% include "portal/partials/documents_list.html" %}
+    </div>
+  </section>
+</div>
+{% endblock %}

@@ -1,0 +1,268 @@
+{% extends "base.html" %}
+{% load portal_tags %}
+
+{% block title %}{{ ui.nav_about }} — {{ site_settings|tr:"faculty_name" }}{% endblock %}
+
+{% block content %}
+<section class="bg-[#0F2942] text-white py-12">
+  <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+    <span class="text-xs font-bold uppercase tracking-wider text-[#D97706]">{{ site_settings|tr:"university_name" }}</span>
+    <h1 class="text-3xl sm:text-4xl font-extrabold mt-2">{{ ui.nav_about }}</h1>
+    <p class="mt-3 text-slate-300 max-w-3xl text-sm sm:text-base">{{ site_settings|tr:"hero_subtitle" }}</p>
+  </div>
+</section>
+
+<div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-12 space-y-16">
+  <!-- Missiya va Strategik maqsad -->
+  {% if site_settings %}
+  <section class="grid grid-cols-1 lg:grid-cols-12 gap-8 items-center">
+    <div class="lg:col-span-7 space-y-6">
+      <div class="bg-white rounded-2xl border border-slate-200 p-6 sm:p-8 shadow-xs space-y-3">
+        <span class="text-xs font-bold uppercase tracking-wider text-[#D97706]">{{ ui.mission }}</span>
+        <h2 class="text-xl font-bold text-[#0F2942]">{{ site_settings|tr:"faculty_name" }}</h2>
+        <p class="text-slate-600 leading-relaxed">{{ site_settings|tr:"about_mission" }}</p>
+      </div>
+      <div class="bg-white rounded-2xl border border-slate-200 p-6 sm:p-8 shadow-xs space-y-3">
+        <span class="text-xs font-bold uppercase tracking-wider text-[#D97706]">{{ ui.vision }}</span>
+        <p class="text-slate-600 leading-relaxed">{{ site_settings|tr:"about_vision" }}</p>
+      </div>
+    </div>
+
+    <div class="lg:col-span-5 space-y-4">
+      {% if site_settings.about_banner %}
+        <img src="{{ site_settings.about_banner.url }}" alt="{{ site_settings|tr:'faculty_name' }}"
+             class="w-full h-72 object-cover rounded-2xl border border-slate-200 shadow-sm">
+      {% endif %}
+      <div class="grid grid-cols-2 gap-4">
+        {% for stat in stats|slice:":4" %}
+          <div class="bg-white rounded-xl border border-slate-200 p-4">
+            <p class="text-2xl font-extrabold text-[#0F2942]">{{ stat.value }}<span class="text-[#D97706]">{{ stat.suffix }}</span></p>
+            <p class="text-xs text-slate-600 mt-1">{{ stat|tr:"label" }}</p>
+          </div>
+        {% endfor %}
+      </div>
+    </div>
+  </section>
+  {% endif %}
+
+  <!-- 1. Fakultet tarixi: Xronologik Timeline bloki -->
+  <section class="space-y-8">
+    <div>
+      <span class="text-xs font-bold uppercase tracking-wider text-[#D97706]">{{ ui.history }}</span>
+      <h2 class="text-2xl sm:text-3xl font-extrabold text-[#0F2942] mt-1">{{ ui.history }}</h2>
+      {% if site_settings %}
+        <p class="mt-3 text-slate-600 max-w-4xl leading-relaxed">{{ site_settings|tr:"about_history" }}</p>
+      {% endif %}
+    </div>
+
+    {% if milestones %}
+      <div class="relative pl-6 sm:pl-8 border-l-2 border-[#0F2942]/20 space-y-6">
+        {% for m in milestones %}
+          <div class="relative bg-white rounded-2xl border border-slate-200 p-5 sm:p-6 shadow-xs hover:border-[#D97706]/60 transition">
+            <span class="absolute -left-[33px] sm:-left-[41px] top-6 w-4 h-4 rounded-full bg-[#D97706] ring-4 ring-[#F8FAFC]"></span>
+            <div class="flex flex-wrap items-center gap-3 mb-2">
+              <span class="inline-block rounded-lg bg-[#0F2942] text-amber-300 font-extrabold text-sm px-3 py-1">
+                {{ m.year }}
+              </span>
+              <h3 class="text-lg font-bold text-[#0F2942]">{{ m|tr:"title" }}</h3>
+            </div>
+            <p class="text-sm text-slate-600 leading-relaxed">{{ m|tr:"description" }}</p>
+          </div>
+        {% endfor %}
+      </div>
+    {% endif %}
+  </section>
+
+  <!-- 2. Dekanat tarkibi: Profil kartochkalari -->
+  <section class="space-y-6">
+    <div>
+      <span class="text-xs font-bold uppercase tracking-wider text-[#D97706]">Dekanat</span>
+      <h2 class="text-2xl sm:text-3xl font-extrabold text-[#0F2942] mt-1">{{ ui.dean_office_team }}</h2>
+    </div>
+
+    <div class="grid grid-cols-1 md:grid-cols-2 gap-6">
+      {% for member in dean_office %}
+        <article class="bg-white rounded-2xl border border-slate-200 p-6 shadow-xs hover:shadow-md transition flex flex-col sm:flex-row gap-5">
+          {% if member.photo %}
+            <img src="{{ member.photo.url }}" alt="{{ member.full_name }}"
+                 class="w-28 h-36 rounded-xl object-cover border border-slate-200 shrink-0">
+          {% endif %}
+          <div class="flex-1 min-w-0 space-y-2.5">
+            <div>
+              <span class="inline-block text-xs font-bold text-[#D97706] uppercase tracking-wide">
+                {{ member|tr:"position" }}
+              </span>
+              <h3 class="text-lg font-bold text-[#0F2942] mt-0.5">{{ member.full_name }}</h3>
+              <p class="text-xs text-slate-500 font-medium">{{ member|tr:"academic_degree" }}</p>
+            </div>
+
+            <div class="pt-2.5 border-t border-slate-100 grid grid-cols-1 gap-1.5 text-xs text-slate-600">
+              <p class="flex items-center gap-2">
+                <span class="font-bold text-[#0F2942]">{{ ui.reception_hours }}:</span>
+                <span>{{ member|tr:"reception_hours" }}</span>
+              </p>
+              <p class="flex items-center gap-2">
+                <span class="font-bold text-[#0F2942]">{{ ui.room_label }}:</span>
+                <span>{{ member.room_number }}</span>
+              </p>
+              <p class="flex items-center gap-2">
+                <span class="font-bold text-[#0F2942]">{{ ui.phone_label }}:</span>
+                <a href="tel:{{ member.phone|cut:' ' }}" class="font-semibold text-[#0F2942] hover:text-[#D97706]">
+                  {{ member.phone }}
+                </a>
+              </p>
+              {% if member.email %}
+                <p class="flex items-center gap-2">
+                  <span class="font-bold text-[#0F2942]">{{ ui.email_label }}:</span>
+                  <a href="mailto:{{ member.email }}" class="hover:text-[#D97706]">{{ member.email }}</a>
+                </p>
+              {% endif %}
+            </div>
+          </div>
+        </article>
+      {% empty %}
+        <p class="col-span-full text-sm text-slate-500">{{ ui.no_results }}</p>
+      {% endfor %}
+    </div>
+  </section>
+
+  <!-- 3. Fakultet kengashi: Kirish matni va qidiruvli jadval -->
+  <section class="space-y-6" x-data="{ query: '' }">
+    <div class="flex flex-col md:flex-row md:items-end justify-between gap-4">
+      <div class="max-w-3xl">
+        <span class="text-xs font-bold uppercase tracking-wider text-[#D97706]">Kollegial organ</span>
+        <h2 class="text-2xl sm:text-3xl font-extrabold text-[#0F2942] mt-1">{{ ui.faculty_council }}</h2>
+        {% if site_settings and site_settings|tr:"council_intro" %}
+          <p class="mt-2 text-sm sm:text-base text-slate-600 leading-relaxed">
+            {{ site_settings|tr:"council_intro" }}
+          </p>
+        {% endif %}
+      </div>
+
+      <div class="w-full md:w-80 shrink-0">
+        <input type="search" x-model="query"
+               placeholder="{{ ui.council_search_placeholder }}"
+               class="w-full rounded-xl border border-slate-300 bg-white px-4 py-2.5 text-sm text-slate-900 placeholder-slate-400 focus:border-[#0F2942] focus:outline-none focus:ring-2 focus:ring-[#0F2942]/15">
+      </div>
+    </div>
+
+    <div class="bg-white rounded-2xl border border-slate-200 overflow-hidden shadow-xs">
+      <div class="overflow-x-auto">
+        <table class="min-w-full divide-y divide-slate-200 text-sm">
+          <thead class="bg-[#0F2942] text-white">
+            <tr>
+              <th scope="col" class="px-5 py-3.5 text-left text-xs font-bold uppercase tracking-wider w-12">#</th>
+              <th scope="col" class="px-5 py-3.5 text-left text-xs font-bold uppercase tracking-wider">{{ ui.council_col_name }}</th>
+              <th scope="col" class="px-5 py-3.5 text-left text-xs font-bold uppercase tracking-wider">{{ ui.council_col_position }}</th>
+              <th scope="col" class="px-5 py-3.5 text-left text-xs font-bold uppercase tracking-wider">{{ ui.council_col_role }}</th>
+            </tr>
+          </thead>
+          <tbody class="divide-y divide-slate-100">
+            {% for cm in council_members %}
+              <tr x-show="query.trim() === '' || $el.textContent.toLowerCase().includes(query.toLowerCase())"
+                  class="hover:bg-[#F8FAFC] transition">
+                <td class="px-5 py-3.5 text-xs font-bold text-slate-400">{{ forloop.counter }}</td>
+                <td class="px-5 py-3.5 font-bold text-[#0F2942]">{{ cm.full_name }}</td>
+                <td class="px-5 py-3.5 text-slate-600">{{ cm|tr:"main_position" }}</td>
+                <td class="px-5 py-3.5">
+                  <span class="inline-flex items-center px-2.5 py-0.5 rounded-full text-xs font-semibold bg-amber-50 text-[#D97706]">
+                    {{ cm|tr:"council_role" }}
+                  </span>
+                </td>
+              </tr>
+            {% empty %}
+              <tr>
+                <td colspan="4" class="px-5 py-6 text-center text-slate-500">{{ ui.no_results }}</td>
+              </tr>
+            {% endfor %}
+          </tbody>
+        </table>
+      </div>
+    </div>
+  </section>
+
+  <!-- 4. Tashkiliy tuzilma: Vizual blok-sxema -->
+  <section class="space-y-6">
+    <div>
+      <span class="text-xs font-bold uppercase tracking-wider text-[#D97706]">Iyerarxiya</span>
+      <h2 class="text-2xl sm:text-3xl font-extrabold text-[#0F2942] mt-1">{{ ui.org_structure }}</h2>
+    </div>
+
+    <div class="bg-white rounded-2xl border border-slate-200 p-6 sm:p-10 shadow-xs">
+      <div class="max-w-4xl mx-auto flex flex-col items-center">
+        <!-- 1-bosqich: Dekanat -->
+        <div class="w-full max-w-sm rounded-2xl bg-[#0F2942] text-white p-5 text-center shadow-md border-b-4 border-[#D97706]">
+          <span class="text-[11px] font-bold uppercase tracking-wider text-amber-300">1-bosqich · Boshqaruv</span>
+          <h3 class="text-lg font-extrabold mt-1">Dekanat</h3>
+          <p class="text-xs text-slate-300 mt-1">{{ site_settings.dean_name|default:"Fakultet dekani va o‘rinbosarlari" }}</p>
+        </div>
+
+        <div class="w-0.5 h-8 bg-[#D97706]"></div>
+
+        <!-- 2-bosqich: Fakultet kengashi -->
+        <div class="w-full max-w-sm rounded-2xl bg-[#163859] text-white p-5 text-center shadow-sm border border-[#0F2942]">
+          <span class="text-[11px] font-bold uppercase tracking-wider text-amber-300">2-bosqich · Kollegial organ</span>
+          <h3 class="text-lg font-extrabold mt-1">{{ ui.faculty_council }}</h3>
+          <p class="text-xs text-slate-300 mt-1">{{ council_members.count }} nafar a’zo</p>
+        </div>
+
+        <div class="w-0.5 h-8 bg-[#D97706]"></div>
+
+        <!-- 3-bosqich: Kafedralar -->
+        <div class="w-full rounded-2xl border-2 border-[#0F2942]/20 bg-[#F8FAFC] p-5 sm:p-6">
+          <div class="text-center mb-4">
+            <span class="text-[11px] font-bold uppercase tracking-wider text-[#D97706]">3-bosqich · O‘quv va ilmiy bo‘linmalar</span>
+            <h3 class="text-lg font-extrabold text-[#0F2942] mt-0.5">{{ ui.nav_departments }}</h3>
+          </div>
+          <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-3">
+            {% for dept in departments %}
+              <a href="{{ dept.get_absolute_url }}"
+                 class="rounded-xl bg-white border border-slate-200 hover:border-[#D97706] p-3.5 text-center transition shadow-2xs">
+                <span class="inline-block text-[10px] font-bold px-2 py-0.5 rounded bg-[#0F2942] text-white mb-1.5">{{ dept.code }}</span>
+                <p class="text-xs font-bold text-[#0F2942] leading-snug">{{ dept|tr:"name" }}</p>
+              </a>
+            {% endfor %}
+          </div>
+        </div>
+
+        <div class="w-0.5 h-8 bg-[#D97706]"></div>
+
+        <!-- 4-bosqich: Tyutorlar va Talabalar kengashi -->
+        <div class="w-full grid grid-cols-1 sm:grid-cols-2 gap-4 max-w-2xl">
+          <div class="rounded-2xl bg-amber-50 border border-[#D97706]/40 p-5 text-center">
+            <span class="text-[11px] font-bold uppercase tracking-wider text-[#D97706]">4-bosqich · Tarbiyaviy ishlar</span>
+            <h3 class="text-base font-extrabold text-[#0F2942] mt-1">Tyutorlar guruhi</h3>
+            <p class="text-xs text-slate-600 mt-1">Akademik guruhlar bilan ma’naviy-ma’rifiy va tashkiliy ishlar</p>
+          </div>
+          <div class="rounded-2xl bg-amber-50 border border-[#D97706]/40 p-5 text-center">
+            <span class="text-[11px] font-bold uppercase tracking-wider text-[#D97706]">4-bosqich · O‘zini o‘zi boshqarish</span>
+            <h3 class="text-base font-extrabold text-[#0F2942] mt-1">Talabalar kengashi</h3>
+            <p class="text-xs text-slate-600 mt-1">Talabalar tashabbuslari, to‘garaklar va ijtimoiy loyihalar</p>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- Me'yoriy hujjatlar -->
+  {% if regulations %}
+  <section class="space-y-4">
+    <h2 class="text-xl font-extrabold text-[#0F2942]">Me’yoriy hujjatlar (PDF)</h2>
+    <div class="grid grid-cols-1 md:grid-cols-2 gap-4">
+      {% for doc in regulations %}
+        <div class="bg-white rounded-xl border border-slate-200 p-4 flex items-center justify-between gap-4">
+          <div class="min-w-0">
+            <h3 class="font-semibold text-[#0F2942] truncate">{{ doc|tr:"title" }}</h3>
+            <p class="text-xs text-slate-500 mt-0.5">{{ doc|tr:"description" }}</p>
+          </div>
+          <a href="{{ doc.file.url }}" target="_blank"
+             class="shrink-0 rounded-lg bg-[#0F2942] hover:bg-[#163859] text-white text-xs font-semibold px-3.5 py-2 transition">
+            {{ ui.download_pdf }} ({{ doc.file_size_label }})
+          </a>
+        </div>
+      {% endfor %}
+    </div>
+  </section>
+  {% endif %}
+</div>
+{% endblock %}

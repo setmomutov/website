@@ -1,0 +1,57 @@
+{% load portal_tags %}
+<div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-6">
+  {% for pub in publications %}
+    <article class="bg-white rounded-2xl border border-slate-200 p-5 shadow-2xs hover:shadow-md transition flex flex-col justify-between gap-4">
+      <div class="flex items-start gap-4">
+        {% if pub.cover_image %}
+          <img src="{{ pub.cover_image.url }}" alt="{{ pub|tr:'title' }}"
+               class="w-20 h-28 rounded-xl object-cover border border-slate-200 shrink-0">
+        {% else %}
+          <div class="w-20 h-28 rounded-xl bg-[#0F2942] text-amber-300 flex items-center justify-center font-bold text-xs text-center p-2 shrink-0">
+            {{ pub.get_pub_type_display }}
+          </div>
+        {% endif %}
+
+        <div class="min-w-0 space-y-1.5">
+          <span class="inline-block px-2.5 py-0.5 rounded-full bg-amber-50 text-[#D97706] text-[11px] font-bold">
+            {{ pub.get_pub_type_display }}
+          </span>
+          <h3 class="font-bold text-sm sm:text-base text-[#0F2942] leading-snug">{{ pub|tr:"title" }}</h3>
+          <p class="text-xs text-slate-600">
+            <span class="font-semibold text-[#0F2942]">Mualliflar:</span> {{ pub.authors }}
+          </p>
+          <p class="text-xs text-slate-500">
+            <span>{{ pub.publish_year }}-yil</span>
+            {% if pub.isbn %}
+              <span>· ISBN: {{ pub.isbn }}</span>
+            {% endif %}
+          </p>
+        </div>
+      </div>
+
+      <div class="pt-3 border-t border-slate-100 flex flex-wrap items-center justify-between gap-2">
+        {% if pub.department %}
+          <a href="{{ pub.department.get_absolute_url }}" class="text-xs font-semibold text-slate-500 hover:text-[#0F2942] truncate max-w-[55%]">
+            {{ pub.department|tr:"name" }}
+          </a>
+        {% else %}
+          <span></span>
+        {% endif %}
+
+        {% if pub.file_pdf %}
+          <a href="{{ pub.file_pdf.url }}" target="_blank" download
+             class="inline-flex items-center gap-1.5 rounded-xl bg-[#0F2942] hover:bg-[#163859] text-white text-xs font-semibold px-3.5 py-2 transition shrink-0">
+            <span>PDF yuklab olish</span>
+            {% if pub.file_size_label %}
+              <span class="text-amber-300">({{ pub.file_size_label }})</span>
+            {% endif %}
+          </a>
+        {% endif %}
+      </div>
+    </article>
+  {% empty %}
+    <div class="col-span-full bg-white rounded-2xl border border-slate-200 p-8 text-center text-sm text-slate-500">
+      {{ ui.no_results }}
+    </div>
+  {% endfor %}
+</div>

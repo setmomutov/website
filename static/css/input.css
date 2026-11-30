@@ -1,0 +1,29 @@
+@import "tailwindcss";
+
+@source "../../templates/**/*.html";
+@source "../../portal/**/*.py";
+
+@theme {
+  --color-navy-900: #0F2942;
+  --color-navy-950: #091B2E;
+  --color-navy-800: #163859;
+  --color-gold-600: #D97706;
+  --color-gold-500: #F59E0B;
+  --color-surface: #F8FAFC;
+  --font-sans: "Plus Jakarta Sans", "Inter", system-ui, -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif;
+  --font-serif: "Merriweather", Georgia, Cambria, serif;
+}
+
+[x-cloak] {
+  display: none !important;
+}
+
+.htmx-indicator {
+  opacity: 0;
+  transition: opacity 150ms ease-in;
+}
+
+.htmx-request .htmx-indicator,
+.htmx-request.htmx-indicator {
+  opacity: 1;
+}

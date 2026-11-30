@@ -1,0 +1,79 @@
+{% load portal_tags %}
+<div class="space-y-8">
+  <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-6">
+    {% for article in page_obj %}
+      <article class="bg-white rounded-2xl border border-slate-200 overflow-hidden shadow-xs hover:shadow-md transition flex flex-col">
+        {% if article.image %}
+          <a href="{{ article.get_absolute_url }}" class="block h-48 bg-slate-100 overflow-hidden">
+            <img src="{{ article.image.url }}" alt="{{ article|tr:'title' }}"
+                 class="w-full h-full object-cover hover:scale-105 transition duration-300">
+          </a>
+        {% endif %}
+        <div class="p-6 flex-1 flex flex-col justify-between">
+          <div>
+            <div class="flex flex-wrap items-center justify-between gap-2 text-xs mb-2.5">
+              <span class="text-slate-500 font-medium">{{ article.published_at|date:"d.m.Y" }}</span>
+              <div class="flex items-center gap-1.5">
+                {% if article.is_urgent %}
+                  <span class="px-2 py-0.5 rounded bg-amber-100 text-[#D97706] font-bold">Tezkor</span>
+                {% endif %}
+                {% if article.category %}
+                  <span class="px-2.5 py-0.5 rounded-full bg-slate-100 text-[#0F2942] font-semibold">
+                    {{ article.category|tr:"name" }}
+                  </span>
+                {% endif %}
+              </div>
+            </div>
+            <h2 class="text-lg font-bold text-[#0F2942] mb-2 line-clamp-2">
+              <a href="{{ article.get_absolute_url }}" class="hover:text-[#D97706] transition">
+                {{ article|tr:"title" }}
+              </a>
+            </h2>
+            <p class="text-sm text-slate-600 line-clamp-2">{{ article|tr:"summary" }}</p>
+          </div>
+          <div class="mt-4 pt-3 border-t border-slate-100 flex items-center justify-between text-xs">
+            <a href="{{ article.get_absolute_url }}" class="font-bold text-[#D97706] hover:underline">
+              Batafsil o‘qish &rarr;
+            </a>
+            <span class="text-slate-400">Ko‘rildi: {{ article.views_count }}</span>
+          </div>
+        </div>
+      </article>
+    {% empty %}
+      <div class="col-span-full bg-white rounded-2xl border border-slate-200 p-8 text-center text-slate-500">
+        {{ ui.no_results }}
+      </div>
+    {% endfor %}
+  </div>
+
+  {% if page_obj.has_other_pages %}
+    <div class="flex items-center justify-center gap-2 pt-2">
+      {% if page_obj.has_previous %}
+        <button type="button"
+                hx-get="/news?page={{ page_obj.previous_page_number }}&category={{ selected_category }}&kind={{ selected_kind }}&q={{ search_query }}"
+                hx-target="#news-results"
+                class="px-3.5 py-2 rounded-lg border border-slate-200 bg-white text-sm font-semibold text-[#0F2942] hover:bg-slate-50 cursor-pointer">
+          &larr; Oldingi
+        </button>
+      {% endif %}
+
+      {% for num in page_obj.paginator.page_range %}
+        <button type="button"
+                hx-get="/news?page={{ num }}&category={{ selected_category }}&kind={{ selected_kind }}&q={{ search_query }}"
+                hx-target="#news-results"
+                class="w-9 h-9 rounded-lg text-sm font-bold transition cursor-pointer {% if page_obj.number == num %}bg-[#0F2942] text-white{% else %}bg-white border border-slate-200 text-slate-700 hover:border-[#0F2942]{% endif %}">
+          {{ num }}
+        </button>
+      {% endfor %}
+
+      {% if page_obj.has_next %}
+        <button type="button"
+                hx-get="/news?page={{ page_obj.next_page_number }}&category={{ selected_category }}&kind={{ selected_kind }}&q={{ search_query }}"
+                hx-target="#news-results"
+                class="px-3.5 py-2 rounded-lg border border-slate-200 bg-white text-sm font-semibold text-[#0F2942] hover:bg-slate-50 cursor-pointer">
+          Keyingi &rarr;
+        </button>
+      {% endif %}
+    </div>
+  {% endif %}
+</div>

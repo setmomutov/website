@@ -1,0 +1,27 @@
+{% load portal_tags %}
+<div class="grid grid-cols-1 md:grid-cols-2 gap-4">
+  {% for doc in documents %}
+    <div class="bg-white rounded-xl border border-slate-200 p-5 flex items-center justify-between gap-4 hover:border-[#0F2942]/40 transition">
+      <div class="min-w-0 space-y-1">
+        <div class="flex flex-wrap items-center gap-2 text-xs">
+          <span class="px-2 py-0.5 rounded bg-amber-50 text-[#D97706] font-bold">{{ doc.get_doc_type_display }}</span>
+          <span class="text-slate-500">{{ doc.course_year }}</span>
+          {% if doc.department %}
+            <span class="text-slate-400">· {{ doc.department|tr:"name" }}</span>
+          {% endif %}
+        </div>
+        <h3 class="font-bold text-[#0F2942] truncate">{{ doc|tr:"title" }}</h3>
+        <p class="text-xs text-slate-500">{{ doc|tr:"semester" }}</p>
+      </div>
+      <a href="{{ doc.file.url }}" target="_blank"
+         class="shrink-0 inline-flex flex-col items-center justify-center rounded-xl bg-[#0F2942] hover:bg-[#163859] text-white px-4 py-2.5 text-xs font-bold transition">
+        <span>PDF</span>
+        <span class="text-[10px] font-normal text-amber-300">{{ doc.file_size_label }}</span>
+      </a>
+    </div>
+  {% empty %}
+    <div class="col-span-full bg-white rounded-xl border border-slate-200 p-8 text-center text-slate-500">
+      {{ ui.no_results }}
+    </div>
+  {% endfor %}
+</div>

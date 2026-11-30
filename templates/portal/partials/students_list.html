@@ -1,0 +1,44 @@
+{% load portal_tags %}
+<div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-6">
+  {% for item in items %}
+    <article class="bg-white rounded-2xl border border-slate-200 overflow-hidden shadow-xs flex flex-col justify-between">
+      <div>
+        {% if item.image %}
+          <div class="h-48 bg-slate-100 overflow-hidden">
+            <img src="{{ item.image.url }}" alt="{{ item|tr:'title' }}" class="w-full h-full object-cover">
+          </div>
+        {% endif %}
+        <div class="p-6 space-y-2.5">
+          <span class="inline-block px-2.5 py-0.5 rounded-full bg-amber-50 text-[#D97706] text-xs font-bold">
+            {{ item.get_category_display }}
+          </span>
+          <h2 class="text-lg font-bold text-[#0F2942]">{{ item|tr:"title" }}</h2>
+          <p class="text-sm text-slate-600 leading-relaxed">{{ item|tr:"summary" }}</p>
+          <p class="text-xs text-slate-500 pt-1">{{ item|tr:"content" }}</p>
+        </div>
+      </div>
+
+      <div class="px-6 py-4 bg-[#F8FAFC] border-t border-slate-200 text-xs text-slate-600 space-y-1.5">
+        {% if item|tr:"schedule_or_date" %}
+          <p><strong class="text-[#0F2942]">Vaqti:</strong> {{ item|tr:"schedule_or_date" }}</p>
+        {% endif %}
+        {% if item.location %}
+          <p><strong class="text-[#0F2942]">Joylashuvi:</strong> {{ item.location }}</p>
+        {% endif %}
+        {% if item.coordinator %}
+          <p><strong class="text-[#0F2942]">Mas’ul:</strong> {{ item.coordinator }}</p>
+        {% endif %}
+        {% if item.attachment_pdf %}
+          <a href="{{ item.attachment_pdf.url }}" target="_blank"
+             class="inline-flex items-center gap-1 pt-1 font-bold text-[#D97706] hover:underline">
+            {{ ui.download_pdf }} &darr;
+          </a>
+        {% endif %}
+      </div>
+    </article>
+  {% empty %}
+    <div class="col-span-full bg-white rounded-2xl border border-slate-200 p-8 text-center text-slate-500">
+      {{ ui.no_results }}
+    </div>
+  {% endfor %}
+</div>

@@ -1,0 +1,362 @@
+{% extends "base.html" %}
+{% load portal_tags %}
+
+{% block title %}{{ ui.nav_home }} — {{ site_settings|tr:"faculty_name" }}{% endblock %}
+
+{% block content %}
+<!-- Hero Bo'limi: Fakultet nomi, shiori va 3 ta tezkor tugma -->
+<section class="relative bg-[#0F2942] text-white overflow-hidden">
+  <div class="absolute inset-0 bg-gradient-to-br from-[#091B2E] via-[#0F2942] to-[#163859] opacity-95"></div>
+  <div class="relative max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-14 lg:py-20 grid grid-cols-1 lg:grid-cols-12 gap-10 items-center">
+    <div class="lg:col-span-7 space-y-6">
+      {% if site_settings and site_settings|tr:"hero_badge" %}
+        <span class="inline-flex items-center gap-2 rounded-full bg-[#D97706]/20 border border-[#D97706]/40 px-3.5 py-1 text-xs font-semibold text-amber-300 tracking-wide">
+          <span class="w-2 h-2 rounded-full bg-[#D97706]"></span>
+          {{ site_settings|tr:"hero_badge" }}
+        </span>
+      {% endif %}
+      <h1 class="text-3xl sm:text-4xl lg:text-5xl font-extrabold tracking-tight leading-tight text-white">
+        {{ site_settings|tr:"faculty_name" }}
+      </h1>
+      <p class="text-lg sm:text-xl font-medium text-amber-300 leading-snug max-w-2xl">
+        {{ site_settings|tr:"motto" }}
+      </p>
+      {% if site_settings|tr:"hero_subtitle" %}
+        <p class="text-sm sm:text-base text-slate-200 leading-relaxed max-w-2xl">
+          {{ site_settings|tr:"hero_subtitle" }}
+        </p>
+      {% endif %}
+
+      <!-- 3 ta tezkor tugma -->
+      <div class="flex flex-wrap items-center gap-3 pt-2">
+        <a href="/students#schedule"
+           class="inline-flex items-center gap-2 rounded-xl bg-[#D97706] hover:bg-amber-500 text-white font-semibold px-5 py-3 text-sm shadow-sm transition">
+          <svg class="w-4 h-4" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2">
+            <path stroke-linecap="round" stroke-linejoin="round" d="M6.75 3v2.25M17.25 3v2.25M3 18.75V7.5a2.25 2.25 0 012.25-2.25h13.5A2.25 2.25 0 0121 7.5v11.25m-18 0A2.25 2.25 0 005.25 21h13.5A2.25 2.25 0 0021 18.75m-18 0v-7.5A2.25 2.25 0 015.25 9h13.5A2.25 2.25 0 0121 11.25v7.5" />
+          </svg>
+          <span>{{ ui.btn_schedule }}</span>
+        </a>
+
+        {% if site_settings %}
+          <a href="{{ site_settings.hemis_url }}" target="_blank" rel="noopener noreferrer"
+             class="inline-flex items-center gap-2 rounded-xl bg-white text-[#0F2942] hover:bg-slate-100 font-semibold px-5 py-3 text-sm shadow-sm transition">
+            <svg class="w-4 h-4 text-[#D97706]" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2">
+              <path stroke-linecap="round" stroke-linejoin="round" d="M15.75 9V5.25A2.25 2.25 0 0013.5 3h-6a2.25 2.25 0 00-2.25 2.25v13.5A2.25 2.25 0 007.5 21h6a2.25 2.25 0 002.25-2.25V15m3 0l3-3m0 0l-3-3m3 3H9" />
+            </svg>
+            <span>{{ ui.btn_hemis_enter }}</span>
+          </a>
+        {% endif %}
+
+        <a href="/contact#appeal"
+           class="inline-flex items-center gap-2 rounded-xl bg-white/10 hover:bg-white/20 border border-white/25 text-white font-semibold px-5 py-3 text-sm transition">
+          <svg class="w-4 h-4" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2">
+            <path stroke-linecap="round" stroke-linejoin="round" d="M21.75 6.75v10.5a2.25 2.25 0 01-2.25 2.25h-15a2.25 2.25 0 01-2.25-2.25V6.75m19.5 0A2.25 2.25 0 0019.5 4.5h-15a2.25 2.25 0 00-2.25 2.25m19.5 0v.243a2.25 2.25 0 01-1.07 1.916l-7.5 4.615a2.25 2.25 0 01-2.36 0L3.32 8.91a2.25 2.25 0 01-1.07-1.916V6.75" />
+          </svg>
+          <span>{{ ui.btn_appeal }}</span>
+        </a>
+      </div>
+    </div>
+
+    <div class="lg:col-span-5">
+      {% if site_settings and site_settings.hero_image %}
+        <div class="rounded-2xl overflow-hidden border border-white/15 shadow-2xl bg-[#091B2E]">
+          <img src="{{ site_settings.hero_image.url }}"
+               alt="{{ site_settings|tr:'faculty_name' }}"
+               class="w-full h-64 sm:h-80 object-cover">
+        </div>
+      {% endif %}
+    </div>
+  </div>
+</section>
+
+<!-- Fakultet ko'rsatkichlari: FacultySettings dan 4 ta raqamli statistika kartochkasi -->
+{% if site_settings %}
+<section class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 -mt-8 relative z-10">
+  <div class="grid grid-cols-2 lg:grid-cols-4 gap-4">
+    <div class="bg-white rounded-2xl border border-slate-200/80 shadow-sm p-5 sm:p-6 flex flex-col justify-between">
+      <div class="flex items-center justify-between gap-2">
+        <span class="text-2xl sm:text-3xl font-extrabold text-[#0F2942]">
+          {{ site_settings.students_count }}<span class="text-[#D97706]">+</span>
+        </span>
+        <span class="w-10 h-10 rounded-xl bg-[#F8FAFC] border border-slate-200 flex items-center justify-center shrink-0">
+          <svg class="w-5 h-5 text-[#D97706]" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="1.8">
+            <path stroke-linecap="round" stroke-linejoin="round" d="M4.26 10.147a60.436 60.436 0 00-.491 6.347A48.627 48.627 0 0112 20.904a48.627 48.627 0 018.232-4.41 60.46 60.46 0 00-.491-6.347m-15.482 0a50.57 50.57 0 00-2.658-.813A59.905 59.905 0 0112 3.493a59.902 59.902 0 0110.399 5.84c-.896.248-1.783.52-2.658.814m-15.482 0A50.697 50.697 0 0112 13.489a50.702 50.702 0 017.74-3.342" />
+          </svg>
+        </span>
+      </div>
+      <p class="mt-2 text-xs sm:text-sm font-semibold text-slate-600">{{ ui.stat_students }}</p>
+    </div>
+
+    <div class="bg-white rounded-2xl border border-slate-200/80 shadow-sm p-5 sm:p-6 flex flex-col justify-between">
+      <div class="flex items-center justify-between gap-2">
+        <span class="text-2xl sm:text-3xl font-extrabold text-[#0F2942]">
+          {{ site_settings.departments_count }}
+        </span>
+        <span class="w-10 h-10 rounded-xl bg-[#F8FAFC] border border-slate-200 flex items-center justify-center shrink-0">
+          <svg class="w-5 h-5 text-[#D97706]" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="1.8">
+            <path stroke-linecap="round" stroke-linejoin="round" d="M2.25 21h19.5m-18-18v18m10.5-18v18m6-13.5V21M6.75 6.75h.75m-.75 3h.75m-.75 3h.75m3-6h.75m-.75 3h.75m-.75 3h.75M6.75 21v-3.375c0-.621.504-1.125 1.125-1.125h2.25c.621 0 1.125.504 1.125 1.125V21" />
+          </svg>
+        </span>
+      </div>
+      <p class="mt-2 text-xs sm:text-sm font-semibold text-slate-600">{{ ui.stat_departments }}</p>
+    </div>
+
+    <div class="bg-white rounded-2xl border border-slate-200/80 shadow-sm p-5 sm:p-6 flex flex-col justify-between">
+      <div class="flex items-center justify-between gap-2">
+        <span class="text-2xl sm:text-3xl font-extrabold text-[#0F2942]">
+          {{ site_settings.scientific_potential_percent }}<span class="text-[#D97706]">%</span>
+        </span>
+        <span class="w-10 h-10 rounded-xl bg-[#F8FAFC] border border-slate-200 flex items-center justify-center shrink-0">
+          <svg class="w-5 h-5 text-[#D97706]" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="1.8">
+            <path stroke-linecap="round" stroke-linejoin="round" d="M9.75 3.104v5.714a2.25 2.25 0 01-.659 1.591L5 14.5M9.75 3.104c-.251.023-.501.05-.75.082m.75-.082a24.301 24.301 0 014.5 0m0 0v5.714c0 .597.237 1.17.659 1.591L19.8 15.3M14.25 3.104c.251.023.501.05.75.082M19.8 15.3l-1.57.393A9.065 9.065 0 0112 15a9.065 9.065 0 00-6.23-.693L5 14.5" />
+          </svg>
+        </span>
+      </div>
+      <p class="mt-2 text-xs sm:text-sm font-semibold text-slate-600">{{ ui.stat_potential }}</p>
+    </div>
+
+    <div class="bg-white rounded-2xl border border-slate-200/80 shadow-sm p-5 sm:p-6 flex flex-col justify-between">
+      <div class="flex items-center justify-between gap-2">
+        <span class="text-2xl sm:text-3xl font-extrabold text-[#0F2942]">
+          {{ site_settings.teachers_count }}<span class="text-[#D97706]">+</span>
+        </span>
+        <span class="w-10 h-10 rounded-xl bg-[#F8FAFC] border border-slate-200 flex items-center justify-center shrink-0">
+          <svg class="w-5 h-5 text-[#D97706]" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="1.8">
+            <path stroke-linecap="round" stroke-linejoin="round" d="M18 18.72a9.094 9.094 0 003.741-.479 3 3 0 00-4.682-2.72m.94 3.198l.001.031c0 .225-.012.447-.037.666A11.944 11.944 0 0112 21c-2.17 0-4.207-.576-5.963-1.584A6.062 6.062 0 016 18.719m12 0a5.971 5.971 0 00-.941-3.197m0 0A5.995 5.995 0 0012 12.75a5.995 5.995 0 00-5.058 2.772m0 0a3 3 0 00-4.681 2.72 8.986 8.986 0 003.74.477m.94-3.197a5.971 5.971 0 00-.94 3.197M15 6.75a3 3 0 11-6 0 3 3 0 016 0zm6 3a2.25 2.25 0 11-4.5 0 2.25 2.25 0 014.5 0zm-13.5 0a2.25 2.25 0 11-4.5 0 2.25 2.25 0 014.5 0z" />
+          </svg>
+        </span>
+      </div>
+      <p class="mt-2 text-xs sm:text-sm font-semibold text-slate-600">{{ ui.stat_teachers }}</p>
+    </div>
+  </div>
+</section>
+{% endif %}
+
+<!-- Dekan murojaati: Chapda surati va unvoni, o'ngda murojaat matni -->
+{% if site_settings %}
+<section class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 pt-14">
+  <div class="bg-white rounded-2xl border border-slate-200 p-6 sm:p-8 lg:p-10 shadow-xs grid grid-cols-1 md:grid-cols-12 gap-8 items-center">
+    <div class="md:col-span-4 flex flex-col items-center md:items-start text-center md:text-left space-y-3">
+      {% if site_settings.dean_photo %}
+        <img src="{{ site_settings.dean_photo.url }}"
+             alt="{{ site_settings.dean_name }}"
+             class="w-40 h-48 sm:w-44 sm:h-52 rounded-2xl object-cover border border-slate-200 shadow-sm">
+      {% endif %}
+      <div>
+        <p class="font-bold text-base text-[#0F2942]">{{ site_settings.dean_name }}</p>
+        <p class="text-xs font-semibold text-[#D97706] mt-0.5">{{ site_settings|tr:"dean_position" }}</p>
+      </div>
+    </div>
+
+    <div class="md:col-span-8 space-y-4">
+      <span class="inline-block text-xs font-bold uppercase tracking-wider text-[#D97706]">Dekan murojaati</span>
+      <h2 class="text-2xl sm:text-3xl font-extrabold text-[#0F2942]">
+        {{ site_settings|tr:"dean_welcome_title" }}
+      </h2>
+      <p class="text-sm sm:text-base text-slate-600 leading-relaxed whitespace-pre-line">
+        {{ site_settings|tr:"dean_welcome_text" }}
+      </p>
+      <div class="pt-2">
+        <a href="/about" class="inline-flex items-center gap-1.5 text-sm font-semibold text-[#0F2942] hover:text-[#D97706] transition">
+          <span>{{ ui.nav_about }}</span> &rarr;
+        </a>
+      </div>
+    </div>
+  </div>
+</section>
+{% endif %}
+
+<!-- So'nggi yangiliklar (chapda 3 ta rasmli karta) va Tezkor o'quv e'lonlari (o'ngda is_urgent=True oxirgi 5 ta) -->
+<section class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-14 grid grid-cols-1 lg:grid-cols-12 gap-8 items-start">
+  <!-- Chap ustun: oxirgi 3 ta rasmli yangilik -->
+  <div class="lg:col-span-8 space-y-6">
+    <div class="flex items-end justify-between">
+      <div>
+        <span class="text-xs font-bold uppercase tracking-wider text-[#D97706]">{{ ui.nav_news }}</span>
+        <h2 class="text-2xl font-extrabold text-[#0F2942] mt-1">{{ ui.latest_news }}</h2>
+      </div>
+      <a href="/news" class="text-sm font-semibold text-[#0F2942] hover:text-[#D97706]">{{ ui.all_news }} &rarr;</a>
+    </div>
+
+    <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-5">
+      {% for article in latest_news %}
+        <article class="bg-white rounded-2xl border border-slate-200 overflow-hidden shadow-xs hover:shadow-md transition flex flex-col">
+          {% if article.image %}
+            <a href="{{ article.get_absolute_url }}" class="block h-44 overflow-hidden bg-slate-100">
+              <img src="{{ article.image.url }}" alt="{{ article|tr:'title' }}"
+                   class="w-full h-full object-cover hover:scale-105 transition duration-300">
+            </a>
+          {% endif %}
+          <div class="p-4 flex-1 flex flex-col justify-between">
+            <div>
+              <div class="flex items-center justify-between gap-2 text-[11px] text-slate-500 mb-2">
+                <span>{{ article.published_at|date:"d.m.Y" }}</span>
+                {% if article.category %}
+                  <span class="px-2 py-0.5 rounded bg-slate-100 text-[#0F2942] font-semibold truncate">
+                    {{ article.category|tr:"name" }}
+                  </span>
+                {% endif %}
+              </div>
+              <h3 class="text-sm font-bold text-[#0F2942] mb-2 line-clamp-2">
+                <a href="{{ article.get_absolute_url }}" class="hover:text-[#D97706] transition">
+                  {{ article|tr:"title" }}
+                </a>
+              </h3>
+              <p class="text-xs text-slate-600 line-clamp-3">{{ article|tr:"summary" }}</p>
+            </div>
+            <a href="{{ article.get_absolute_url }}" class="mt-3 inline-flex items-center gap-1 text-xs font-bold text-[#D97706] hover:underline">
+              {{ ui.read_more }} &rarr;
+            </a>
+          </div>
+        </article>
+      {% empty %}
+        <p class="col-span-full text-sm text-slate-500">{{ ui.no_results }}</p>
+      {% endfor %}
+    </div>
+  </div>
+
+  <!-- O'ng ustun: is_urgent=True oxirgi 5 ta tezkor o'quv e'lonlari -->
+  <aside class="lg:col-span-4 bg-white rounded-2xl border border-slate-200 p-6 shadow-xs space-y-4">
+    <div class="flex items-center justify-between border-b border-slate-100 pb-3">
+      <div class="flex items-center gap-2">
+        <span class="w-2.5 h-2.5 rounded-full bg-[#D97706]"></span>
+        <h2 class="text-base font-bold text-[#0F2942]">{{ ui.urgent_announcements }}</h2>
+      </div>
+      <a href="/news?kind=announcements" class="text-xs font-semibold text-[#D97706] hover:underline">
+        {{ ui.filter_all }}
+      </a>
+    </div>
+
+    <div class="divide-y divide-slate-100">
+      {% for item in urgent_announcements %}
+        <a href="{{ item.get_absolute_url }}" class="block py-3 group">
+          <div class="flex items-center justify-between gap-2 text-[11px] mb-1">
+            <span class="px-2 py-0.5 rounded bg-amber-50 text-[#D97706] font-bold">
+              {{ item.published_at|date:"d.m.Y" }}
+            </span>
+            {% if item.attachment_pdf %}
+              <span class="text-[#0F2942] font-semibold">PDF</span>
+            {% endif %}
+          </div>
+          <h3 class="text-sm font-semibold text-[#0F2942] group-hover:text-[#D97706] transition line-clamp-2">
+            {{ item|tr:"title" }}
+          </h3>
+        </a>
+      {% empty %}
+        <p class="text-sm text-slate-500 py-4">{{ ui.no_results }}</p>
+      {% endfor %}
+    </div>
+  </aside>
+</section>
+
+<!-- Kafedralar -->
+<section class="bg-white border-y border-slate-200 py-14">
+  <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+    <div class="flex flex-wrap items-end justify-between gap-4 mb-8">
+      <div>
+        <span class="text-xs font-bold uppercase tracking-wider text-[#D97706]">{{ ui.nav_departments }}</span>
+        <h2 class="text-2xl sm:text-3xl font-extrabold text-[#0F2942] mt-1">{{ ui.all_departments }}</h2>
+      </div>
+      <a href="/departments" class="inline-flex items-center gap-1.5 text-sm font-semibold text-[#0F2942] hover:text-[#D97706] transition">
+        {{ ui.all_departments }} &rarr;
+      </a>
+    </div>
+
+    <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-4 gap-5">
+      {% for dept in departments %}
+        <article class="rounded-2xl border border-slate-200 bg-[#F8FAFC] hover:bg-white hover:shadow-md transition p-5 flex flex-col justify-between">
+          <div>
+            <div class="flex items-center justify-between gap-2 mb-3">
+              <span class="text-xs font-bold px-2.5 py-1 rounded-md bg-[#0F2942] text-white">
+                {{ dept.code|default:"KAF" }}
+              </span>
+              <span class="text-xs text-slate-500">{{ dept.room_number }}</span>
+            </div>
+            <h3 class="text-base font-bold text-[#0F2942] mb-2">
+              <a href="{{ dept.get_absolute_url }}" class="hover:text-[#D97706] transition">
+                {{ dept|tr:"name" }}
+              </a>
+            </h3>
+            <p class="text-xs text-slate-600 line-clamp-3 mb-4">{{ dept|tr:"short_description" }}</p>
+          </div>
+          <div class="pt-3 border-t border-slate-200 flex items-center justify-between text-xs text-slate-600">
+            <span class="truncate">{{ dept.head_name }}</span>
+            <a href="{{ dept.get_absolute_url }}" class="font-semibold text-[#D97706] hover:underline shrink-0 ml-2">
+              &rarr;
+            </a>
+          </div>
+        </article>
+      {% endfor %}
+    </div>
+  </div>
+</section>
+
+<!-- Ta'lim yo'nalishlari va Dars jadvallari (PDF) -->
+<section class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-14 grid grid-cols-1 lg:grid-cols-12 gap-8">
+  <div class="lg:col-span-7 space-y-5">
+    <div class="flex items-end justify-between">
+      <div>
+        <span class="text-xs font-bold uppercase tracking-wider text-[#D97706]">{{ ui.nav_programs }}</span>
+        <h2 class="text-2xl font-extrabold text-[#0F2942] mt-1">{{ ui.all_programs }}</h2>
+      </div>
+      <a href="/programs" class="text-sm font-semibold text-[#0F2942] hover:text-[#D97706]">{{ ui.all_programs }} &rarr;</a>
+    </div>
+
+    <div class="grid grid-cols-1 sm:grid-cols-2 gap-4">
+      {% for prog in programs %}
+        <div class="bg-white rounded-2xl border border-slate-200 p-5 flex flex-col justify-between hover:border-[#0F2942]/40 transition">
+          <div>
+            <div class="flex items-center justify-between gap-2 mb-2">
+              <span class="text-xs font-bold text-[#D97706] bg-amber-50 px-2.5 py-0.5 rounded-md">{{ prog.code }}</span>
+              <span class="text-xs font-medium text-slate-500">{{ prog.get_degree_level_display }}</span>
+            </div>
+            <h3 class="text-base font-bold text-[#0F2942] mb-2">
+              <a href="{% url 'portal:program_detail' prog.slug %}" class="hover:text-[#D97706] transition">
+                {{ prog|tr:"name" }}
+              </a>
+            </h3>
+            <p class="text-xs text-slate-600 line-clamp-2">{{ prog|tr:"description" }}</p>
+          </div>
+          <div class="mt-4 pt-3 border-t border-slate-100 flex items-center justify-between text-xs">
+            <span class="text-slate-500">{{ prog.duration_years }} yil · {{ prog.get_study_mode_display }}</span>
+            {% if prog.curriculum_pdf %}
+              <a href="{{ prog.curriculum_pdf.url }}" target="_blank" class="font-semibold text-[#0F2942] hover:text-[#D97706]">
+                PDF &darr;
+              </a>
+            {% endif %}
+          </div>
+        </div>
+      {% endfor %}
+    </div>
+  </div>
+
+  <div class="lg:col-span-5 space-y-5">
+    <div class="flex items-end justify-between">
+      <div>
+        <span class="text-xs font-bold uppercase tracking-wider text-[#D97706]">PDF</span>
+        <h2 class="text-2xl font-extrabold text-[#0F2942] mt-1">{{ ui.schedules_syllabi }}</h2>
+      </div>
+      <a href="/programs#documents" class="text-sm font-semibold text-[#0F2942] hover:text-[#D97706]">{{ ui.filter_all }} &rarr;</a>
+    </div>
+
+    <div class="bg-white rounded-2xl border border-slate-200 divide-y divide-slate-100">
+      {% for doc in schedules %}
+        <div class="p-4 flex items-center justify-between gap-3">
+          <div class="min-w-0">
+            <span class="text-[11px] font-bold uppercase text-[#D97706]">{{ doc.get_doc_type_display }}</span>
+            <h3 class="text-sm font-semibold text-[#0F2942] truncate">{{ doc|tr:"title" }}</h3>
+            <p class="text-xs text-slate-500">{{ doc|tr:"semester" }} · {{ doc.course_year }}</p>
+          </div>
+          <a href="{{ doc.file.url }}" target="_blank"
+             class="shrink-0 inline-flex items-center gap-1.5 rounded-lg bg-[#0F2942] hover:bg-[#163859] text-white text-xs font-semibold px-3 py-2 transition">
+            <span>PDF</span>
+            <span class="text-amber-300">{{ doc.file_size_label }}</span>
+          </a>
+        </div>
+      {% empty %}
+        <p class="p-4 text-sm text-slate-500">{{ ui.no_results }}</p>
+      {% endfor %}
+    </div>
+  </div>
+</section>
+{% endblock %}
