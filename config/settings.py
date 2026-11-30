@@ -325,7 +325,7 @@ UNFOLD = {
                     {
                         'title': 'Kelgan murojaatlar',
                         'icon': 'mail',
-                        'link': reverse_lazy('admin:portal_contactmessage_changelist'),
+                        'link': reverse_lazy('admin:portal_studentappeal_changelist'),
                     },
                 ],
             },
