@@ -2,6 +2,7 @@
 
 from django.contrib import admin
 from django.utils.html import format_html
+from django.utils.safestring import mark_safe
 from unfold.admin import ModelAdmin, TabularInline
 from unfold.contrib.forms.widgets import WysiwygWidget
 
@@ -50,7 +51,7 @@ def render_image_preview(image_field, size=44):
             size,
             size,
         )
-    return format_html('<span style="color:#94a3b8;font-size:12px;">—</span>')
+    return mark_safe('<span style="color:#94a3b8;font-size:12px;">—</span>')
 
 
 def render_pdf_badge(file_field):
@@ -60,7 +61,7 @@ def render_pdf_badge(file_field):
             '<a href="{}" target="_blank" style="display:inline-flex;align-items:center;gap:4px;padding:2px 8px;border-radius:6px;background:#fef3c7;color:#92400e;font-weight:600;font-size:12px;text-decoration:none;">PDF ko‘rish</a>',
             file_field.url,
         )
-    return format_html('<span style="color:#94a3b8;font-size:12px;">Yo‘q</span>')
+    return mark_safe('<span style="color:#94a3b8;font-size:12px;">Yo‘q</span>')
 
 
 class AcademicDocumentInline(TabularInline):
