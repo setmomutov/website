@@ -1,0 +1,7 @@
+[
+{
+  "model": "portal.facultysettings",
+  "pk": 3,
+  "fields": {
+    "university_name": "Muhammad al-Xorazmiy nomidagi Toshkent axborot texnologiyalari universiteti",
+    "university_name_ru": 
