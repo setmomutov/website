@@ -1,18 +1,20 @@
 """Kafedralar, professor-o'qituvchilar, ta'lim yo'nalishlari va o'quv hujjatlari (PDF) handlerlari."""
 
 from aiogram import F, Router
-from aiogram.types import CallbackQuery, Message
+from aiogram.filters import StateFilter
+from aiogram.fsm.context import FSMContext
+from aiogram.fsm.state import State, StatesGroup
+from aiogram.types import Message
 from django.utils.html import escape
 
 from ..keyboards import (
     department_detail_keyboard,
-    departments_list_keyboard,
     departments_root_keyboard,
     doc_types_keyboard,
-    paginated_list_keyboard,
+    items_reply_keyboard,
+    main_menu_keyboard,
     program_detail_keyboard,
     program_levels_keyboard,
-    programs_list_keyboard,
     staff_detail_keyboard,
 )
 from ..services import (
@@ -34,57 +36,109 @@ from ..utils import send_pdf_document
 
 router = Router(name='academic')
 
+DEGREE_KEYS = {
+    'deg_bachelor': 'bachelor',
+    'deg_master': 'master',
+    'deg_phd': 'phd',
+}
 
-@router.message(F.text.in_(all_button_texts('btn_departments')))
-async def show_academic_menu(message: Message) -> None:
-    if not message.from_user:
-        return
-    lang = await get_user_language(message.from_user.id)
+DOC_TYPE_KEYS = {
+    'doc_schedule': 'schedule',
+    'doc_syllabus': 'syllabus',
+    'doc_regulation': 'regulation',
+    'doc_methodical': 'methodical',
+}
+
+
+class AcademicMenu(StatesGroup):
+    root = State()
+    dept_list = State()
+    dept_detail = State()
+    staff_list = State()
+    staff_detail = State()
+    prog_levels = State()
+    prog_list = State()
+    prog_detail = State()
+    doc_types = State()
+    doc_list = State()
+
+
+def _match_key(text: str, mapping: dict[str, str]) -> str | None:
+    for btn_key, value in mapping.items():
+        if text in all_button_texts(btn_key):
+            return value
+    return None
+
+
+async def _show_academic_root(message: Message, state: FSMContext, lang: str) -> None:
+    await state.set_state(AcademicMenu.root)
     await message.answer(
         t(lang, 'dept_menu_title'),
         reply_markup=departments_root_keyboard(lang),
     )
 
 
-@router.callback_query(F.data == 'dept:menu')
-async def cb_academic_menu(callback: CallbackQuery) -> None:
-    if not callback.from_user or not callback.message:
+@router.message(StateFilter('*'), F.text.in_(all_button_texts('btn_departments')))
+async def show_academic_menu(message: Message, state: FSMContext) -> None:
+    if not message.from_user:
         return
-    lang = await get_user_language(callback.from_user.id)
-    await callback.message.edit_text(
-        t(lang, 'dept_menu_title'),
-        reply_markup=departments_root_keyboard(lang),
-    )
-    await callback.answer()
+    lang = await get_user_language(message.from_user.id)
+    await _show_academic_root(message, state, lang)
+
+
+@router.message(AcademicMenu.root, F.text.in_(all_button_texts('back_btn')))
+async def back_from_academic_root(message: Message, state: FSMContext) -> None:
+    if not message.from_user:
+        return
+    await state.clear()
+    lang = await get_user_language(message.from_user.id)
+    await message.answer(t(lang, 'main_menu_msg'), reply_markup=main_menu_keyboard(lang))
 
 
 # --- Kafedralar ---
 
-@router.callback_query(F.data == 'dept:list')
-async def cb_departments_list(callback: CallbackQuery) -> None:
-    if not callback.from_user or not callback.message:
-        return
-    lang = await get_user_language(callback.from_user.id)
+async def _show_departments_list(message: Message, state: FSMContext, lang: str) -> None:
     depts = await get_departments(lang)
     if not depts:
-        await callback.answer(t(lang, 'no_data'), show_alert=True)
+        await message.answer(t(lang, 'no_data'))
         return
-    await callback.message.edit_text(
+    dept_map = {d['name']: d['id'] for d in depts}
+    await state.set_state(AcademicMenu.dept_list)
+    await state.update_data(dept_map=dept_map)
+    await message.answer(
         t(lang, 'choose_department'),
-        reply_markup=departments_list_keyboard(depts, lang),
+        reply_markup=items_reply_keyboard(list(dept_map.keys()), lang),
     )
-    await callback.answer()
 
 
-@router.callback_query(F.data.startswith('dept:detail:'))
-async def cb_department_detail(callback: CallbackQuery) -> None:
-    if not callback.from_user or not callback.data or not callback.message:
+@router.message(AcademicMenu.root, F.text.in_(all_button_texts('sub_departments')))
+async def menu_departments_list(message: Message, state: FSMContext) -> None:
+    if not message.from_user:
         return
-    lang = await get_user_language(callback.from_user.id)
-    dept_id = int(callback.data.split(':')[2])
+    lang = await get_user_language(message.from_user.id)
+    await _show_departments_list(message, state, lang)
+
+
+@router.message(AcademicMenu.dept_list, F.text.in_(all_button_texts('back_btn')))
+async def back_from_dept_list(message: Message, state: FSMContext) -> None:
+    if not message.from_user:
+        return
+    lang = await get_user_language(message.from_user.id)
+    await _show_academic_root(message, state, lang)
+
+
+@router.message(AcademicMenu.dept_list, F.text)
+async def show_department_detail(message: Message, state: FSMContext) -> None:
+    if not message.from_user or not message.text:
+        return
+    lang = await get_user_language(message.from_user.id)
+    data = await state.get_data()
+    dept_id = data.get('dept_map', {}).get(message.text)
+    if not dept_id:
+        return
     dept = await get_department_detail(dept_id, lang)
     if not dept:
-        await callback.answer(t(lang, 'no_data'), show_alert=True)
+        await message.answer(t(lang, 'no_data'))
         return
 
     lines = [f"🏫 <b>{escape(dept['name'])}</b>"]
@@ -109,22 +163,22 @@ async def cb_department_detail(callback: CallbackQuery) -> None:
         for area in dept['research'][:6]:
             lines.append(f"  • {escape(area)}")
 
-    await callback.message.edit_text(
-        '\n'.join(lines),
-        reply_markup=department_detail_keyboard(dept_id, lang),
-    )
-    await callback.answer()
+    await state.set_state(AcademicMenu.dept_detail)
+    await state.update_data(current_dept_id=dept_id)
+    await message.answer('\n'.join(lines), reply_markup=department_detail_keyboard(lang))
 
 
-@router.callback_query(F.data.startswith('dept:teachers:'))
-async def cb_department_teachers(callback: CallbackQuery) -> None:
-    if not callback.from_user or not callback.data or not callback.message:
+@router.message(AcademicMenu.dept_detail, F.text.in_(all_button_texts('dept_teachers_btn')))
+async def show_department_teachers(message: Message, state: FSMContext) -> None:
+    if not message.from_user:
         return
-    lang = await get_user_language(callback.from_user.id)
-    dept_id = int(callback.data.split(':')[2])
+    lang = await get_user_language(message.from_user.id)
+    dept_id = (await state.get_data()).get('current_dept_id')
+    if not dept_id:
+        return
     teachers = await get_department_teachers(dept_id, lang)
     if not teachers:
-        await callback.answer(t(lang, 'no_data'), show_alert=True)
+        await message.answer(t(lang, 'no_data'))
         return
 
     lines = [f"👨‍🏫 <b>{t(lang, 'dept_teachers_btn')}</b>\n"]
@@ -133,45 +187,78 @@ async def cb_department_teachers(callback: CallbackQuery) -> None:
             f"{idx}. <b>{escape(item['full_name'])}</b>\n"
             f"   {escape(item['position'])} — {escape(item['degree'])}"
         )
-    await callback.message.answer('\n'.join(lines))
-    await callback.answer()
+    await message.answer('\n'.join(lines))
+
+
+@router.message(AcademicMenu.dept_detail, F.text.in_(all_button_texts('back_btn')))
+async def back_from_dept_detail(message: Message, state: FSMContext) -> None:
+    if not message.from_user:
+        return
+    lang = await get_user_language(message.from_user.id)
+    await _show_departments_list(message, state, lang)
 
 
 # --- Professor-o'qituvchilar ---
 
-@router.callback_query(F.data.startswith('staff:list:'))
-async def cb_staff_list(callback: CallbackQuery) -> None:
-    if not callback.from_user or not callback.data or not callback.message:
-        return
-    lang = await get_user_language(callback.from_user.id)
-    page = int(callback.data.split(':')[2])
+async def _show_staff_page(message: Message, state: FSMContext, lang: str, page: int) -> None:
     items, has_prev, has_next = await get_staff_page(page=page, lang=lang)
     if not items:
-        await callback.answer(t(lang, 'no_data'), show_alert=True)
+        await message.answer(t(lang, 'no_data'))
         return
-
-    kb = paginated_list_keyboard(
-        items=[(item['label'], f"staff:detail:{item['id']}") for item in items],
-        page=page,
-        has_prev=has_prev,
-        has_next=has_next,
-        page_prefix='staff:list',
-        back_cb='dept:menu',
-        lang=lang,
+    staff_map = {item['label']: item['id'] for item in items}
+    await state.set_state(AcademicMenu.staff_list)
+    await state.update_data(staff_page=page, staff_map=staff_map)
+    await message.answer(
+        t(lang, 'choose_staff'),
+        reply_markup=items_reply_keyboard(list(staff_map.keys()), lang, has_prev, has_next),
     )
-    await callback.message.edit_text(t(lang, 'choose_staff'), reply_markup=kb)
-    await callback.answer()
 
 
-@router.callback_query(F.data.startswith('staff:detail:'))
-async def cb_staff_detail(callback: CallbackQuery) -> None:
-    if not callback.from_user or not callback.data or not callback.message:
+@router.message(AcademicMenu.root, F.text.in_(all_button_texts('sub_staff')))
+async def menu_staff_list(message: Message, state: FSMContext) -> None:
+    if not message.from_user:
         return
-    lang = await get_user_language(callback.from_user.id)
-    staff_id = int(callback.data.split(':')[2])
+    lang = await get_user_language(message.from_user.id)
+    await _show_staff_page(message, state, lang, 0)
+
+
+@router.message(AcademicMenu.staff_list, F.text.in_(all_button_texts('prev_btn')))
+async def staff_prev_page(message: Message, state: FSMContext) -> None:
+    if not message.from_user:
+        return
+    lang = await get_user_language(message.from_user.id)
+    page = max((await state.get_data()).get('staff_page', 0) - 1, 0)
+    await _show_staff_page(message, state, lang, page)
+
+
+@router.message(AcademicMenu.staff_list, F.text.in_(all_button_texts('next_btn')))
+async def staff_next_page(message: Message, state: FSMContext) -> None:
+    if not message.from_user:
+        return
+    lang = await get_user_language(message.from_user.id)
+    page = (await state.get_data()).get('staff_page', 0) + 1
+    await _show_staff_page(message, state, lang, page)
+
+
+@router.message(AcademicMenu.staff_list, F.text.in_(all_button_texts('back_btn')))
+async def back_from_staff_list(message: Message, state: FSMContext) -> None:
+    if not message.from_user:
+        return
+    lang = await get_user_language(message.from_user.id)
+    await _show_academic_root(message, state, lang)
+
+
+@router.message(AcademicMenu.staff_list, F.text)
+async def show_staff_detail(message: Message, state: FSMContext) -> None:
+    if not message.from_user or not message.text:
+        return
+    lang = await get_user_language(message.from_user.id)
+    staff_id = (await state.get_data()).get('staff_map', {}).get(message.text)
+    if not staff_id:
+        return
     member = await get_staff_detail(staff_id, lang)
     if not member:
-        await callback.answer(t(lang, 'no_data'), show_alert=True)
+        await message.answer(t(lang, 'no_data'))
         return
 
     lines = [
@@ -190,63 +277,99 @@ async def cb_staff_detail(callback: CallbackQuery) -> None:
     if member['email']:
         lines.append(f"📧 {escape(member['email'])}")
 
-    await callback.message.edit_text(
-        '\n'.join(lines),
-        reply_markup=staff_detail_keyboard(staff_id, member['has_cv'], lang),
-    )
-    await callback.answer()
+    await state.set_state(AcademicMenu.staff_detail)
+    await state.update_data(current_staff_id=staff_id)
+    await message.answer('\n'.join(lines), reply_markup=staff_detail_keyboard(member['has_cv'], lang))
 
 
-@router.callback_query(F.data.startswith('staff:cv:'))
-async def cb_staff_cv(callback: CallbackQuery) -> None:
-    if not callback.from_user or not callback.data:
+@router.message(AcademicMenu.staff_detail, F.text.in_(all_button_texts('staff_cv_btn')))
+async def send_staff_cv(message: Message, state: FSMContext) -> None:
+    if not message.from_user:
         return
-    lang = await get_user_language(callback.from_user.id)
-    staff_id = int(callback.data.split(':')[2])
+    lang = await get_user_language(message.from_user.id)
+    staff_id = (await state.get_data()).get('current_staff_id')
+    if not staff_id:
+        return
     path, caption, filename = await get_staff_cv_file(staff_id)
-    await send_pdf_document(callback, path, escape(caption), lang, filename=filename)
+    await send_pdf_document(message, path, escape(caption), lang, filename=filename)
+
+
+@router.message(AcademicMenu.staff_detail, F.text.in_(all_button_texts('back_btn')))
+async def back_from_staff_detail(message: Message, state: FSMContext) -> None:
+    if not message.from_user:
+        return
+    lang = await get_user_language(message.from_user.id)
+    page = (await state.get_data()).get('staff_page', 0)
+    await _show_staff_page(message, state, lang, page)
 
 
 # --- Ta'lim yo'nalishlari ---
 
-@router.callback_query(F.data == 'prog:levels')
-async def cb_program_levels(callback: CallbackQuery) -> None:
-    if not callback.from_user or not callback.message:
-        return
-    lang = await get_user_language(callback.from_user.id)
-    await callback.message.edit_text(
-        t(lang, 'choose_degree'),
-        reply_markup=program_levels_keyboard(lang),
-    )
-    await callback.answer()
+async def _show_program_levels(message: Message, state: FSMContext, lang: str) -> None:
+    await state.set_state(AcademicMenu.prog_levels)
+    await message.answer(t(lang, 'choose_degree'), reply_markup=program_levels_keyboard(lang))
 
 
-@router.callback_query(F.data.startswith('prog:level:'))
-async def cb_programs_by_level(callback: CallbackQuery) -> None:
-    if not callback.from_user or not callback.data or not callback.message:
-        return
-    lang = await get_user_language(callback.from_user.id)
-    level = callback.data.split(':')[2]
+async def _show_programs_list(message: Message, state: FSMContext, lang: str, level: str) -> None:
     progs = await get_programs_by_level(level, lang)
     if not progs:
-        await callback.answer(t(lang, 'no_data'), show_alert=True)
+        await message.answer(t(lang, 'no_data'))
         return
-    await callback.message.edit_text(
+    prog_map = {f"{p['code']} — {p['name']}": p['id'] for p in progs}
+    await state.set_state(AcademicMenu.prog_list)
+    await state.update_data(prog_level=level, prog_map=prog_map)
+    await message.answer(
         t(lang, 'choose_program'),
-        reply_markup=programs_list_keyboard(progs, lang),
+        reply_markup=items_reply_keyboard(list(prog_map.keys()), lang),
     )
-    await callback.answer()
 
 
-@router.callback_query(F.data.startswith('prog:detail:'))
-async def cb_program_detail(callback: CallbackQuery) -> None:
-    if not callback.from_user or not callback.data or not callback.message:
+@router.message(AcademicMenu.root, F.text.in_(all_button_texts('sub_programs')))
+async def menu_program_levels(message: Message, state: FSMContext) -> None:
+    if not message.from_user:
         return
-    lang = await get_user_language(callback.from_user.id)
-    prog_id = int(callback.data.split(':')[2])
+    lang = await get_user_language(message.from_user.id)
+    await _show_program_levels(message, state, lang)
+
+
+@router.message(AcademicMenu.prog_levels, F.text.in_(all_button_texts('back_btn')))
+async def back_from_prog_levels(message: Message, state: FSMContext) -> None:
+    if not message.from_user:
+        return
+    lang = await get_user_language(message.from_user.id)
+    await _show_academic_root(message, state, lang)
+
+
+@router.message(AcademicMenu.prog_levels, F.text)
+async def select_program_level(message: Message, state: FSMContext) -> None:
+    if not message.from_user or not message.text:
+        return
+    level = _match_key(message.text, DEGREE_KEYS)
+    if not level:
+        return
+    lang = await get_user_language(message.from_user.id)
+    await _show_programs_list(message, state, lang, level)
+
+
+@router.message(AcademicMenu.prog_list, F.text.in_(all_button_texts('back_btn')))
+async def back_from_prog_list(message: Message, state: FSMContext) -> None:
+    if not message.from_user:
+        return
+    lang = await get_user_language(message.from_user.id)
+    await _show_program_levels(message, state, lang)
+
+
+@router.message(AcademicMenu.prog_list, F.text)
+async def show_program_detail(message: Message, state: FSMContext) -> None:
+    if not message.from_user or not message.text:
+        return
+    lang = await get_user_language(message.from_user.id)
+    prog_id = (await state.get_data()).get('prog_map', {}).get(message.text)
+    if not prog_id:
+        return
     prog = await get_program_detail(prog_id, lang)
     if not prog:
-        await callback.answer(t(lang, 'no_data'), show_alert=True)
+        await message.answer(t(lang, 'no_data'))
         return
 
     lines = [
@@ -262,67 +385,121 @@ async def cb_program_detail(callback: CallbackQuery) -> None:
         desc = prog['description'][:600] + ('...' if len(prog['description']) > 600 else '')
         lines.extend(['', escape(desc)])
 
-    await callback.message.edit_text(
-        '\n'.join(lines),
-        reply_markup=program_detail_keyboard(prog_id, prog['level'], prog['has_pdf'], lang),
-    )
-    await callback.answer()
+    await state.set_state(AcademicMenu.prog_detail)
+    await state.update_data(current_prog_id=prog_id)
+    await message.answer('\n'.join(lines), reply_markup=program_detail_keyboard(prog['has_pdf'], lang))
 
 
-@router.callback_query(F.data.startswith('prog:pdf:'))
-async def cb_program_pdf(callback: CallbackQuery) -> None:
-    if not callback.from_user or not callback.data:
+@router.message(AcademicMenu.prog_detail, F.text.in_(all_button_texts('prog_curriculum_btn')))
+async def send_program_pdf(message: Message, state: FSMContext) -> None:
+    if not message.from_user:
         return
-    lang = await get_user_language(callback.from_user.id)
-    prog_id = int(callback.data.split(':')[2])
+    lang = await get_user_language(message.from_user.id)
+    prog_id = (await state.get_data()).get('current_prog_id')
+    if not prog_id:
+        return
     path, caption, filename = await get_program_pdf_file(prog_id, lang)
-    await send_pdf_document(callback, path, escape(caption), lang, filename=filename)
+    await send_pdf_document(message, path, escape(caption), lang, filename=filename)
+
+
+@router.message(AcademicMenu.prog_detail, F.text.in_(all_button_texts('back_btn')))
+async def back_from_prog_detail(message: Message, state: FSMContext) -> None:
+    if not message.from_user:
+        return
+    lang = await get_user_language(message.from_user.id)
+    level = (await state.get_data()).get('prog_level', 'bachelor')
+    await _show_programs_list(message, state, lang, level)
 
 
 # --- O'quv hujjatlari (PDF) ---
 
-@router.callback_query(F.data == 'doc:types')
-async def cb_doc_types(callback: CallbackQuery) -> None:
-    if not callback.from_user or not callback.message:
-        return
-    lang = await get_user_language(callback.from_user.id)
-    await callback.message.edit_text(
-        t(lang, 'choose_doc_type'),
-        reply_markup=doc_types_keyboard(lang),
-    )
-    await callback.answer()
+async def _show_doc_types(message: Message, state: FSMContext, lang: str) -> None:
+    await state.set_state(AcademicMenu.doc_types)
+    await message.answer(t(lang, 'choose_doc_type'), reply_markup=doc_types_keyboard(lang))
 
 
-@router.callback_query(F.data.startswith('doc:type:'))
-async def cb_doc_list(callback: CallbackQuery) -> None:
-    if not callback.from_user or not callback.data or not callback.message:
-        return
-    lang = await get_user_language(callback.from_user.id)
-    _, _, doc_type, page_str = callback.data.split(':')
-    page = int(page_str)
+async def _show_doc_page(
+    message: Message,
+    state: FSMContext,
+    lang: str,
+    doc_type: str,
+    page: int,
+) -> None:
     items, has_prev, has_next = await get_documents_page(doc_type=doc_type, page=page, lang=lang)
     if not items:
-        await callback.answer(t(lang, 'no_data'), show_alert=True)
+        await message.answer(t(lang, 'no_data'))
         return
-
-    kb = paginated_list_keyboard(
-        items=[(item['label'], f"doc:send:{item['id']}") for item in items],
-        page=page,
-        has_prev=has_prev,
-        has_next=has_next,
-        page_prefix=f'doc:type:{doc_type}',
-        back_cb='doc:types',
-        lang=lang,
+    doc_map = {item['label']: item['id'] for item in items}
+    await state.set_state(AcademicMenu.doc_list)
+    await state.update_data(doc_type=doc_type, doc_page=page, doc_map=doc_map)
+    await message.answer(
+        t(lang, 'choose_doc'),
+        reply_markup=items_reply_keyboard(list(doc_map.keys()), lang, has_prev, has_next),
     )
-    await callback.message.edit_text(t(lang, 'choose_doc'), reply_markup=kb)
-    await callback.answer()
 
 
-@router.callback_query(F.data.startswith('doc:send:'))
-async def cb_doc_send(callback: CallbackQuery) -> None:
-    if not callback.from_user or not callback.data:
+@router.message(AcademicMenu.root, F.text.in_(all_button_texts('sub_documents')))
+async def menu_doc_types(message: Message, state: FSMContext) -> None:
+    if not message.from_user:
         return
-    lang = await get_user_language(callback.from_user.id)
-    doc_id = int(callback.data.split(':')[2])
+    lang = await get_user_language(message.from_user.id)
+    await _show_doc_types(message, state, lang)
+
+
+@router.message(AcademicMenu.doc_types, F.text.in_(all_button_texts('back_btn')))
+async def back_from_doc_types(message: Message, state: FSMContext) -> None:
+    if not message.from_user:
+        return
+    lang = await get_user_language(message.from_user.id)
+    await _show_academic_root(message, state, lang)
+
+
+@router.message(AcademicMenu.doc_types, F.text)
+async def select_doc_type(message: Message, state: FSMContext) -> None:
+    if not message.from_user or not message.text:
+        return
+    doc_type = _match_key(message.text, DOC_TYPE_KEYS)
+    if not doc_type:
+        return
+    lang = await get_user_language(message.from_user.id)
+    await _show_doc_page(message, state, lang, doc_type, 0)
+
+
+@router.message(AcademicMenu.doc_list, F.text.in_(all_button_texts('prev_btn')))
+async def doc_prev_page(message: Message, state: FSMContext) -> None:
+    if not message.from_user:
+        return
+    lang = await get_user_language(message.from_user.id)
+    data = await state.get_data()
+    page = max(data.get('doc_page', 0) - 1, 0)
+    await _show_doc_page(message, state, lang, data.get('doc_type', 'schedule'), page)
+
+
+@router.message(AcademicMenu.doc_list, F.text.in_(all_button_texts('next_btn')))
+async def doc_next_page(message: Message, state: FSMContext) -> None:
+    if not message.from_user:
+        return
+    lang = await get_user_language(message.from_user.id)
+    data = await state.get_data()
+    page = data.get('doc_page', 0) + 1
+    await _show_doc_page(message, state, lang, data.get('doc_type', 'schedule'), page)
+
+
+@router.message(AcademicMenu.doc_list, F.text.in_(all_button_texts('back_btn')))
+async def back_from_doc_list(message: Message, state: FSMContext) -> None:
+    if not message.from_user:
+        return
+    lang = await get_user_language(message.from_user.id)
+    await _show_doc_types(message, state, lang)
+
+
+@router.message(AcademicMenu.doc_list, F.text)
+async def send_doc_file(message: Message, state: FSMContext) -> None:
+    if not message.from_user or not message.text:
+        return
+    lang = await get_user_language(message.from_user.id)
+    doc_id = (await state.get_data()).get('doc_map', {}).get(message.text)
+    if not doc_id:
+        return
     path, caption, filename = await get_document_file(doc_id, lang)
-    await send_pdf_document(callback, path, caption, lang, filename=filename)
+    await send_pdf_document(message, path, caption, lang, filename=filename)

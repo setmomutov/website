@@ -1,12 +1,17 @@
 """Talabalar bo'limi handlerlari (dars va imtihon jadvallari, tyutorlar, to'garaklar, HEMIS)."""
 
 from aiogram import F, Router
-from aiogram.types import CallbackQuery, InlineKeyboardButton, InlineKeyboardMarkup, Message
+from aiogram.filters import StateFilter
+from aiogram.fsm.context import FSMContext
+from aiogram.fsm.state import State, StatesGroup
+from aiogram.types import Message
 from django.utils.html import escape
 
 from ..keyboards import (
+    exams_nav_keyboard,
+    items_reply_keyboard,
     life_detail_keyboard,
-    paginated_list_keyboard,
+    main_menu_keyboard,
     schedule_courses_keyboard,
     students_root_keyboard,
 )
@@ -27,92 +32,161 @@ from ..utils import send_pdf_document
 router = Router(name='students')
 
 
-@router.message(F.text.in_(all_button_texts('btn_students')))
-async def show_students_menu(message: Message) -> None:
+class StudentsMenu(StatesGroup):
+    root = State()
+    sched_courses = State()
+    sched_list = State()
+    exams = State()
+    life_list = State()
+    life_detail = State()
+
+
+def _resolve_course_year(text: str, lang: str) -> int | None:
+    for n in (1, 2, 3, 4):
+        if text == t(lang, 'course_n', n=n):
+            return n
+    return None
+
+
+async def _show_students_root(message: Message, state: FSMContext, lang: str) -> None:
+    hemis_url = await get_hemis_url()
+    await state.set_state(StudentsMenu.root)
+    await state.update_data(hemis_url=hemis_url)
+    await message.answer(
+        t(lang, 'stu_menu_title'),
+        reply_markup=students_root_keyboard(lang, has_hemis=bool(hemis_url)),
+    )
+
+
+@router.message(StateFilter('*'), F.text.in_(all_button_texts('btn_students')))
+async def show_students_menu(message: Message, state: FSMContext) -> None:
     if not message.from_user:
         return
     lang = await get_user_language(message.from_user.id)
-    hemis_url = await get_hemis_url()
-    await message.answer(
-        t(lang, 'stu_menu_title'),
-        reply_markup=students_root_keyboard(lang, hemis_url=hemis_url),
-    )
+    await _show_students_root(message, state, lang)
 
 
-@router.callback_query(F.data == 'stu:menu')
-async def cb_students_menu(callback: CallbackQuery) -> None:
-    if not callback.from_user or not callback.message:
+@router.message(StudentsMenu.root, F.text.in_(all_button_texts('back_btn')))
+async def back_from_students_root(message: Message, state: FSMContext) -> None:
+    if not message.from_user:
         return
-    lang = await get_user_language(callback.from_user.id)
-    hemis_url = await get_hemis_url()
-    await callback.message.edit_text(
-        t(lang, 'stu_menu_title'),
-        reply_markup=students_root_keyboard(lang, hemis_url=hemis_url),
-    )
-    await callback.answer()
+    await state.clear()
+    lang = await get_user_language(message.from_user.id)
+    await message.answer(t(lang, 'main_menu_msg'), reply_markup=main_menu_keyboard(lang))
+
+
+@router.message(StudentsMenu.root, F.text.in_(all_button_texts('stu_hemis')))
+async def show_hemis_link(message: Message, state: FSMContext) -> None:
+    if not message.from_user:
+        return
+    lang = await get_user_language(message.from_user.id)
+    hemis_url = (await state.get_data()).get('hemis_url') or await get_hemis_url()
+    if not hemis_url:
+        await message.answer(t(lang, 'no_data'))
+        return
+    await message.answer(f"🔗 <a href=\"{escape(hemis_url)}\">{escape(hemis_url)}</a>")
 
 
 # --- Dars jadvallari (PDF) ---
 
-@router.callback_query(F.data == 'stu:sched_courses')
-async def cb_schedule_courses(callback: CallbackQuery) -> None:
-    if not callback.from_user or not callback.message:
-        return
-    lang = await get_user_language(callback.from_user.id)
-    await callback.message.edit_text(
-        t(lang, 'choose_course'),
-        reply_markup=schedule_courses_keyboard(lang),
-    )
-    await callback.answer()
+async def _show_schedule_courses(message: Message, state: FSMContext, lang: str) -> None:
+    await state.set_state(StudentsMenu.sched_courses)
+    await message.answer(t(lang, 'choose_course'), reply_markup=schedule_courses_keyboard(lang))
 
 
-@router.callback_query(F.data.startswith('stu:sched_course:'))
-async def cb_schedule_list(callback: CallbackQuery) -> None:
-    if not callback.from_user or not callback.data or not callback.message:
-        return
-    lang = await get_user_language(callback.from_user.id)
-    _, _, course_str, page_str = callback.data.split(':')
-    course_year = int(course_str)
-    page = int(page_str)
+async def _show_schedule_page(
+    message: Message,
+    state: FSMContext,
+    lang: str,
+    course_year: int,
+    page: int,
+) -> None:
     items, has_prev, has_next = await get_class_schedules_page(course_year=course_year, page=page)
     if not items:
-        await callback.answer(t(lang, 'no_data'), show_alert=True)
+        await message.answer(t(lang, 'no_data'))
         return
-
-    kb = paginated_list_keyboard(
-        items=[(item['label'], f"stu:sched_send:{item['id']}") for item in items],
-        page=page,
-        has_prev=has_prev,
-        has_next=has_next,
-        page_prefix=f'stu:sched_course:{course_year}',
-        back_cb='stu:sched_courses',
-        lang=lang,
+    sched_map = {item['label']: item['id'] for item in items}
+    await state.set_state(StudentsMenu.sched_list)
+    await state.update_data(sched_course=course_year, sched_page=page, sched_map=sched_map)
+    await message.answer(
+        t(lang, 'choose_group_schedule'),
+        reply_markup=items_reply_keyboard(list(sched_map.keys()), lang, has_prev, has_next),
     )
-    await callback.message.edit_text(t(lang, 'choose_group_schedule'), reply_markup=kb)
-    await callback.answer()
 
 
-@router.callback_query(F.data.startswith('stu:sched_send:'))
-async def cb_schedule_send(callback: CallbackQuery) -> None:
-    if not callback.from_user or not callback.data:
+@router.message(StudentsMenu.root, F.text.in_(all_button_texts('stu_schedules')))
+async def menu_schedule_courses(message: Message, state: FSMContext) -> None:
+    if not message.from_user:
         return
-    lang = await get_user_language(callback.from_user.id)
-    sched_id = int(callback.data.split(':')[2])
+    lang = await get_user_language(message.from_user.id)
+    await _show_schedule_courses(message, state, lang)
+
+
+@router.message(StudentsMenu.sched_courses, F.text.in_(all_button_texts('back_btn')))
+async def back_from_sched_courses(message: Message, state: FSMContext) -> None:
+    if not message.from_user:
+        return
+    lang = await get_user_language(message.from_user.id)
+    await _show_students_root(message, state, lang)
+
+
+@router.message(StudentsMenu.sched_courses, F.text)
+async def select_schedule_course(message: Message, state: FSMContext) -> None:
+    if not message.from_user or not message.text:
+        return
+    lang = await get_user_language(message.from_user.id)
+    course_year = _resolve_course_year(message.text, lang)
+    if not course_year:
+        return
+    await _show_schedule_page(message, state, lang, course_year, 0)
+
+
+@router.message(StudentsMenu.sched_list, F.text.in_(all_button_texts('prev_btn')))
+async def sched_prev_page(message: Message, state: FSMContext) -> None:
+    if not message.from_user:
+        return
+    lang = await get_user_language(message.from_user.id)
+    data = await state.get_data()
+    page = max(data.get('sched_page', 0) - 1, 0)
+    await _show_schedule_page(message, state, lang, data.get('sched_course', 1), page)
+
+
+@router.message(StudentsMenu.sched_list, F.text.in_(all_button_texts('next_btn')))
+async def sched_next_page(message: Message, state: FSMContext) -> None:
+    if not message.from_user:
+        return
+    lang = await get_user_language(message.from_user.id)
+    data = await state.get_data()
+    page = data.get('sched_page', 0) + 1
+    await _show_schedule_page(message, state, lang, data.get('sched_course', 1), page)
+
+
+@router.message(StudentsMenu.sched_list, F.text.in_(all_button_texts('back_btn')))
+async def back_from_sched_list(message: Message, state: FSMContext) -> None:
+    if not message.from_user:
+        return
+    lang = await get_user_language(message.from_user.id)
+    await _show_schedule_courses(message, state, lang)
+
+
+@router.message(StudentsMenu.sched_list, F.text)
+async def send_schedule_file(message: Message, state: FSMContext) -> None:
+    if not message.from_user or not message.text:
+        return
+    lang = await get_user_language(message.from_user.id)
+    sched_id = (await state.get_data()).get('sched_map', {}).get(message.text)
+    if not sched_id:
+        return
     path, caption, filename = await get_class_schedule_file(sched_id)
-    await send_pdf_document(callback, path, caption, lang, filename=filename)
+    await send_pdf_document(message, path, caption, lang, filename=filename)
 
 
 # --- Imtihon grafiklari ---
 
-@router.callback_query(F.data.startswith('stu:exams:'))
-async def cb_exams_list(callback: CallbackQuery) -> None:
-    if not callback.from_user or not callback.data or not callback.message:
-        return
-    lang = await get_user_language(callback.from_user.id)
-    page = int(callback.data.split(':')[2])
+async def _show_exams_page(message: Message, state: FSMContext, lang: str, page: int) -> None:
     items, has_prev, has_next = await get_exam_schedules_page(page=page, lang=lang)
     if not items:
-        await callback.answer(t(lang, 'no_data'), show_alert=True)
+        await message.answer(t(lang, 'no_data'))
         return
 
     lines = [t(lang, 'exams_header')]
@@ -123,31 +197,55 @@ async def cb_exams_list(callback: CallbackQuery) -> None:
             f"   👤 {escape(e['examiner'])}\n"
         )
 
-    nav_row = []
-    if has_prev:
-        nav_row.append(InlineKeyboardButton(text=t(lang, 'prev_btn'), callback_data=f'stu:exams:{page - 1}'))
-    if has_next:
-        nav_row.append(InlineKeyboardButton(text=t(lang, 'next_btn'), callback_data=f'stu:exams:{page + 1}'))
-    rows = [nav_row] if nav_row else []
-    rows.append([InlineKeyboardButton(text=t(lang, 'back_btn'), callback_data='stu:menu')])
+    await state.set_state(StudentsMenu.exams)
+    await state.update_data(exams_page=page)
+    await message.answer('\n'.join(lines), reply_markup=exams_nav_keyboard(has_prev, has_next, lang))
 
-    await callback.message.edit_text(
-        '\n'.join(lines),
-        reply_markup=InlineKeyboardMarkup(inline_keyboard=rows),
-    )
-    await callback.answer()
+
+@router.message(StudentsMenu.root, F.text.in_(all_button_texts('stu_exams')))
+async def menu_exams_list(message: Message, state: FSMContext) -> None:
+    if not message.from_user:
+        return
+    lang = await get_user_language(message.from_user.id)
+    await _show_exams_page(message, state, lang, 0)
+
+
+@router.message(StudentsMenu.exams, F.text.in_(all_button_texts('prev_btn')))
+async def exams_prev_page(message: Message, state: FSMContext) -> None:
+    if not message.from_user:
+        return
+    lang = await get_user_language(message.from_user.id)
+    page = max((await state.get_data()).get('exams_page', 0) - 1, 0)
+    await _show_exams_page(message, state, lang, page)
+
+
+@router.message(StudentsMenu.exams, F.text.in_(all_button_texts('next_btn')))
+async def exams_next_page(message: Message, state: FSMContext) -> None:
+    if not message.from_user:
+        return
+    lang = await get_user_language(message.from_user.id)
+    page = (await state.get_data()).get('exams_page', 0) + 1
+    await _show_exams_page(message, state, lang, page)
+
+
+@router.message(StudentsMenu.exams, F.text.in_(all_button_texts('back_btn')))
+async def back_from_exams(message: Message, state: FSMContext) -> None:
+    if not message.from_user:
+        return
+    lang = await get_user_language(message.from_user.id)
+    await _show_students_root(message, state, lang)
 
 
 # --- Tyutorlar ---
 
-@router.callback_query(F.data == 'stu:tutors')
-async def cb_tutors_list(callback: CallbackQuery) -> None:
-    if not callback.from_user or not callback.message:
+@router.message(StudentsMenu.root, F.text.in_(all_button_texts('stu_tutors')))
+async def show_tutors_list(message: Message) -> None:
+    if not message.from_user:
         return
-    lang = await get_user_language(callback.from_user.id)
+    lang = await get_user_language(message.from_user.id)
     tutors = await get_tutors()
     if not tutors:
-        await callback.answer(t(lang, 'no_data'), show_alert=True)
+        await message.answer(t(lang, 'no_data'))
         return
 
     lines = [t(lang, 'tutors_header')]
@@ -158,50 +256,70 @@ async def cb_tutors_list(callback: CallbackQuery) -> None:
             f"   🎓 {t(lang, 'groups_label')}: {escape(item['groups'])}\n"
             f"   📞 {escape(item['phone'])}{tg_part}\n"
         )
-    await callback.message.edit_text(
-        '\n'.join(lines),
-        reply_markup=InlineKeyboardMarkup(
-            inline_keyboard=[[InlineKeyboardButton(text=t(lang, 'back_btn'), callback_data='stu:menu')]]
-        ),
-    )
-    await callback.answer()
+    await message.answer('\n'.join(lines))
 
 
 # --- To'garaklar va talabalar hayoti ---
 
-@router.callback_query(F.data.startswith('stu:life:'))
-async def cb_student_life_list(callback: CallbackQuery) -> None:
-    if not callback.from_user or not callback.data or not callback.message:
-        return
-    lang = await get_user_language(callback.from_user.id)
-    page = int(callback.data.split(':')[2])
+async def _show_life_page(message: Message, state: FSMContext, lang: str, page: int) -> None:
     items, has_prev, has_next = await get_student_life_page(page=page, lang=lang)
     if not items:
-        await callback.answer(t(lang, 'no_data'), show_alert=True)
+        await message.answer(t(lang, 'no_data'))
         return
-
-    kb = paginated_list_keyboard(
-        items=[(item['label'], f"stu:life_detail:{item['id']}") for item in items],
-        page=page,
-        has_prev=has_prev,
-        has_next=has_next,
-        page_prefix='stu:life',
-        back_cb='stu:menu',
-        lang=lang,
+    life_map = {item['label']: item['id'] for item in items}
+    await state.set_state(StudentsMenu.life_list)
+    await state.update_data(life_page=page, life_map=life_map)
+    await message.answer(
+        t(lang, 'choose_life_item'),
+        reply_markup=items_reply_keyboard(list(life_map.keys()), lang, has_prev, has_next),
     )
-    await callback.message.edit_text(t(lang, 'choose_life_item'), reply_markup=kb)
-    await callback.answer()
 
 
-@router.callback_query(F.data.startswith('stu:life_detail:'))
-async def cb_student_life_detail(callback: CallbackQuery) -> None:
-    if not callback.from_user or not callback.data or not callback.message:
+@router.message(StudentsMenu.root, F.text.in_(all_button_texts('stu_life')))
+async def menu_student_life_list(message: Message, state: FSMContext) -> None:
+    if not message.from_user:
         return
-    lang = await get_user_language(callback.from_user.id)
-    item_id = int(callback.data.split(':')[2])
+    lang = await get_user_language(message.from_user.id)
+    await _show_life_page(message, state, lang, 0)
+
+
+@router.message(StudentsMenu.life_list, F.text.in_(all_button_texts('prev_btn')))
+async def life_prev_page(message: Message, state: FSMContext) -> None:
+    if not message.from_user:
+        return
+    lang = await get_user_language(message.from_user.id)
+    page = max((await state.get_data()).get('life_page', 0) - 1, 0)
+    await _show_life_page(message, state, lang, page)
+
+
+@router.message(StudentsMenu.life_list, F.text.in_(all_button_texts('next_btn')))
+async def life_next_page(message: Message, state: FSMContext) -> None:
+    if not message.from_user:
+        return
+    lang = await get_user_language(message.from_user.id)
+    page = (await state.get_data()).get('life_page', 0) + 1
+    await _show_life_page(message, state, lang, page)
+
+
+@router.message(StudentsMenu.life_list, F.text.in_(all_button_texts('back_btn')))
+async def back_from_life_list(message: Message, state: FSMContext) -> None:
+    if not message.from_user:
+        return
+    lang = await get_user_language(message.from_user.id)
+    await _show_students_root(message, state, lang)
+
+
+@router.message(StudentsMenu.life_list, F.text)
+async def show_student_life_detail(message: Message, state: FSMContext) -> None:
+    if not message.from_user or not message.text:
+        return
+    lang = await get_user_language(message.from_user.id)
+    item_id = (await state.get_data()).get('life_map', {}).get(message.text)
+    if not item_id:
+        return
     item = await get_student_life_detail(item_id, lang)
     if not item:
-        await callback.answer(t(lang, 'no_data'), show_alert=True)
+        await message.answer(t(lang, 'no_data'))
         return
 
     lines = [
@@ -218,18 +336,27 @@ async def cb_student_life_detail(callback: CallbackQuery) -> None:
         content = item['content'][:700] + ('...' if len(item['content']) > 700 else '')
         lines.extend(['', escape(content)])
 
-    await callback.message.edit_text(
-        '\n'.join(lines),
-        reply_markup=life_detail_keyboard(item_id, item['has_pdf'], lang),
-    )
-    await callback.answer()
+    await state.set_state(StudentsMenu.life_detail)
+    await state.update_data(current_life_id=item_id)
+    await message.answer('\n'.join(lines), reply_markup=life_detail_keyboard(item['has_pdf'], lang))
 
 
-@router.callback_query(F.data.startswith('stu:life_pdf:'))
-async def cb_student_life_pdf(callback: CallbackQuery) -> None:
-    if not callback.from_user or not callback.data:
+@router.message(StudentsMenu.life_detail, F.text.in_(all_button_texts('stu_pdf_btn')))
+async def send_student_life_pdf(message: Message, state: FSMContext) -> None:
+    if not message.from_user:
         return
-    lang = await get_user_language(callback.from_user.id)
-    item_id = int(callback.data.split(':')[2])
+    lang = await get_user_language(message.from_user.id)
+    item_id = (await state.get_data()).get('current_life_id')
+    if not item_id:
+        return
     path, caption, filename = await get_student_life_pdf_file(item_id, lang)
-    await send_pdf_document(callback, path, caption, lang, filename=filename)
+    await send_pdf_document(message, path, caption, lang, filename=filename)
+
+
+@router.message(StudentsMenu.life_detail, F.text.in_(all_button_texts('back_btn')))
+async def back_from_life_detail(message: Message, state: FSMContext) -> None:
+    if not message.from_user:
+        return
+    lang = await get_user_language(message.from_user.id)
+    page = (await state.get_data()).get('life_page', 0)
+    await _show_life_page(message, state, lang, page)

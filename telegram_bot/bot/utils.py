@@ -3,7 +3,7 @@
 import os
 from urllib.parse import urlsplit
 
-from aiogram.types import CallbackQuery, FSInputFile, URLInputFile
+from aiogram.types import CallbackQuery, FSInputFile, Message, URLInputFile
 
 from .texts import t
 
@@ -21,8 +21,15 @@ def _resolve_document_filename(file_ref: str, filename: str | None) -> str:
     return name
 
 
+async def _reply_file_not_found(target: Message | CallbackQuery, lang: str) -> None:
+    if isinstance(target, CallbackQuery):
+        await target.answer(t(lang, 'file_not_found'), show_alert=True)
+    else:
+        await target.answer(t(lang, 'file_not_found'))
+
+
 async def send_pdf_document(
-    callback: CallbackQuery,
+    target: Message | CallbackQuery,
     file_ref: str | None,
     caption: str,
     lang: str,
@@ -30,7 +37,7 @@ async def send_pdf_document(
 ) -> None:
     """Serverdagi (lokal) yoki S3/URL dagi PDF faylni asl nomi bilan Telegram orqali yuboradi."""
     if not file_ref:
-        await callback.answer(t(lang, 'file_not_found'), show_alert=True)
+        await _reply_file_not_found(target, lang)
         return
 
     resolved_name = _resolve_document_filename(file_ref, filename)
@@ -40,12 +47,14 @@ async def send_pdf_document(
     elif os.path.exists(file_ref):
         document = FSInputFile(file_ref, filename=resolved_name)
     else:
-        await callback.answer(t(lang, 'file_not_found'), show_alert=True)
+        await _reply_file_not_found(target, lang)
         return
 
-    if callback.message:
-        await callback.message.answer_document(
+    msg = target.message if isinstance(target, CallbackQuery) else target
+    if msg:
+        await msg.answer_document(
             document=document,
             caption=caption,
         )
-    await callback.answer()
+    if isinstance(target, CallbackQuery):
+        await target.answer()

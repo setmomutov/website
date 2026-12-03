@@ -2,47 +2,40 @@ from datetime import date, time
 import os
 from unittest.mock import AsyncMock, MagicMock, patch
 
-from aiogram.types import URLInputFile
+from aiogram.types import ReplyKeyboardMarkup, URLInputFile
 from django.core.cache import cache
 from django.test import TestCase
 
 from portal.models import (
     AcademicProgram,
-    Conference,
     ContactInfo,
     Department,
     ExamSchedule,
     FacultyMember,
     FacultySettings,
-    NewsArticle,
-    Publication,
-    ResearchProject,
-    ScientificClub,
     StudentAppeal,
     StudentLifeItem,
     Tutor,
 )
-from telegram_bot.bot.keyboards import main_menu_keyboard
+from telegram_bot.bot.keyboards import (
+    appeal_topics_keyboard,
+    departments_root_keyboard,
+    faculty_menu_keyboard,
+    language_keyboard,
+    main_menu_keyboard,
+    students_root_keyboard,
+)
 from telegram_bot.bot.loader import get_dispatcher, get_webhook_secret
 from telegram_bot.bot.services import (
     create_student_appeal,
-    get_conference_detail,
-    get_conferences_page,
     get_contact_info,
     get_department_detail,
     get_departments,
     get_exam_schedules_page,
     get_faculty_overview,
-    get_news_detail,
-    get_news_page,
     get_or_create_user,
     get_program_detail,
     get_programs_by_level,
-    get_publication_detail,
-    get_publications_page,
-    get_research_project_detail,
-    get_research_projects_page,
-    get_scientific_clubs,
     get_staff_page,
     get_student_life_detail,
     get_student_life_page,
@@ -64,14 +57,27 @@ class TelegramBotPart1Tests(TestCase):
         self.assertIn('faculty', router_names)
         self.assertIn('academic', router_names)
         self.assertIn('students', router_names)
-        self.assertIn('news_science', router_names)
+        self.assertNotIn('news_science', router_names)
         self.assertIn('contact_appeal', router_names)
         self.assertIn('start', router_names)
 
     def test_keyboards_and_texts(self):
         kb = main_menu_keyboard('uz')
-        self.assertEqual(len(kb.keyboard), 4)
+        self.assertIsInstance(kb, ReplyKeyboardMarkup)
+        self.assertEqual(len(kb.keyboard), 3)
+        button_texts = [btn.text for row in kb.keyboard for btn in row]
+        self.assertNotIn('📰 Yangiliklar', button_texts)
+        self.assertNotIn('🔬 Ilmiy faoliyat', button_texts)
         self.assertIn('Fakultet haqida', t('uz', 'btn_faculty'))
+
+        for sub_kb in (
+            language_keyboard(),
+            faculty_menu_keyboard('uz', has_website=True),
+            departments_root_keyboard('uz'),
+            students_root_keyboard('uz', has_hemis=True),
+            appeal_topics_keyboard('uz'),
+        ):
+            self.assertIsInstance(sub_kb, ReplyKeyboardMarkup)
 
     async def test_user_and_faculty_services(self):
         user = await get_or_create_user(123456789, 'testuser', 'Test User')
@@ -190,59 +196,6 @@ class TelegramBotPart1Tests(TestCase):
                 self.assertTrue(ok_resp.json()['ok'])
                 mock_feed.assert_called_once()
 
-    async def test_part4_news_and_science_services(self):
-        article = await NewsArticle.objects.acreate(
-            title='Yangi laboratoriya ochildi',
-            summary='Qisqa mazmun',
-            content="Batafsil ma'lumot",
-            is_announcement=True,
-        )
-        news_items, _, _ = await get_news_page('ann', 0, 6, 'uz')
-        self.assertEqual(len(news_items), 1)
-        news_detail = await get_news_detail(article.id, 'uz')
-        self.assertEqual(news_detail['title'], 'Yangi laboratoriya ochildi')
-
-        conf = await Conference.objects.acreate(
-            title='AI Conference 2026',
-            event_date=date(2026, 12, 25),
-            submission_deadline=date(2026, 12, 15),
-        )
-        confs, _, _ = await get_conferences_page(0, 6, 'uz')
-        self.assertEqual(len(confs), 1)
-        conf_detail = await get_conference_detail(conf.id, 'uz')
-        self.assertEqual(conf_detail['title'], 'AI Conference 2026')
-
-        proj = await ResearchProject.objects.acreate(
-            title='Smart Campus',
-            leader='Prof. Xolmatov',
-            years='2025-2027',
-            abstract='Loyiha annotatsiyasi',
-        )
-        projs, _, _ = await get_research_projects_page(0, 6, 'uz')
-        self.assertEqual(len(projs), 1)
-        proj_detail = await get_research_project_detail(proj.id, 'uz')
-        self.assertEqual(proj_detail['leader'], 'Prof. Xolmatov')
-
-        pub = await Publication.objects.acreate(
-            title='Python asoslari',
-            authors='A. Karimov',
-            publish_year=2026,
-        )
-        pubs, _, _ = await get_publications_page(0, 6, 'uz')
-        self.assertEqual(len(pubs), 1)
-        pub_detail = await get_publication_detail(pub.id, 'uz')
-        self.assertEqual(pub_detail['year'], 2026)
-
-        await ScientificClub.objects.acreate(
-            name='Data Science Club',
-            supervisor='D. Rustamov',
-            schedule_time='Chorshanba 15:00',
-            room_number='B-102',
-        )
-        clubs = await get_scientific_clubs('uz')
-        self.assertEqual(len(clubs), 1)
-        self.assertEqual(clubs[0]['room'], 'B-102')
-
     async def test_part5_contact_and_appeal_services(self):
         await ContactInfo.objects.acreate(
             building_address='Toshkent sh., Amir Temur 108',
@@ -281,21 +234,18 @@ class TelegramBotPart1Tests(TestCase):
             'gu5AE5G1s7i_Vw.pdf',
         )
 
-        callback = MagicMock()
-        callback.answer = AsyncMock()
-        callback.message = MagicMock()
-        callback.message.answer_document = AsyncMock()
+        message = MagicMock()
+        message.answer_document = AsyncMock()
 
         await send_pdf_document(
-            callback=callback,
+            target=message,
             file_ref='https://cdn.example.com/gu5AE5G1s7i_Vw',
             caption='Test',
             lang='uz',
             filename='reja_2026.pdf',
         )
 
-        callback.message.answer_document.assert_awaited_once()
-        sent_doc = callback.message.answer_document.call_args.kwargs['document']
+        message.answer_document.assert_awaited_once()
+        sent_doc = message.answer_document.call_args.kwargs['document']
         self.assertIsInstance(sent_doc, URLInputFile)
         self.assertEqual(sent_doc.filename, 'reja_2026.pdf')
-        callback.answer.assert_awaited_once()
