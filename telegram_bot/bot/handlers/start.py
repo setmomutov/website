@@ -71,18 +71,3 @@ async def on_language_selected(callback: CallbackQuery) -> None:
             reply_markup=main_menu_keyboard(lang),
         )
     await callback.answer()
-
-
-@router.message(
-    F.text.in_(
-        all_button_texts('btn_science')
-        + all_button_texts('btn_news')
-        + all_button_texts('btn_appeal')
-        + all_button_texts('btn_contact')
-    )
-)
-async def coming_soon_sections(message: Message) -> None:
-    if not message.from_user:
-        return
-    lang = await get_user_language(message.from_user.id)
-    await message.answer(t(lang, 'coming_soon'))

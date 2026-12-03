@@ -7,7 +7,7 @@ from aiogram import Bot, Dispatcher
 from aiogram.client.default import DefaultBotProperties
 from aiogram.enums import ParseMode
 
-from .handlers import academic, faculty, start, students
+from .handlers import academic, contact_appeal, faculty, news_science, start, students
 
 _dispatcher: Dispatcher | None = None
 
@@ -24,6 +24,8 @@ def create_dispatcher() -> Dispatcher:
     dp.include_router(faculty.router)
     dp.include_router(academic.router)
     dp.include_router(students.router)
+    dp.include_router(news_science.router)
+    dp.include_router(contact_appeal.router)
     dp.include_router(start.router)
     return dp
 
