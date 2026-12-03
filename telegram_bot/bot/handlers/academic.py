@@ -203,8 +203,8 @@ async def cb_staff_cv(callback: CallbackQuery) -> None:
         return
     lang = await get_user_language(callback.from_user.id)
     staff_id = int(callback.data.split(':')[2])
-    path, caption = await get_staff_cv_file(staff_id)
-    await send_pdf_document(callback, path, escape(caption), lang)
+    path, caption, filename = await get_staff_cv_file(staff_id)
+    await send_pdf_document(callback, path, escape(caption), lang, filename=filename)
 
 
 # --- Ta'lim yo'nalishlari ---
@@ -275,8 +275,8 @@ async def cb_program_pdf(callback: CallbackQuery) -> None:
         return
     lang = await get_user_language(callback.from_user.id)
     prog_id = int(callback.data.split(':')[2])
-    path, caption = await get_program_pdf_file(prog_id, lang)
-    await send_pdf_document(callback, path, escape(caption), lang)
+    path, caption, filename = await get_program_pdf_file(prog_id, lang)
+    await send_pdf_document(callback, path, escape(caption), lang, filename=filename)
 
 
 # --- O'quv hujjatlari (PDF) ---
@@ -324,5 +324,5 @@ async def cb_doc_send(callback: CallbackQuery) -> None:
         return
     lang = await get_user_language(callback.from_user.id)
     doc_id = int(callback.data.split(':')[2])
-    path, caption = await get_document_file(doc_id, lang)
-    await send_pdf_document(callback, path, caption, lang)
+    path, caption, filename = await get_document_file(doc_id, lang)
+    await send_pdf_document(callback, path, caption, lang, filename=filename)

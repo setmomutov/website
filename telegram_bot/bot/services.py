@@ -1,5 +1,7 @@
 """Django ORM bilan ishlovchi asinxron yordamchi xizmatlar."""
 
+import os
+
 from asgiref.sync import sync_to_async
 from django.utils.html import escape
 
@@ -140,6 +142,13 @@ def _safe_file_path(file_field) -> str | None:
     return None
 
 
+def _safe_file_name(file_field) -> str | None:
+    if not file_field:
+        return None
+    name = os.path.basename(getattr(file_field, 'name', '') or '')
+    return name or None
+
+
 @sync_to_async
 def get_departments(lang: str) -> list[dict]:
     depts = Department.objects.filter(is_active=True)
@@ -225,11 +234,11 @@ def get_staff_detail(staff_id: int, lang: str) -> dict | None:
 
 
 @sync_to_async
-def get_staff_cv_file(staff_id: int) -> tuple[str | None, str]:
+def get_staff_cv_file(staff_id: int) -> tuple[str | None, str, str | None]:
     m = FacultyMember.objects.filter(id=staff_id, is_active=True).first()
     if not m:
-        return None, ''
-    return _safe_file_path(m.syllabus_or_cv), f'{m.full_name} — CV'
+        return None, '', None
+    return _safe_file_path(m.syllabus_or_cv), f'{m.full_name} — CV', _safe_file_name(m.syllabus_or_cv)
 
 
 @sync_to_async
@@ -264,11 +273,15 @@ def get_program_detail(prog_id: int, lang: str) -> dict | None:
 
 
 @sync_to_async
-def get_program_pdf_file(prog_id: int, lang: str) -> tuple[str | None, str]:
+def get_program_pdf_file(prog_id: int, lang: str) -> tuple[str | None, str, str | None]:
     p = AcademicProgram.objects.filter(id=prog_id, is_active=True).first()
     if not p:
-        return None, ''
-    return _safe_file_path(p.curriculum_pdf), f"{p.code} — {p.get_localized('name', lang)}"
+        return None, '', None
+    return (
+        _safe_file_path(p.curriculum_pdf),
+        f"{p.code} — {p.get_localized('name', lang)}",
+        _safe_file_name(p.curriculum_pdf),
+    )
 
 
 @sync_to_async
@@ -293,14 +306,14 @@ def get_documents_page(
 
 
 @sync_to_async
-def get_document_file(doc_id: int, lang: str) -> tuple[str | None, str]:
+def get_document_file(doc_id: int, lang: str) -> tuple[str | None, str, str | None]:
     d = AcademicDocument.objects.filter(id=doc_id, is_active=True).first()
     if not d:
-        return None, ''
+        return None, '', None
     title = d.get_localized('title', lang)
     semester = d.get_localized('semester', lang)
     caption = f"📄 <b>{escape(title)}</b>\n🗓 {escape(semester)}\n🎓 {escape(d.course_year)}"
-    return _safe_file_path(d.file), caption
+    return _safe_file_path(d.file), caption, _safe_file_name(d.file)
 
 
 @sync_to_async
@@ -330,12 +343,12 @@ def get_class_schedules_page(
 
 
 @sync_to_async
-def get_class_schedule_file(sched_id: int) -> tuple[str | None, str]:
+def get_class_schedule_file(sched_id: int) -> tuple[str | None, str, str | None]:
     s = ClassSchedule.objects.filter(id=sched_id, is_active=True).first()
     if not s:
-        return None, ''
+        return None, '', None
     caption = f"📅 <b>{escape(s.group_name)}</b> ({escape(s.get_course_year_display())}, {escape(s.get_study_mode_display())})"
-    return _safe_file_path(s.schedule_pdf), caption
+    return _safe_file_path(s.schedule_pdf), caption, _safe_file_name(s.schedule_pdf)
 
 
 @sync_to_async
@@ -415,8 +428,12 @@ def get_student_life_detail(item_id: int, lang: str) -> dict | None:
 
 
 @sync_to_async
-def get_student_life_pdf_file(item_id: int, lang: str) -> tuple[str | None, str]:
+def get_student_life_pdf_file(item_id: int, lang: str) -> tuple[str | None, str, str | None]:
     item = StudentLifeItem.objects.filter(id=item_id, is_active=True).first()
     if not item:
-        return None, ''
-    return _safe_file_path(item.attachment_pdf), escape(item.get_localized('title', lang))
+        return None, '', None
+    return (
+        _safe_file_path(item.attachment_pdf),
+        escape(item.get_localized('title', lang)),
+        _safe_file_name(item.attachment_pdf),
+    )

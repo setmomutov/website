@@ -1,7 +1,8 @@
 from datetime import date, time
 import os
-from unittest.mock import patch
+from unittest.mock import AsyncMock, MagicMock, patch
 
+from aiogram.types import URLInputFile
 from django.test import TestCase
 
 from portal.models import (
@@ -30,6 +31,7 @@ from telegram_bot.bot.services import (
     set_user_language,
 )
 from telegram_bot.bot.texts import t
+from telegram_bot.bot.utils import _resolve_document_filename, send_pdf_document
 from telegram_bot.models import TelegramUser
 
 
@@ -163,3 +165,32 @@ class TelegramBotPart1Tests(TestCase):
                 self.assertEqual(ok_resp.status_code, 200)
                 self.assertTrue(ok_resp.json()['ok'])
                 mock_feed.assert_called_once()
+
+    async def test_send_pdf_document_preserves_original_filename(self):
+        self.assertEqual(
+            _resolve_document_filename('https://cdn.example.com/gu5AE5G1s7i_Vw', 'hujjat_1.pdf'),
+            'hujjat_1.pdf',
+        )
+        self.assertEqual(
+            _resolve_document_filename('https://cdn.example.com/gu5AE5G1s7i_Vw', None),
+            'gu5AE5G1s7i_Vw.pdf',
+        )
+
+        callback = MagicMock()
+        callback.answer = AsyncMock()
+        callback.message = MagicMock()
+        callback.message.answer_document = AsyncMock()
+
+        await send_pdf_document(
+            callback=callback,
+            file_ref='https://cdn.example.com/gu5AE5G1s7i_Vw',
+            caption='Test',
+            lang='uz',
+            filename='reja_2026.pdf',
+        )
+
+        callback.message.answer_document.assert_awaited_once()
+        sent_doc = callback.message.answer_document.call_args.kwargs['document']
+        self.assertIsInstance(sent_doc, URLInputFile)
+        self.assertEqual(sent_doc.filename, 'reja_2026.pdf')
+        callback.answer.assert_awaited_once()

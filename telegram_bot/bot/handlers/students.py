@@ -98,8 +98,8 @@ async def cb_schedule_send(callback: CallbackQuery) -> None:
         return
     lang = await get_user_language(callback.from_user.id)
     sched_id = int(callback.data.split(':')[2])
-    path, caption = await get_class_schedule_file(sched_id)
-    await send_pdf_document(callback, path, caption, lang)
+    path, caption, filename = await get_class_schedule_file(sched_id)
+    await send_pdf_document(callback, path, caption, lang, filename=filename)
 
 
 # --- Imtihon grafiklari ---
@@ -231,5 +231,5 @@ async def cb_student_life_pdf(callback: CallbackQuery) -> None:
         return
     lang = await get_user_language(callback.from_user.id)
     item_id = int(callback.data.split(':')[2])
-    path, caption = await get_student_life_pdf_file(item_id, lang)
-    await send_pdf_document(callback, path, caption, lang)
+    path, caption, filename = await get_student_life_pdf_file(item_id, lang)
+    await send_pdf_document(callback, path, caption, lang, filename=filename)
