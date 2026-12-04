@@ -57,6 +57,7 @@ INSTALLED_APPS = [
 MIDDLEWARE = [
     'django.middleware.security.SecurityMiddleware',
     'whitenoise.middleware.WhiteNoiseMiddleware',
+    'config.middleware.HeadRequestMiddleware',
     'django.contrib.sessions.middleware.SessionMiddleware',
     'django.middleware.locale.LocaleMiddleware',
     'django.middleware.common.CommonMiddleware',
@@ -95,9 +96,16 @@ if DATABASE_URL:
         'default': dj_database_url.config(
             default=DATABASE_URL,
             conn_max_age=600,
+            conn_health_checks=True,
             ssl_require=True,
         )
     }
+    if DATABASES['default'].get('ENGINE') == 'django.db.backends.postgresql':
+        pg_options = DATABASES['default'].setdefault('OPTIONS', {})
+        pg_options.setdefault('keepalives', 1)
+        pg_options.setdefault('keepalives_idle', 30)
+        pg_options.setdefault('keepalives_interval', 10)
+        pg_options.setdefault('keepalives_count', 5)
 elif DB_ENGINE == 'postgresql':
     DATABASES = {
         'default': {
@@ -107,6 +115,8 @@ elif DB_ENGINE == 'postgresql':
             'PASSWORD': os.getenv('DB_PASSWORD', ''),
             'HOST': os.getenv('DB_HOST', 'localhost'),
             'PORT': os.getenv('DB_PORT', '5432'),
+            'CONN_MAX_AGE': 600,
+            'CONN_HEALTH_CHECKS': True,
         }
     }
 else:

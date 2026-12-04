@@ -4,10 +4,11 @@ from aiogram import F, Router
 from aiogram.filters import CommandStart, StateFilter
 from aiogram.fsm.context import FSMContext
 from aiogram.types import Message
-from asgiref.sync import sync_to_async
 from django.utils.html import escape
 
 from portal.models import FacultySettings
+
+from ..db import db_sync_to_async
 
 from ..keyboards import LANG_BUTTONS, language_keyboard, main_menu_keyboard
 from ..services import get_or_create_user, set_user_language
@@ -16,7 +17,7 @@ from ..texts import all_button_texts, t
 router = Router(name='start')
 
 
-@sync_to_async
+@db_sync_to_async
 def _get_faculty_name(lang: str) -> str:
     settings_obj = FacultySettings.objects.first()
     if not settings_obj:

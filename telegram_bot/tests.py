@@ -4,6 +4,7 @@ from unittest.mock import AsyncMock, MagicMock, patch
 
 from aiogram.types import ReplyKeyboardMarkup, URLInputFile
 from django.core.cache import cache
+from django.db import OperationalError
 from django.test import TestCase
 
 from portal.models import (
@@ -25,6 +26,7 @@ from telegram_bot.bot.keyboards import (
     main_menu_keyboard,
     students_root_keyboard,
 )
+from telegram_bot.bot.db import db_sync_to_async
 from telegram_bot.bot.loader import get_dispatcher, get_webhook_secret
 from telegram_bot.bot.services import (
     create_student_appeal,
@@ -249,3 +251,33 @@ class TelegramBotPart1Tests(TestCase):
         sent_doc = message.answer_document.call_args.kwargs['document']
         self.assertIsInstance(sent_doc, URLInputFile)
         self.assertEqual(sent_doc.filename, 'reja_2026.pdf')
+
+    def test_head_requests_omit_body_bytes(self):
+        health_head = self.client.head('/telegram/health/')
+        self.assertEqual(health_head.status_code, 200)
+        self.assertEqual(health_head.content, b'')
+
+        home_head = self.client.head('/')
+        self.assertEqual(home_head.status_code, 200)
+        self.assertEqual(home_head.content, b'')
+
+    async def test_db_sync_to_async_retries_on_closed_connection(self):
+        fake_conn = MagicMock()
+        fake_conn.in_atomic_block = False
+
+        attempts = {'count': 0}
+
+        @db_sync_to_async
+        def flaky_query():
+            attempts['count'] += 1
+            if attempts['count'] == 1:
+                raise OperationalError('consuming input failed: SSL connection has been closed unexpectedly')
+            return 'ok'
+
+        with patch('telegram_bot.bot.db.connections.all', return_value=[fake_conn]):
+            result = await flaky_query()
+
+        self.assertEqual(result, 'ok')
+        self.assertEqual(attempts['count'], 2)
+        self.assertEqual(fake_conn.close_if_unusable_or_obsolete.call_count, 2)
+        fake_conn.close.assert_called_once()

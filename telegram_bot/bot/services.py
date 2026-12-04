@@ -2,9 +2,10 @@
 
 import os
 
-from asgiref.sync import sync_to_async
 from django.core.cache import cache
 from django.utils.html import escape
+
+from .db import db_sync_to_async
 
 from portal.models import (
     AcademicDocument,
@@ -26,7 +27,7 @@ from portal.notifications import send_appeal_to_telegram
 from telegram_bot.models import TelegramUser
 
 
-@sync_to_async
+@db_sync_to_async
 def get_or_create_user(telegram_id: int, username: str | None, full_name: str) -> TelegramUser:
     user, created = TelegramUser.objects.get_or_create(
         telegram_id=telegram_id,
@@ -49,7 +50,7 @@ def get_or_create_user(telegram_id: int, username: str | None, full_name: str) -
     return user
 
 
-@sync_to_async
+@db_sync_to_async
 def set_user_language(telegram_id: int, lang: str) -> str:
     if lang not in ('uz', 'ru', 'en'):
         lang = 'uz'
@@ -58,7 +59,7 @@ def set_user_language(telegram_id: int, lang: str) -> str:
     return lang
 
 
-@sync_to_async
+@db_sync_to_async
 def get_user_language(telegram_id: int) -> str:
     cache_key = f'tg_lang:{telegram_id}'
     cached = cache.get(cache_key)
@@ -70,7 +71,7 @@ def get_user_language(telegram_id: int) -> str:
     return lang
 
 
-@sync_to_async
+@db_sync_to_async
 def get_faculty_overview(lang: str) -> tuple[str, str | None]:
     cache_key = f'tg_faculty_overview:{lang}'
     cached = cache.get(cache_key)
@@ -104,7 +105,7 @@ def get_faculty_overview(lang: str) -> tuple[str, str | None]:
     return result
 
 
-@sync_to_async
+@db_sync_to_async
 def get_faculty_stats_data(lang: str) -> list[dict[str, str]]:
     stats = FacultyStat.objects.all()
     if stats.exists():
@@ -127,7 +128,7 @@ def get_faculty_stats_data(lang: str) -> list[dict[str, str]]:
     ]
 
 
-@sync_to_async
+@db_sync_to_async
 def get_dean_office_members(lang: str) -> list[dict[str, str]]:
     members = DeanOfficeMember.objects.all()
     return [
@@ -168,13 +169,13 @@ def _safe_file_name(file_field) -> str | None:
     return name or None
 
 
-@sync_to_async
+@db_sync_to_async
 def get_departments(lang: str) -> list[dict]:
     depts = Department.objects.filter(is_active=True)
     return [{'id': d.id, 'name': d.get_localized('name', lang)} for d in depts]
 
 
-@sync_to_async
+@db_sync_to_async
 def get_department_detail(dept_id: int, lang: str) -> dict | None:
     dept = Department.objects.filter(id=dept_id, is_active=True).first()
     if not dept:
@@ -194,7 +195,7 @@ def get_department_detail(dept_id: int, lang: str) -> dict | None:
     }
 
 
-@sync_to_async
+@db_sync_to_async
 def get_department_teachers(dept_id: int, lang: str) -> list[dict]:
     teachers = Teacher.objects.filter(department_id=dept_id, is_active=True)
     if teachers.exists():
@@ -217,7 +218,7 @@ def get_department_teachers(dept_id: int, lang: str) -> list[dict]:
     ]
 
 
-@sync_to_async
+@db_sync_to_async
 def get_staff_page(page: int = 0, per_page: int = 6, lang: str = 'uz') -> tuple[list[dict], bool, bool]:
     qs = FacultyMember.objects.filter(is_active=True)
     total = qs.count()
@@ -233,7 +234,7 @@ def get_staff_page(page: int = 0, per_page: int = 6, lang: str = 'uz') -> tuple[
     return result, page > 0, (offset + per_page) < total
 
 
-@sync_to_async
+@db_sync_to_async
 def get_staff_detail(staff_id: int, lang: str) -> dict | None:
     m = FacultyMember.objects.select_related('department').filter(id=staff_id, is_active=True).first()
     if not m:
@@ -252,7 +253,7 @@ def get_staff_detail(staff_id: int, lang: str) -> dict | None:
     }
 
 
-@sync_to_async
+@db_sync_to_async
 def get_staff_cv_file(staff_id: int) -> tuple[str | None, str, str | None]:
     m = FacultyMember.objects.filter(id=staff_id, is_active=True).first()
     if not m:
@@ -260,7 +261,7 @@ def get_staff_cv_file(staff_id: int) -> tuple[str | None, str, str | None]:
     return _safe_file_path(m.syllabus_or_cv), f'{m.full_name} — CV', _safe_file_name(m.syllabus_or_cv)
 
 
-@sync_to_async
+@db_sync_to_async
 def get_programs_by_level(level: str, lang: str) -> list[dict]:
     progs = AcademicProgram.objects.filter(degree_level=level, is_active=True)
     return [
@@ -269,7 +270,7 @@ def get_programs_by_level(level: str, lang: str) -> list[dict]:
     ]
 
 
-@sync_to_async
+@db_sync_to_async
 def get_program_detail(prog_id: int, lang: str) -> dict | None:
     p = AcademicProgram.objects.select_related('department').filter(id=prog_id, is_active=True).first()
     if not p:
@@ -291,7 +292,7 @@ def get_program_detail(prog_id: int, lang: str) -> dict | None:
     }
 
 
-@sync_to_async
+@db_sync_to_async
 def get_program_pdf_file(prog_id: int, lang: str) -> tuple[str | None, str, str | None]:
     p = AcademicProgram.objects.filter(id=prog_id, is_active=True).first()
     if not p:
@@ -303,7 +304,7 @@ def get_program_pdf_file(prog_id: int, lang: str) -> tuple[str | None, str, str 
     )
 
 
-@sync_to_async
+@db_sync_to_async
 def get_documents_page(
     doc_type: str,
     page: int = 0,
@@ -324,7 +325,7 @@ def get_documents_page(
     return result, page > 0, (offset + per_page) < total
 
 
-@sync_to_async
+@db_sync_to_async
 def get_document_file(doc_id: int, lang: str) -> tuple[str | None, str, str | None]:
     d = AcademicDocument.objects.filter(id=doc_id, is_active=True).first()
     if not d:
@@ -335,7 +336,7 @@ def get_document_file(doc_id: int, lang: str) -> tuple[str | None, str, str | No
     return _safe_file_path(d.file), caption, _safe_file_name(d.file)
 
 
-@sync_to_async
+@db_sync_to_async
 def get_hemis_url() -> str | None:
     cache_key = 'tg_hemis_url'
     cached = cache.get(cache_key)
@@ -347,7 +348,7 @@ def get_hemis_url() -> str | None:
     return url or None
 
 
-@sync_to_async
+@db_sync_to_async
 def get_class_schedules_page(
     course_year: int,
     page: int = 0,
@@ -367,7 +368,7 @@ def get_class_schedules_page(
     return result, page > 0, (offset + per_page) < total
 
 
-@sync_to_async
+@db_sync_to_async
 def get_class_schedule_file(sched_id: int) -> tuple[str | None, str, str | None]:
     s = ClassSchedule.objects.filter(id=sched_id, is_active=True).first()
     if not s:
@@ -376,7 +377,7 @@ def get_class_schedule_file(sched_id: int) -> tuple[str | None, str, str | None]
     return _safe_file_path(s.schedule_pdf), caption, _safe_file_name(s.schedule_pdf)
 
 
-@sync_to_async
+@db_sync_to_async
 def get_exam_schedules_page(
     page: int = 0,
     per_page: int = 6,
@@ -401,7 +402,7 @@ def get_exam_schedules_page(
     return result, page > 0, (offset + per_page) < total
 
 
-@sync_to_async
+@db_sync_to_async
 def get_tutors() -> list[dict]:
     tutors = Tutor.objects.filter(is_active=True)
     return [
@@ -415,7 +416,7 @@ def get_tutors() -> list[dict]:
     ]
 
 
-@sync_to_async
+@db_sync_to_async
 def get_student_life_page(
     page: int = 0,
     per_page: int = 6,
@@ -435,7 +436,7 @@ def get_student_life_page(
     return result, page > 0, (offset + per_page) < total
 
 
-@sync_to_async
+@db_sync_to_async
 def get_student_life_detail(item_id: int, lang: str) -> dict | None:
     item = StudentLifeItem.objects.filter(id=item_id, is_active=True).first()
     if not item:
@@ -452,7 +453,7 @@ def get_student_life_detail(item_id: int, lang: str) -> dict | None:
     }
 
 
-@sync_to_async
+@db_sync_to_async
 def get_student_life_pdf_file(item_id: int, lang: str) -> tuple[str | None, str, str | None]:
     item = StudentLifeItem.objects.filter(id=item_id, is_active=True).first()
     if not item:
@@ -464,7 +465,7 @@ def get_student_life_pdf_file(item_id: int, lang: str) -> tuple[str | None, str,
     )
 
 
-@sync_to_async
+@db_sync_to_async
 def get_contact_info(lang: str) -> dict | None:
     info = ContactInfo.objects.filter(is_active=True).first()
     if info:
@@ -491,7 +492,7 @@ def get_contact_info(lang: str) -> dict | None:
     }
 
 
-@sync_to_async
+@db_sync_to_async
 def create_student_appeal(
     full_name: str,
     status_or_group: str,

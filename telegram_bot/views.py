@@ -11,7 +11,7 @@ from aiogram import Bot
 from aiogram.types import Update
 from django.http import HttpRequest, HttpResponse, JsonResponse
 from django.views.decorators.csrf import csrf_exempt
-from django.views.decorators.http import require_GET, require_POST
+from django.views.decorators.http import require_POST, require_safe
 
 from .bot.loader import create_bot, get_dispatcher, get_webhook_secret
 
@@ -91,7 +91,7 @@ def telegram_webhook(request: HttpRequest) -> HttpResponse:
     return JsonResponse({'ok': True})
 
 
-@require_GET
+@require_safe
 def telegram_health(request: HttpRequest) -> JsonResponse:
     """Render va UptimeRobot uchun health-check endpoint."""
     return JsonResponse({
