@@ -43,6 +43,8 @@ async def cmd_start(message: Message, state: FSMContext) -> None:
 
 @router.message(StateFilter('*'), F.text.in_(all_button_texts('btn_language')))
 async def choose_language_menu(message: Message, state: FSMContext) -> None:
+    if not message.from_user:
+        return
     await state.clear()
     await message.answer(
         t('uz', 'choose_lang'),

@@ -20,6 +20,8 @@ TEXTS = {
         'faculty_dean_btn': "👥 Dekanat tarkibi",
         'faculty_website_btn': "🌐 Rasmiy sayt",
         'no_data': "Ma'lumotlar hozircha kiritilmagan.",
+        'and_more_n': "…va yana {count} ta",
+        'invalid_choice': "⚠️ Iltimos, quyidagi tugmalardan birini tanlang.",
         'coming_soon': "⏳ Bu bo'lim keyingi qismda ishga tushiriladi.",
         'stats_header': "📊 <b>Fakultetning asosiy ko'rsatkichlari</b>\n\n",
         'dean_header': "👥 <b>Dekanat tarkibi</b>\n\n",
@@ -88,6 +90,7 @@ TEXTS = {
         'appeal_step_topic': "4/5. Murojaat mavzusini tanlang:",
         'appeal_step_message': "5/5. Murojaat matnini yozing:",
         'appeal_saved': "✅ <b>Murojaatingiz qabul qilindi!</b>\nMurojaat raqami: #{id}\nDekanat mas'ullari tez orada ko'rib chiqadi.",
+        'appeal_text_only': "⚠️ Iltimos, murojaat bosqichida faqat matnli xabar yuboring.",
         'topic_schedule': "📅 Dars jadvali",
         'topic_scholarship_contract': "💰 Stipendiya va kontrakt",
         'topic_academic_reference': "📄 Akademik ma'lumotnoma",
@@ -113,6 +116,8 @@ TEXTS = {
         'faculty_dean_btn': "👥 Состав деканата",
         'faculty_website_btn': "🌐 Официальный сайт",
         'no_data': "Данные пока не добавлены.",
+        'and_more_n': "…и ещё {count}",
+        'invalid_choice': "⚠️ Пожалуйста, выберите один из предложенных вариантов.",
         'coming_soon': "⏳ Этот раздел будет добавлен в следующей части.",
         'stats_header': "📊 <b>Основные показатели факультета</b>\n\n",
         'dean_header': "👥 <b>Состав деканата</b>\n\n",
@@ -181,6 +186,7 @@ TEXTS = {
         'appeal_step_topic': "4/5. Выберите тему обращения:",
         'appeal_step_message': "5/5. Введите текст обращения:",
         'appeal_saved': "✅ <b>Ваше обращение принято!</b>\nНомер обращения: #{id}\nСотрудники деканата рассмотрят его в ближайшее время.",
+        'appeal_text_only': "⚠️ Пожалуйста, отправьте текстовое сообщение на этом шаге обращения.",
         'topic_schedule': "📅 Расписание занятий",
         'topic_scholarship_contract': "💰 Стипендия и контракт",
         'topic_academic_reference': "📄 Академическая справка",
@@ -206,6 +212,8 @@ TEXTS = {
         'faculty_dean_btn': "👥 Dean's Office",
         'faculty_website_btn': "🌐 Official Website",
         'no_data': "No information available yet.",
+        'and_more_n': "…and {count} more",
+        'invalid_choice': "⚠️ Please select one of the buttons below.",
         'coming_soon': "⏳ This section will be added in the next part.",
         'stats_header': "📊 <b>Faculty Key Statistics</b>\n\n",
         'dean_header': "👥 <b>Dean's Office</b>\n\n",
@@ -274,6 +282,7 @@ TEXTS = {
         'appeal_step_topic': "4/5. Choose the appeal topic:",
         'appeal_step_message': "5/5. Write your message:",
         'appeal_saved': "✅ <b>Your appeal has been submitted!</b>\nReference ID: #{id}\nThe dean's office will review it shortly.",
+        'appeal_text_only': "⚠️ Please send a text message for this appeal step.",
         'topic_schedule': "📅 Class Schedule",
         'topic_scholarship_contract': "💰 Scholarship & Contract",
         'topic_academic_reference': "📄 Academic Reference",
@@ -288,7 +297,10 @@ def t(lang: str, key: str, **kwargs) -> str:
     lang_dict = TEXTS.get(lang, TEXTS['uz'])
     text = lang_dict.get(key, TEXTS['uz'].get(key, key))
     if kwargs:
-        return text.format(**kwargs)
+        try:
+            return text.format(**kwargs)
+        except (KeyError, IndexError):
+            return text
     return text
 
 

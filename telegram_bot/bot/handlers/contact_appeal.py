@@ -41,6 +41,15 @@ class AppealForm(StatesGroup):
     message = State()
 
 
+APPEAL_STATES = (
+    AppealForm.full_name,
+    AppealForm.status_or_group,
+    AppealForm.contact,
+    AppealForm.topic,
+    AppealForm.message,
+)
+
+
 @router.message(StateFilter('*'), F.text.in_(all_button_texts('btn_contact')))
 async def show_contact_info(message: Message, state: FSMContext) -> None:
     if not message.from_user:
@@ -73,12 +82,9 @@ async def show_contact_info(message: Message, state: FSMContext) -> None:
     await message.answer('\n'.join(lines), reply_markup=main_menu_keyboard(lang))
 
 
-@router.message(StateFilter('*'), F.text.in_(all_button_texts('cancel_btn')))
+@router.message(StateFilter(*APPEAL_STATES), F.text.in_(all_button_texts('cancel_btn')))
 async def cancel_appeal(message: Message, state: FSMContext) -> None:
     if not message.from_user:
-        return
-    current = await state.get_state()
-    if current is None:
         return
     await state.clear()
     lang = await get_user_language(message.from_user.id)
@@ -171,4 +177,21 @@ async def process_appeal_message(message: Message, state: FSMContext) -> None:
     await message.answer(
         t(lang, 'appeal_saved', id=appeal_id),
         reply_markup=main_menu_keyboard(lang),
+    )
+
+
+@router.message(StateFilter(*APPEAL_STATES), ~F.text)
+async def appeal_non_text_message(message: Message, state: FSMContext) -> None:
+    if not message.from_user:
+        return
+    lang = await get_user_language(message.from_user.id)
+    current_state = await state.get_state()
+    markup = (
+        appeal_topics_keyboard(lang)
+        if current_state == AppealForm.topic.state
+        else cancel_keyboard(lang)
+    )
+    await message.answer(
+        t(lang, 'appeal_text_only'),
+        reply_markup=markup,
     )

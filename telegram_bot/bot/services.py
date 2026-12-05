@@ -37,15 +37,17 @@ def get_or_create_user(telegram_id: int, username: str | None, full_name: str) -
         },
     )
     if not created:
-        changed = False
-        if username is not None and user.username != (username or ''):
-            user.username = username or ''
-            changed = True
+        update_fields: list[str] = []
+        new_username = username or ''
+        if user.username != new_username:
+            user.username = new_username
+            update_fields.append('username')
         if full_name and user.full_name != full_name:
             user.full_name = full_name
-            changed = True
-        if changed:
-            user.save(update_fields=['username', 'full_name', 'updated_at'])
+            update_fields.append('full_name')
+        if update_fields:
+            update_fields.append('updated_at')
+            user.save(update_fields=update_fields)
     cache.set(f'tg_lang:{telegram_id}', user.language, timeout=3600)
     return user
 
@@ -107,14 +109,14 @@ def get_faculty_overview(lang: str) -> tuple[str, str | None]:
 
 @db_sync_to_async
 def get_faculty_stats_data(lang: str) -> list[dict[str, str]]:
-    stats = FacultyStat.objects.all()
-    if stats.exists():
+    stats_list = list(FacultyStat.objects.all())
+    if stats_list:
         return [
             {
                 'label': s.get_localized('label', lang),
                 'value': f'{s.value}{s.suffix}',
             }
-            for s in stats
+            for s in stats_list
         ]
 
     settings_obj = FacultySettings.objects.first()
@@ -460,7 +462,7 @@ def get_student_life_pdf_file(item_id: int, lang: str) -> tuple[str | None, str,
         return None, '', None
     return (
         _safe_file_path(item.attachment_pdf),
-        escape(item.get_localized('title', lang)),
+        item.get_localized('title', lang),
         _safe_file_name(item.attachment_pdf),
     )
 

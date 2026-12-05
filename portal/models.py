@@ -775,7 +775,7 @@ class ClassSchedule(models.Model):
     is_active = models.BooleanField('Faol', default=True)
 
     class Meta:
-        ordering = ['course_year', 'group_name']
+        ordering = ['course_year', 'group_name', 'id']
         verbose_name = 'Dars jadvali'
         verbose_name_plural = 'Dars jadvallari'
 
@@ -807,7 +807,7 @@ class ExamSchedule(LocalizedModelMixin, models.Model):
     is_active = models.BooleanField('Faol', default=True)
 
     class Meta:
-        ordering = ['exam_date', 'exam_time', 'group_name']
+        ordering = ['exam_date', 'exam_time', 'group_name', 'id']
         verbose_name = 'Imtihon grafigi'
         verbose_name_plural = 'Imtihon grafiklari'
 

@@ -27,7 +27,7 @@ from ..services import (
     get_user_language,
 )
 from ..texts import all_button_texts, t
-from ..utils import send_pdf_document
+from ..utils import build_unique_label_map, format_bounded_list, send_pdf_document
 
 router = Router(name='students')
 
@@ -105,7 +105,7 @@ async def _show_schedule_page(
     if not items:
         await message.answer(t(lang, 'no_data'))
         return
-    sched_map = {item['label']: item['id'] for item in items}
+    sched_map = build_unique_label_map(items, 'label')
     await state.set_state(StudentsMenu.sched_list)
     await state.update_data(sched_course=course_year, sched_page=page, sched_map=sched_map)
     await message.answer(
@@ -137,6 +137,7 @@ async def select_schedule_course(message: Message, state: FSMContext) -> None:
     lang = await get_user_language(message.from_user.id)
     course_year = _resolve_course_year(message.text, lang)
     if not course_year:
+        await message.answer(t(lang, 'invalid_choice'))
         return
     await _show_schedule_page(message, state, lang, course_year, 0)
 
@@ -176,9 +177,10 @@ async def send_schedule_file(message: Message, state: FSMContext) -> None:
     lang = await get_user_language(message.from_user.id)
     sched_id = (await state.get_data()).get('sched_map', {}).get(message.text)
     if not sched_id:
+        await message.answer(t(lang, 'invalid_choice'))
         return
     path, caption, filename = await get_class_schedule_file(sched_id)
-    await send_pdf_document(message, path, caption, lang, filename=filename)
+    await send_pdf_document(message, path, caption, lang, filename=filename, raw_html=True)
 
 
 # --- Imtihon grafiklari ---
@@ -189,17 +191,21 @@ async def _show_exams_page(message: Message, state: FSMContext, lang: str, page:
         await message.answer(t(lang, 'no_data'))
         return
 
-    lines = [t(lang, 'exams_header')]
-    for e in items:
-        lines.append(
+    entries = [
+        (
             f"📌 <b>{escape(e['group'])}</b> — {escape(e['subject'])} ({escape(e['type'])})\n"
             f"   🗓 {e['date']} ⏰ {e['time']} | 🚪 {escape(e['room'])}\n"
             f"   👤 {escape(e['examiner'])}\n"
         )
+        for e in items
+    ]
 
     await state.set_state(StudentsMenu.exams)
     await state.update_data(exams_page=page)
-    await message.answer('\n'.join(lines), reply_markup=exams_nav_keyboard(has_prev, has_next, lang))
+    await message.answer(
+        format_bounded_list(t(lang, 'exams_header'), entries, lang),
+        reply_markup=exams_nav_keyboard(has_prev, has_next, lang),
+    )
 
 
 @router.message(StudentsMenu.root, F.text.in_(all_button_texts('stu_exams')))
@@ -248,15 +254,15 @@ async def show_tutors_list(message: Message) -> None:
         await message.answer(t(lang, 'no_data'))
         return
 
-    lines = [t(lang, 'tutors_header')]
+    entries = []
     for idx, item in enumerate(tutors, start=1):
         tg_part = f" | @{escape(item['tg_username'])}" if item['tg_username'] else ''
-        lines.append(
+        entries.append(
             f"{idx}. <b>{escape(item['full_name'])}</b>\n"
             f"   🎓 {t(lang, 'groups_label')}: {escape(item['groups'])}\n"
             f"   📞 {escape(item['phone'])}{tg_part}\n"
         )
-    await message.answer('\n'.join(lines))
+    await message.answer(format_bounded_list(t(lang, 'tutors_header'), entries, lang))
 
 
 # --- To'garaklar va talabalar hayoti ---
@@ -266,7 +272,7 @@ async def _show_life_page(message: Message, state: FSMContext, lang: str, page: 
     if not items:
         await message.answer(t(lang, 'no_data'))
         return
-    life_map = {item['label']: item['id'] for item in items}
+    life_map = build_unique_label_map(items, 'label')
     await state.set_state(StudentsMenu.life_list)
     await state.update_data(life_page=page, life_map=life_map)
     await message.answer(
@@ -316,6 +322,7 @@ async def show_student_life_detail(message: Message, state: FSMContext) -> None:
     lang = await get_user_language(message.from_user.id)
     item_id = (await state.get_data()).get('life_map', {}).get(message.text)
     if not item_id:
+        await message.answer(t(lang, 'invalid_choice'))
         return
     item = await get_student_life_detail(item_id, lang)
     if not item:
@@ -360,3 +367,18 @@ async def back_from_life_detail(message: Message, state: FSMContext) -> None:
     lang = await get_user_language(message.from_user.id)
     page = (await state.get_data()).get('life_page', 0)
     await _show_life_page(message, state, lang, page)
+
+
+@router.message(
+    StateFilter(
+        StudentsMenu.root,
+        StudentsMenu.exams,
+        StudentsMenu.life_detail,
+    ),
+    F.text,
+)
+async def students_invalid_choice(message: Message) -> None:
+    if not message.from_user:
+        return
+    lang = await get_user_language(message.from_user.id)
+    await message.answer(t(lang, 'invalid_choice'))

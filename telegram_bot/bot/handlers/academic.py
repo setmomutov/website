@@ -32,7 +32,7 @@ from ..services import (
     get_user_language,
 )
 from ..texts import all_button_texts, t
-from ..utils import send_pdf_document
+from ..utils import build_unique_label_map, format_bounded_list, send_pdf_document
 
 router = Router(name='academic')
 
@@ -102,7 +102,7 @@ async def _show_departments_list(message: Message, state: FSMContext, lang: str)
     if not depts:
         await message.answer(t(lang, 'no_data'))
         return
-    dept_map = {d['name']: d['id'] for d in depts}
+    dept_map = build_unique_label_map(depts, 'name')
     await state.set_state(AcademicMenu.dept_list)
     await state.update_data(dept_map=dept_map)
     await message.answer(
@@ -135,6 +135,7 @@ async def show_department_detail(message: Message, state: FSMContext) -> None:
     data = await state.get_data()
     dept_id = data.get('dept_map', {}).get(message.text)
     if not dept_id:
+        await message.answer(t(lang, 'invalid_choice'))
         return
     dept = await get_department_detail(dept_id, lang)
     if not dept:
@@ -181,13 +182,14 @@ async def show_department_teachers(message: Message, state: FSMContext) -> None:
         await message.answer(t(lang, 'no_data'))
         return
 
-    lines = [f"👨‍🏫 <b>{t(lang, 'dept_teachers_btn')}</b>\n"]
-    for idx, item in enumerate(teachers, start=1):
-        lines.append(
-            f"{idx}. <b>{escape(item['full_name'])}</b>\n"
-            f"   {escape(item['position'])} — {escape(item['degree'])}"
-        )
-    await message.answer('\n'.join(lines))
+    entries = [
+        f"{idx}. <b>{escape(item['full_name'])}</b>\n"
+        f"   {escape(item['position'])} — {escape(item['degree'])}"
+        for idx, item in enumerate(teachers, start=1)
+    ]
+    await message.answer(
+        format_bounded_list(f"👨‍🏫 <b>{t(lang, 'dept_teachers_btn')}</b>\n", entries, lang)
+    )
 
 
 @router.message(AcademicMenu.dept_detail, F.text.in_(all_button_texts('back_btn')))
@@ -205,7 +207,7 @@ async def _show_staff_page(message: Message, state: FSMContext, lang: str, page:
     if not items:
         await message.answer(t(lang, 'no_data'))
         return
-    staff_map = {item['label']: item['id'] for item in items}
+    staff_map = build_unique_label_map(items, 'label')
     await state.set_state(AcademicMenu.staff_list)
     await state.update_data(staff_page=page, staff_map=staff_map)
     await message.answer(
@@ -255,6 +257,7 @@ async def show_staff_detail(message: Message, state: FSMContext) -> None:
     lang = await get_user_language(message.from_user.id)
     staff_id = (await state.get_data()).get('staff_map', {}).get(message.text)
     if not staff_id:
+        await message.answer(t(lang, 'invalid_choice'))
         return
     member = await get_staff_detail(staff_id, lang)
     if not member:
@@ -291,7 +294,7 @@ async def send_staff_cv(message: Message, state: FSMContext) -> None:
     if not staff_id:
         return
     path, caption, filename = await get_staff_cv_file(staff_id)
-    await send_pdf_document(message, path, escape(caption), lang, filename=filename)
+    await send_pdf_document(message, path, caption, lang, filename=filename)
 
 
 @router.message(AcademicMenu.staff_detail, F.text.in_(all_button_texts('back_btn')))
@@ -315,7 +318,10 @@ async def _show_programs_list(message: Message, state: FSMContext, lang: str, le
     if not progs:
         await message.answer(t(lang, 'no_data'))
         return
-    prog_map = {f"{p['code']} — {p['name']}": p['id'] for p in progs}
+    prog_map = build_unique_label_map(
+        [{'label': f"{p['code']} — {p['name']}", 'id': p['id']} for p in progs],
+        'label',
+    )
     await state.set_state(AcademicMenu.prog_list)
     await state.update_data(prog_level=level, prog_map=prog_map)
     await message.answer(
@@ -344,10 +350,11 @@ async def back_from_prog_levels(message: Message, state: FSMContext) -> None:
 async def select_program_level(message: Message, state: FSMContext) -> None:
     if not message.from_user or not message.text:
         return
+    lang = await get_user_language(message.from_user.id)
     level = _match_key(message.text, DEGREE_KEYS)
     if not level:
+        await message.answer(t(lang, 'invalid_choice'))
         return
-    lang = await get_user_language(message.from_user.id)
     await _show_programs_list(message, state, lang, level)
 
 
@@ -366,6 +373,7 @@ async def show_program_detail(message: Message, state: FSMContext) -> None:
     lang = await get_user_language(message.from_user.id)
     prog_id = (await state.get_data()).get('prog_map', {}).get(message.text)
     if not prog_id:
+        await message.answer(t(lang, 'invalid_choice'))
         return
     prog = await get_program_detail(prog_id, lang)
     if not prog:
@@ -399,7 +407,7 @@ async def send_program_pdf(message: Message, state: FSMContext) -> None:
     if not prog_id:
         return
     path, caption, filename = await get_program_pdf_file(prog_id, lang)
-    await send_pdf_document(message, path, escape(caption), lang, filename=filename)
+    await send_pdf_document(message, path, caption, lang, filename=filename)
 
 
 @router.message(AcademicMenu.prog_detail, F.text.in_(all_button_texts('back_btn')))
@@ -429,7 +437,7 @@ async def _show_doc_page(
     if not items:
         await message.answer(t(lang, 'no_data'))
         return
-    doc_map = {item['label']: item['id'] for item in items}
+    doc_map = build_unique_label_map(items, 'label')
     await state.set_state(AcademicMenu.doc_list)
     await state.update_data(doc_type=doc_type, doc_page=page, doc_map=doc_map)
     await message.answer(
@@ -458,10 +466,11 @@ async def back_from_doc_types(message: Message, state: FSMContext) -> None:
 async def select_doc_type(message: Message, state: FSMContext) -> None:
     if not message.from_user or not message.text:
         return
+    lang = await get_user_language(message.from_user.id)
     doc_type = _match_key(message.text, DOC_TYPE_KEYS)
     if not doc_type:
+        await message.answer(t(lang, 'invalid_choice'))
         return
-    lang = await get_user_language(message.from_user.id)
     await _show_doc_page(message, state, lang, doc_type, 0)
 
 
@@ -500,6 +509,23 @@ async def send_doc_file(message: Message, state: FSMContext) -> None:
     lang = await get_user_language(message.from_user.id)
     doc_id = (await state.get_data()).get('doc_map', {}).get(message.text)
     if not doc_id:
+        await message.answer(t(lang, 'invalid_choice'))
         return
     path, caption, filename = await get_document_file(doc_id, lang)
-    await send_pdf_document(message, path, caption, lang, filename=filename)
+    await send_pdf_document(message, path, caption, lang, filename=filename, raw_html=True)
+
+
+@router.message(
+    StateFilter(
+        AcademicMenu.root,
+        AcademicMenu.dept_detail,
+        AcademicMenu.staff_detail,
+        AcademicMenu.prog_detail,
+    ),
+    F.text,
+)
+async def academic_invalid_choice(message: Message) -> None:
+    if not message.from_user:
+        return
+    lang = await get_user_language(message.from_user.id)
+    await message.answer(t(lang, 'invalid_choice'))
