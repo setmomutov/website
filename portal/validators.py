@@ -4,17 +4,17 @@ from django.core.exceptions import ValidationError
 
 
 def validate_file_size_20mb(value):
-    """PDF va hujjat fayllari hajmini 20 MB gacha cheklash."""
+    """PDF va hujjat fayllari hajmini 25 MB gacha cheklash."""
     if not value:
         return
-    limit = 20 * 1024 * 1024
+    limit = 25 * 1024 * 1024
     try:
         file_size = value.size
     except FileNotFoundError:
         return
 
     if file_size > limit:
-        raise ValidationError("Fayl hajmi 20 MB dan oshmasligi kerak.")
+        raise ValidationError("Fayl hajmi 25 MB dan oshmasligi kerak.")
 
 
 def validate_image_size_10mb(value):

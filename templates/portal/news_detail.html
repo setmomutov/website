@@ -30,7 +30,7 @@
 
     {% if article.image %}
       <div class="rounded-2xl overflow-hidden border border-slate-200 bg-white shadow-xs">
-        <img src="{{ article.image.url }}" alt="{{ article|tr:'title' }}" class="w-full max-h-[460px] object-cover">
+        <img src="{{ article.image.url }}" alt="{{ article|tr:'title' }}" loading="lazy" class="w-full max-h-[460px] object-cover">
       </div>
     {% endif %}
 
@@ -72,7 +72,7 @@
       {% for rel in related_articles %}
         <a href="{{ rel.get_absolute_url }}" class="py-3.5 flex items-start gap-3.5 group">
           {% if rel.image %}
-            <img src="{{ rel.image.url }}" alt="{{ rel|tr:'title' }}"
+            <img src="{{ rel.image.url }}" alt="{{ rel|tr:'title' }}" loading="lazy"
                  class="w-16 h-16 rounded-xl object-cover border border-slate-200 shrink-0">
           {% endif %}
           <div class="min-w-0 space-y-1">

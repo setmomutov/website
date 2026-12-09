@@ -5,7 +5,7 @@
       <div>
         {% if item.image %}
           <div class="h-48 bg-slate-100 overflow-hidden">
-            <img src="{{ item.image.url }}" alt="{{ item|tr:'title' }}" class="w-full h-full object-cover">
+            <img src="{{ item.image.url }}" alt="{{ item|tr:'title' }}" loading="lazy" class="w-full h-full object-cover">
           </div>
         {% endif %}
         <div class="p-6 space-y-2.5">

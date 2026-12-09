@@ -5,7 +5,7 @@
       <div>
         {% if dept.cover_image %}
           <a href="{{ dept.get_absolute_url }}" class="block h-44 bg-slate-100 overflow-hidden">
-            <img src="{{ dept.cover_image.url }}" alt="{{ dept|tr:'name' }}" class="w-full h-full object-cover hover:scale-105 transition duration-300">
+            <img src="{{ dept.cover_image.url }}" alt="{{ dept|tr:'name' }}" loading="lazy" class="w-full h-full object-cover hover:scale-105 transition duration-300">
           </a>
         {% endif %}
         <div class="p-6">

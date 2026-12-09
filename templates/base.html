@@ -73,6 +73,7 @@
           {% if site_settings and site_settings.faculty_logo %}
             <img src="{{ site_settings.faculty_logo.url }}"
                  alt="{{ site_settings|tr:'faculty_name' }}"
+                 loading="lazy"
                  class="w-11 h-11 rounded-lg object-contain border border-slate-200 bg-white p-0.5 shrink-0">
           {% else %}
             <div class="w-11 h-11 rounded-lg bg-[#0F2942] text-[#D97706] flex items-center justify-center shrink-0">
@@ -146,7 +147,7 @@
       <div class="lg:col-span-1 space-y-4">
         <div class="flex items-center gap-3">
           {% if site_settings and site_settings.faculty_logo %}
-            <img src="{{ site_settings.faculty_logo.url }}" alt="Logo"
+            <img src="{{ site_settings.faculty_logo.url }}" alt="Logo" loading="lazy"
                  class="w-10 h-10 rounded-lg bg-white p-1 object-contain">
           {% endif %}
           <div>

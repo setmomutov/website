@@ -4,7 +4,7 @@
     <article class="bg-white rounded-2xl border border-slate-200 p-5 flex flex-col justify-between gap-4 shadow-2xs hover:border-[#0F2942]/40 transition">
       <div class="flex items-start gap-4">
         {% if teacher.photo %}
-          <img src="{{ teacher.photo.url }}" alt="{{ teacher.full_name }}"
+          <img src="{{ teacher.photo.url }}" alt="{{ teacher.full_name }}" loading="lazy"
                class="w-18 h-22 rounded-xl object-cover border border-slate-200 shrink-0">
         {% else %}
           <div class="w-18 h-22 rounded-xl bg-[#0F2942] text-white flex items-center justify-center font-bold text-lg shrink-0">

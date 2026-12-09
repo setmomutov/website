@@ -22,7 +22,7 @@
   <!-- Chap asosiy ustun -->
   <div class="lg:col-span-8 space-y-10">
     {% if department.cover_image %}
-      <img src="{{ department.cover_image.url }}" alt="{{ department|tr:'name' }}"
+      <img src="{{ department.cover_image.url }}" alt="{{ department|tr:'name' }}" loading="lazy"
            class="w-full h-64 sm:h-72 object-cover rounded-2xl border border-slate-200 shadow-xs">
     {% endif %}
 
@@ -170,7 +170,7 @@
       <span class="text-xs font-bold uppercase tracking-wider text-[#D97706]">{{ ui.head_of_dept }}</span>
       <div class="flex items-center gap-4">
         {% if department.head_photo %}
-          <img src="{{ department.head_photo.url }}" alt="{{ department.head_name }}"
+          <img src="{{ department.head_photo.url }}" alt="{{ department.head_name }}" loading="lazy"
                class="w-20 h-24 rounded-xl object-cover border border-slate-200 shrink-0">
         {% endif %}
         <div class="min-w-0">

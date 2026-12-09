@@ -1,8 +1,18 @@
 """Fakultet veb-portalining barcha dinamik sahifa ko'rinishlari (views)."""
 
+import json
+import os
+import re
+import uuid
+
+from django.conf import settings
+from django.contrib.admin.views.decorators import staff_member_required
 from django.core.paginator import Paginator
 from django.db.models import Count, F, Q
+from django.http import JsonResponse
 from django.shortcuts import get_object_or_404, render
+from django.utils.text import slugify
+from django.views.decorators.http import require_POST
 
 from .forms import StudentAppealForm
 from .notifications import send_appeal_to_telegram
@@ -455,3 +465,89 @@ def contact(request):
     if is_htmx(request) and request.method == 'POST':
         return render(request, 'portal/partials/contact_form.html', context)
     return render(request, 'portal/contact.html', context)
+
+
+MAX_DIRECT_PDF_BYTES = 25 * 1024 * 1024  # 25 MB
+
+
+@staff_member_required
+@require_POST
+def admin_presign_pdf(request):
+    """Admin panelidan PDF fayllarni to'g'ridan-to'g'ri Supabase Storage'ga yuklash uchun S3 presigned URL yaratadi."""
+    try:
+        payload = json.loads(request.body.decode('utf-8'))
+    except (UnicodeDecodeError, json.JSONDecodeError):
+        return JsonResponse({'error': "Noto'g'ri JSON so'rov."}, status=400)
+
+    filename = os.path.basename(str(payload.get('filename') or '').strip())
+    file_size = payload.get('file_size') or 0
+    upload_to = str(payload.get('upload_to') or 'documents/').strip().strip('/')
+
+    if not filename or not filename.lower().endswith('.pdf'):
+        return JsonResponse({'error': 'Faqat PDF formatidagi fayllarga ruxsat beriladi.'}, status=400)
+
+    try:
+        file_size = int(file_size)
+    except (TypeError, ValueError):
+        return JsonResponse({'error': "Fayl hajmi noto'g'ri ko'rsatilgan."}, status=400)
+
+    if file_size <= 0 or file_size > MAX_DIRECT_PDF_BYTES:
+        return JsonResponse(
+            {'error': 'PDF fayl hajmi 25 MB dan oshmasligi kerak.'},
+            status=400,
+        )
+
+    if '..' in upload_to or not re.match(r'^[a-zA-Z0-9_/-]+$', upload_to):
+        upload_to = 'documents'
+
+    stem = os.path.splitext(filename)[0]
+    safe_stem = slugify(stem)[:60] or 'document'
+    object_key = f'{upload_to}/{safe_stem}_{uuid.uuid4().hex[:8]}.pdf'
+
+    if not getattr(settings, 'USE_SUPABASE_STORAGE', False):
+        return JsonResponse({'direct_upload': False, 'object_key': object_key})
+
+    if not all([
+        getattr(settings, 'AWS_ACCESS_KEY_ID', ''),
+        getattr(settings, 'AWS_SECRET_ACCESS_KEY', ''),
+        getattr(settings, 'AWS_S3_ENDPOINT_URL', ''),
+        getattr(settings, 'AWS_STORAGE_BUCKET_NAME', ''),
+    ]):
+        return JsonResponse(
+            {'error': "Supabase Storage (S3) sozlamalari to'liq kiritilmagan."},
+            status=500,
+        )
+
+    import boto3
+    from botocore.config import Config
+
+    s3_client = boto3.client(
+        's3',
+        aws_access_key_id=settings.AWS_ACCESS_KEY_ID,
+        aws_secret_access_key=settings.AWS_SECRET_ACCESS_KEY,
+        endpoint_url=settings.AWS_S3_ENDPOINT_URL,
+        region_name=getattr(settings, 'AWS_S3_REGION_NAME', 'eu-central-1'),
+        config=Config(signature_version='s3v4', s3={'addressing_style': 'path'}),
+    )
+
+    presigned_url = s3_client.generate_presigned_url(
+        ClientMethod='put_object',
+        Params={
+            'Bucket': settings.AWS_STORAGE_BUCKET_NAME,
+            'Key': object_key,
+            'ContentType': 'application/pdf',
+        },
+        ExpiresIn=600,
+    )
+
+    media_url = (getattr(settings, 'MEDIA_URL', '') or '').rstrip('/')
+    public_url = f'{media_url}/{object_key}' if media_url.startswith('http') else ''
+
+    return JsonResponse(
+        {
+            'direct_upload': True,
+            'presigned_url': presigned_url,
+            'object_key': object_key,
+            'public_url': public_url,
+        }
+    )

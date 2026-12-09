@@ -26,4 +26,5 @@ urlpatterns = [
     path('news/<slug:slug>/', views.news_detail, name='news_detail'),
     path('contact', views.contact, name='contact'),
     path('contact/', views.contact),
+    path('admin-api/presign-pdf/', views.admin_presign_pdf, name='admin_presign_pdf'),
 ]

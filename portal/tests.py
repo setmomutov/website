@@ -360,3 +360,113 @@ class PortalIntegrationTests(TestCase):
         self.assertIn('<li><strong>60 ta</strong>', body)
         art.refresh_from_db()
         self.assertEqual(art.views_count, initial_views + 1)
+
+
+class FastMediaUploadTests(TestCase):
+    """Admin panelidagi tezkor rasm/PDF yuklash mexanizmi testlari."""
+
+    def setUp(self):
+        from django.contrib.auth import get_user_model
+
+        User = get_user_model()
+        self.staff_user = User.objects.create_superuser(
+            username='admin_media_test',
+            email='admin@example.com',
+            password='testpassword123',
+        )
+
+    def test_presign_pdf_requires_staff(self):
+        res = self.client.post(
+            '/admin-api/presign-pdf/',
+            data='{"filename":"doc.pdf","file_size":1024}',
+            content_type='application/json',
+        )
+        self.assertEqual(res.status_code, 302)
+
+    def test_presign_pdf_rejects_oversized_and_non_pdf(self):
+        self.client.force_login(self.staff_user)
+        res_ext = self.client.post(
+            '/admin-api/presign-pdf/',
+            data='{"filename":"malware.exe","file_size":1024}',
+            content_type='application/json',
+        )
+        self.assertEqual(res_ext.status_code, 400)
+
+        res_big = self.client.post(
+            '/admin-api/presign-pdf/',
+            data=f'{{"filename":"huge.pdf","file_size":{26 * 1024 * 1024}}}',
+            content_type='application/json',
+        )
+        self.assertEqual(res_big.status_code, 400)
+
+    def test_presign_pdf_local_mode_returns_direct_upload_false(self):
+        from django.test import override_settings
+
+        self.client.force_login(self.staff_user)
+        with override_settings(USE_SUPABASE_STORAGE=False):
+            res = self.client.post(
+                '/admin-api/presign-pdf/',
+                data='{"filename":"Dars Jadvali.pdf","file_size":102400,"upload_to":"documents/schedules/"}',
+                content_type='application/json',
+            )
+        self.assertEqual(res.status_code, 200)
+        payload = res.json()
+        self.assertFalse(payload['direct_upload'])
+        self.assertTrue(payload['object_key'].startswith('documents/schedules/dars-jadvali_'))
+        self.assertTrue(payload['object_key'].endswith('.pdf'))
+
+    def test_presign_pdf_supabase_mode_returns_presigned_url(self):
+        from unittest.mock import MagicMock, patch
+        from django.test import override_settings
+
+        self.client.force_login(self.staff_user)
+        mock_s3 = MagicMock()
+        mock_s3.generate_presigned_url.return_value = 'https://example.supabase.co/presigned-put'
+
+        with override_settings(
+            USE_SUPABASE_STORAGE=True,
+            AWS_ACCESS_KEY_ID='key',
+            AWS_SECRET_ACCESS_KEY='secret',
+            AWS_S3_ENDPOINT_URL='https://proj.supabase.co/storage/v1/s3',
+            AWS_STORAGE_BUCKET_NAME='media',
+            MEDIA_URL='https://proj.supabase.co/storage/v1/object/public/media/',
+        ):
+            with patch('boto3.client', return_value=mock_s3):
+                res = self.client.post(
+                    '/admin-api/presign-pdf/',
+                    data='{"filename":"Sillabus.pdf","file_size":2048000,"upload_to":"documents/academic/"}',
+                    content_type='application/json',
+                )
+        self.assertEqual(res.status_code, 200)
+        payload = res.json()
+        self.assertTrue(payload['direct_upload'])
+        self.assertEqual(payload['presigned_url'], 'https://example.supabase.co/presigned-put')
+        self.assertTrue(payload['object_key'].startswith('documents/academic/sillabus_'))
+        self.assertTrue(payload['public_url'].startswith('https://proj.supabase.co/storage/v1/object/public/media/'))
+
+    def test_admin_media_and_direct_pdf_field_accepts_key(self):
+        from django.contrib import admin as django_admin
+        from django.test import RequestFactory
+        from portal.admin import AcademicDocumentAdmin
+        from portal.models import AcademicDocument
+
+        ma = AcademicDocumentAdmin(AcademicDocument, django_admin.site)
+        self.assertIn('admin/js/fast_media_upload.js', ma.media._js)
+
+        req = RequestFactory().get('/admin/portal/academicdocument/add/')
+        req.user = self.staff_user
+        form_cls = ma.get_form(request=req)
+        form = form_cls(
+            data={
+                'title': 'Test Hujjat',
+                'doc_type': 'syllabus',
+                'semester': '1-semestr',
+                'course_year': 1,
+                'published_at': '2026-12-09',
+                'is_active': True,
+                'file__direct_key': 'documents/academic/test_1234abcd.pdf',
+            },
+            files={},
+        )
+        self.assertTrue(form.is_valid(), form.errors)
+        self.assertEqual(form.cleaned_data['file'], 'documents/academic/test_1234abcd.pdf')

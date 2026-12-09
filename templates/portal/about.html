@@ -30,7 +30,7 @@
 
     <div class="lg:col-span-5 space-y-4">
       {% if site_settings.about_banner %}
-        <img src="{{ site_settings.about_banner.url }}" alt="{{ site_settings|tr:'faculty_name' }}"
+        <img src="{{ site_settings.about_banner.url }}" alt="{{ site_settings|tr:'faculty_name' }}" loading="lazy"
              class="w-full h-72 object-cover rounded-2xl border border-slate-200 shadow-sm">
       {% endif %}
       <div class="grid grid-cols-2 gap-4">
@@ -84,7 +84,7 @@
       {% for member in dean_office %}
         <article class="bg-white rounded-2xl border border-slate-200 p-6 shadow-xs hover:shadow-md transition flex flex-col sm:flex-row gap-5">
           {% if member.photo %}
-            <img src="{{ member.photo.url }}" alt="{{ member.full_name }}"
+            <img src="{{ member.photo.url }}" alt="{{ member.full_name }}" loading="lazy"
                  class="w-28 h-36 rounded-xl object-cover border border-slate-200 shrink-0">
           {% endif %}
           <div class="flex-1 min-w-0 space-y-2.5">

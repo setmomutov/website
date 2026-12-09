@@ -1,10 +1,15 @@
 """Fakultet xodimlari uchun qulay Django Unfold Admin Paneli."""
 
+from django import forms
 from django.contrib import admin
+from django.core.exceptions import ValidationError
+from django.db import models as db_models
+from django.urls import reverse_lazy
 from django.utils.html import format_html
 from django.utils.safestring import mark_safe
 from unfold.admin import ModelAdmin, TabularInline
 from unfold.contrib.forms.widgets import WysiwygWidget
+from unfold.widgets import UnfoldAdminFileFieldWidget
 
 from .models import (
     AcademicDocument,
@@ -64,14 +69,84 @@ def render_pdf_badge(file_field):
     return mark_safe('<span style="color:#94a3b8;font-size:12px;">Yo‘q</span>')
 
 
-class AcademicDocumentInline(TabularInline):
+class DirectPDFWidget(UnfoldAdminFileFieldWidget):
+    """PDF faylni brauzerdan to'g'ridan-to'g'ri Supabase Storage'ga yuklash vidjeti."""
+
+    def value_from_datadict(self, data, files, name):
+        uploaded = super().value_from_datadict(data, files, name)
+        if uploaded is not None and uploaded is not False:
+            return uploaded
+        if uploaded is False:
+            return False
+        direct_key = (data.get(f'{name}__direct_key') or '').strip()
+        if direct_key:
+            return direct_key
+        return None
+
+
+class DirectUploadPDFFileField(forms.FileField):
+    """Direct-to-S3 yuklangan PDF fayl yo'lini (object key) qabul qiluvchi FileField."""
+
+    def clean(self, data, initial=None):
+        if isinstance(data, str):
+            cleaned_key = data.strip()
+            if not cleaned_key:
+                return super().clean(None, initial)
+            if '..' in cleaned_key or cleaned_key.startswith('/'):
+                raise ValidationError("Noto'g'ri fayl yo'li ko'rsatildi.")
+            if not cleaned_key.lower().endswith('.pdf'):
+                raise ValidationError('Faqat PDF formatidagi fayllar qabul qilinadi.')
+            if self.max_length is not None and len(cleaned_key) > self.max_length:
+                raise ValidationError(
+                    f"Fayl yo'li {self.max_length} belgidan oshmasligi kerak."
+                )
+            return cleaned_key
+        return super().clean(data, initial)
+
+
+class FastMediaAdminMixin:
+    """Admin formalariga client-side rasm siqish va direct PDF yuklashni ulaydi."""
+
+    class Media:
+        js = ('admin/js/fast_media_upload.js',)
+
+    def formfield_for_dbfield(self, db_field, request, **kwargs):
+        if isinstance(db_field, db_models.FileField) and not isinstance(
+            db_field, db_models.ImageField
+        ):
+            upload_to = (
+                db_field.upload_to
+                if isinstance(db_field.upload_to, str)
+                else 'documents/'
+            )
+            kwargs['form_class'] = DirectUploadPDFFileField
+            kwargs['widget'] = DirectPDFWidget(
+                attrs={
+                    'accept': '.pdf,application/pdf',
+                    'data-direct-pdf': '1',
+                    'data-upload-to': upload_to,
+                    'data-presign-url': reverse_lazy('portal:admin_presign_pdf'),
+                }
+            )
+        return super().formfield_for_dbfield(db_field, request, **kwargs)
+
+
+class BasePortalAdmin(FastMediaAdminMixin, ModelAdmin):
+    """Barcha Portal ModelAdmin klasslari uchun umumiy baza."""
+
+
+class BasePortalTabularInline(FastMediaAdminMixin, TabularInline):
+    """Barcha Portal TabularInline klasslari uchun umumiy baza."""
+
+
+class AcademicDocumentInline(BasePortalTabularInline):
     model = AcademicDocument
     extra = 0
     fields = ('title', 'doc_type', 'semester', 'course_year', 'file', 'is_active')
 
 
 @admin.register(FacultySettings)
-class FacultySettingsAdmin(ModelAdmin):
+class FacultySettingsAdmin(BasePortalAdmin):
     list_display = ('faculty_name', 'university_name', 'phone_dean', 'is_active', 'updated_at')
     list_filter = ('is_active',)
     fieldsets = (
@@ -190,7 +265,7 @@ class FacultySettingsAdmin(ModelAdmin):
 
 
 @admin.register(FacultyStat)
-class FacultyStatAdmin(ModelAdmin):
+class FacultyStatAdmin(BasePortalAdmin):
     list_display = ('label', 'value', 'suffix', 'icon', 'order', 'show_on_home')
     list_editable = ('order', 'show_on_home')
     fieldsets = (
@@ -200,7 +275,7 @@ class FacultyStatAdmin(ModelAdmin):
 
 
 @admin.register(HistoryMilestone)
-class HistoryMilestoneAdmin(ModelAdmin):
+class HistoryMilestoneAdmin(BasePortalAdmin):
     list_display = ('year', 'title', 'order')
     list_editable = ('order',)
     fieldsets = (
@@ -210,7 +285,7 @@ class HistoryMilestoneAdmin(ModelAdmin):
 
 
 @admin.register(DeanOfficeMember)
-class DeanOfficeMemberAdmin(ModelAdmin):
+class DeanOfficeMemberAdmin(BasePortalAdmin):
     list_display = ('preview_photo', 'full_name', 'position', 'room_number', 'phone', 'order', 'is_active')
     list_editable = ('order', 'is_active')
     search_fields = ('full_name', 'position', 'academic_degree', 'room_number')
@@ -254,7 +329,7 @@ class DeanOfficeMemberAdmin(ModelAdmin):
 
 
 @admin.register(FacultyCouncilMember)
-class FacultyCouncilMemberAdmin(ModelAdmin):
+class FacultyCouncilMemberAdmin(BasePortalAdmin):
     list_display = ('full_name', 'main_position', 'council_role', 'order', 'is_active')
     list_editable = ('order', 'is_active')
     search_fields = ('full_name', 'main_position', 'council_role')
@@ -273,20 +348,20 @@ class FacultyCouncilMemberAdmin(ModelAdmin):
     )
 
 
-class TeacherInline(TabularInline):
+class TeacherInline(BasePortalTabularInline):
     model = Teacher
     extra = 0
     fields = ('full_name', 'position', 'academic_degree', 'google_scholar_url', 'scopus_url', 'order', 'is_active')
 
 
-class SubjectInline(TabularInline):
+class SubjectInline(BasePortalTabularInline):
     model = Subject
     extra = 0
     fields = ('name', 'degree_level', 'semester', 'credits', 'order', 'is_active')
 
 
 @admin.register(Department)
-class DepartmentAdmin(ModelAdmin):
+class DepartmentAdmin(BasePortalAdmin):
     list_display = ('preview_image', 'name', 'code', 'head_name', 'phone', 'order', 'is_active')
     list_filter = ('is_active',)
     search_fields = ('name', 'head_name', 'code')
@@ -333,7 +408,7 @@ class DepartmentAdmin(ModelAdmin):
 
 
 @admin.register(Teacher)
-class TeacherAdmin(ModelAdmin):
+class TeacherAdmin(BasePortalAdmin):
     list_display = ('preview_photo', 'full_name', 'department', 'position', 'academic_degree', 'order', 'is_active')
     list_filter = ('department', 'position', 'is_active')
     list_editable = ('order', 'is_active')
@@ -367,7 +442,7 @@ class TeacherAdmin(ModelAdmin):
 
 
 @admin.register(Subject)
-class SubjectAdmin(ModelAdmin):
+class SubjectAdmin(BasePortalAdmin):
     list_display = ('name', 'department', 'degree_level', 'semester', 'credits', 'order', 'is_active')
     list_filter = ('department', 'degree_level', 'is_active')
     list_editable = ('order', 'is_active')
@@ -385,7 +460,7 @@ class SubjectAdmin(ModelAdmin):
 
 
 @admin.register(FacultyMember)
-class FacultyMemberAdmin(ModelAdmin):
+class FacultyMemberAdmin(BasePortalAdmin):
     list_display = ('preview_photo', 'full_name', 'position', 'department', 'role_type', 'is_leadership', 'cv_badge', 'is_active')
     list_filter = ('role_type', 'is_leadership', 'department', 'is_active')
     search_fields = ('full_name', 'position', 'academic_degree', 'research_interests')
@@ -452,14 +527,14 @@ class FacultyMemberAdmin(ModelAdmin):
         return render_pdf_badge(obj.syllabus_or_cv)
 
 
-class CurriculumSubjectInline(TabularInline):
+class CurriculumSubjectInline(BasePortalTabularInline):
     model = CurriculumSubject
     extra = 1
     fields = ('semester', 'name', 'credits', 'order')
 
 
 @admin.register(CurriculumSubject)
-class CurriculumSubjectAdmin(ModelAdmin):
+class CurriculumSubjectAdmin(BasePortalAdmin):
     list_display = ('program', 'semester', 'name', 'credits', 'order')
     list_filter = ('program', 'semester')
     list_editable = ('order',)
@@ -477,7 +552,7 @@ class CurriculumSubjectAdmin(ModelAdmin):
 
 
 @admin.register(AcademicProgram)
-class AcademicProgramAdmin(ModelAdmin):
+class AcademicProgramAdmin(BasePortalAdmin):
     list_display = ('code', 'name', 'degree_level', 'study_mode', 'department', 'curriculum_badge', 'is_active')
     list_filter = ('degree_level', 'study_mode', 'department', 'is_active')
     search_fields = ('code', 'name', 'description')
@@ -545,7 +620,7 @@ class AcademicProgramAdmin(ModelAdmin):
 
 
 @admin.register(AcademicDocument)
-class AcademicDocumentAdmin(ModelAdmin):
+class AcademicDocumentAdmin(BasePortalAdmin):
     list_display = ('title', 'doc_type', 'semester', 'course_year', 'department', 'pdf_badge', 'published_at', 'is_active')
     list_filter = ('doc_type', 'department', 'course_year', 'is_active')
     search_fields = ('title', 'semester', 'description')
@@ -582,7 +657,7 @@ class AcademicDocumentAdmin(ModelAdmin):
 
 
 @admin.register(StudentLifeItem)
-class StudentLifeItemAdmin(ModelAdmin):
+class StudentLifeItemAdmin(BasePortalAdmin):
     list_display = ('preview_image', 'title', 'category', 'coordinator', 'schedule_or_date', 'pdf_badge', 'is_active')
     list_filter = ('category', 'is_active')
     search_fields = ('title', 'summary', 'coordinator')
@@ -635,7 +710,7 @@ class StudentLifeItemAdmin(ModelAdmin):
 
 
 @admin.register(ClassSchedule)
-class ClassScheduleAdmin(ModelAdmin):
+class ClassScheduleAdmin(BasePortalAdmin):
     list_display = ('group_name', 'course_year', 'study_mode', 'pdf_badge', 'updated_at', 'is_active')
     list_filter = ('course_year', 'study_mode', 'is_active')
     search_fields = ('group_name',)
@@ -646,14 +721,14 @@ class ClassScheduleAdmin(ModelAdmin):
 
 
 @admin.register(ExamSchedule)
-class ExamScheduleAdmin(ModelAdmin):
+class ExamScheduleAdmin(BasePortalAdmin):
     list_display = ('group_name', 'subject_name', 'exam_type', 'exam_date', 'exam_time', 'room_number', 'examiner', 'is_active')
     list_filter = ('exam_type', 'exam_date', 'is_active')
     search_fields = ('group_name', 'subject_name', 'examiner', 'room_number')
 
 
 @admin.register(Tutor)
-class TutorAdmin(ModelAdmin):
+class TutorAdmin(BasePortalAdmin):
     list_display = ('preview_image', 'full_name', 'assigned_groups', 'phone', 'telegram_username', 'order', 'is_active')
     list_filter = ('is_active',)
     search_fields = ('full_name', 'assigned_groups', 'phone', 'telegram_username')
@@ -665,7 +740,7 @@ class TutorAdmin(ModelAdmin):
 
 
 @admin.register(TalentedStudent)
-class TalentedStudentAdmin(ModelAdmin):
+class TalentedStudentAdmin(BasePortalAdmin):
     list_display = ('preview_image', 'full_name', 'course_year', 'achievement_type', 'order', 'is_active')
     list_filter = ('achievement_type', 'course_year', 'is_active')
     search_fields = ('full_name', 'achievement_description')
@@ -677,14 +752,14 @@ class TalentedStudentAdmin(ModelAdmin):
 
 
 @admin.register(StudentSociety)
-class StudentSocietyAdmin(ModelAdmin):
+class StudentSocietyAdmin(BasePortalAdmin):
     list_display = ('title', 'leader_name', 'phone', 'telegram_url', 'updated_at', 'is_active')
     list_filter = ('is_active',)
     search_fields = ('title', 'leader_name', 'description')
 
 
 @admin.register(Conference)
-class ConferenceAdmin(ModelAdmin):
+class ConferenceAdmin(BasePortalAdmin):
     list_display = ('title', 'event_date', 'submission_deadline', 'status', 'pdf_badge', 'is_active')
     list_filter = ('status', 'event_date', 'is_active')
     search_fields = ('title',)
@@ -695,21 +770,21 @@ class ConferenceAdmin(ModelAdmin):
 
 
 @admin.register(ScientificClub)
-class ScientificClubAdmin(ModelAdmin):
+class ScientificClubAdmin(BasePortalAdmin):
     list_display = ('name', 'department', 'supervisor', 'schedule_time', 'room_number', 'is_active')
     list_filter = ('department', 'is_active')
     search_fields = ('name', 'supervisor', 'room_number')
 
 
 @admin.register(ResearchProject)
-class ResearchProjectAdmin(ModelAdmin):
+class ResearchProjectAdmin(BasePortalAdmin):
     list_display = ('title', 'project_type', 'leader', 'years', 'is_active')
     list_filter = ('project_type', 'is_active')
     search_fields = ('title', 'leader', 'abstract')
 
 
 @admin.register(Publication)
-class PublicationAdmin(ModelAdmin):
+class PublicationAdmin(BasePortalAdmin):
     list_display = ('preview_image', 'title', 'pub_type', 'authors', 'department', 'publish_year', 'isbn', 'pdf_badge', 'is_active')
     list_filter = ('pub_type', 'department', 'publish_year', 'is_active')
     search_fields = ('title', 'authors', 'isbn')
@@ -724,7 +799,7 @@ class PublicationAdmin(ModelAdmin):
 
 
 @admin.register(ScientificActivity)
-class ScientificActivityAdmin(ModelAdmin):
+class ScientificActivityAdmin(BasePortalAdmin):
     list_display = ('title', 'activity_type', 'department', 'lead_researcher', 'year', 'pdf_badge', 'is_featured', 'is_active')
     list_filter = ('activity_type', 'department', 'year', 'is_featured', 'is_active')
     search_fields = ('title', 'lead_researcher', 'grant_code', 'journal_or_venue')
@@ -776,7 +851,7 @@ class ScientificActivityAdmin(ModelAdmin):
 
 
 @admin.register(NewsCategory)
-class NewsCategoryAdmin(ModelAdmin):
+class NewsCategoryAdmin(BasePortalAdmin):
     list_display = ('name', 'slug', 'order')
     list_editable = ('order',)
     prepopulated_fields = {'slug': ('name',)}
@@ -787,7 +862,7 @@ class NewsCategoryAdmin(ModelAdmin):
 
 
 @admin.register(NewsArticle)
-class NewsArticleAdmin(ModelAdmin):
+class NewsArticleAdmin(BasePortalAdmin):
     list_display = ('preview_image', 'title', 'category', 'published_at', 'views_count', 'is_featured', 'is_announcement', 'is_urgent', 'pdf_badge', 'is_published')
     list_filter = ('category', 'is_featured', 'is_announcement', 'is_urgent', 'is_published', 'published_at')
     list_editable = ('is_urgent', 'is_published')
@@ -840,7 +915,7 @@ class NewsArticleAdmin(ModelAdmin):
 
 
 @admin.register(ContactMessage)
-class ContactMessageAdmin(ModelAdmin):
+class ContactMessageAdmin(BasePortalAdmin):
     list_display = ('full_name', 'email', 'phone', 'subject', 'created_at', 'is_resolved')
     list_filter = ('is_resolved', 'created_at')
     search_fields = ('full_name', 'email', 'subject', 'message')
@@ -849,7 +924,7 @@ class ContactMessageAdmin(ModelAdmin):
 
 
 @admin.register(ContactInfo)
-class ContactInfoAdmin(ModelAdmin):
+class ContactInfoAdmin(BasePortalAdmin):
     list_display = ('building_address', 'dean_phones', 'email', 'working_hours', 'is_active', 'updated_at')
     list_filter = ('is_active',)
     fieldsets = (
@@ -881,7 +956,7 @@ class ContactInfoAdmin(ModelAdmin):
 
 
 @admin.register(StudentAppeal)
-class StudentAppealAdmin(ModelAdmin):
+class StudentAppealAdmin(BasePortalAdmin):
     list_display = ('full_name', 'status_or_group', 'contact', 'topic', 'status', 'created_at')
     list_filter = ('status', 'topic', 'created_at')
     search_fields = ('full_name', 'status_or_group', 'contact', 'message')
